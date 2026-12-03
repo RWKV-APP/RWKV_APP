@@ -100,7 +100,7 @@ class _Preference {
 
   /// 偏好的主题模式设置，跟随系统、深色模式、浅色模式
   late final themeMode = qs<ThemeMode>(ThemeMode.system);
-  late final appStyle = qs<AppStyle>(.classic);
+  late final appStyle = qs<AppStyle>(.glitter);
 
   late final preferredLightCustomTheme = qs<app_theme.AppTheme>(.light);
 
@@ -433,7 +433,7 @@ extension _$Preference on _Preference {
     themeMode.q = ThemeMode.system;
     preferredLightCustomTheme.q = .light;
     preferredDarkCustomTheme.q = .lightsOut;
-    appStyle.q = .classic;
+    appStyle.q = .glitter;
     lastWorldModel.q = null;
     lastChatModel.q = null;
     latestRuntimeAddress.q = 0;

@@ -35,11 +35,6 @@ class PageHome extends ConsumerWidget {
     final features = [
       const _CompletionButton(),
       if (isDesktop) const _WebDemoButton(),
-      const _VisualButton(),
-      const _TTSButton(),
-      const _RolePlayButton(),
-      const _TranslatorButton(),
-      const _NekoButton(),
     ];
     final utilities = [
       const _BenchmarkButton(),

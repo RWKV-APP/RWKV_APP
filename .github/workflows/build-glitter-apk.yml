@@ -1,0 +1,58 @@
+name: Build RWKV Glitter APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [glitter]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Checkout adapter
+        uses: actions/checkout@v4
+        with:
+          repository: RWKV-APP/rwkv_mobile_flutter
+          ref: dev
+          path: rwkv_mobile_flutter
+      - name: Restore native libraries
+        run: python3 rwkv_mobile_flutter/tools/fetch_native_libraries.py --platform android
+      - uses: actions/setup-java@v4
+        with:
+          distribution: zulu
+          java-version: '21'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version-file: .flutter-version
+          channel: stable
+          cache: true
+      - name: Point at adapter checkout
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          source = Path('pubspec.yaml').read_text()
+          overrides = source.split('dependency_overrides:\n', 1)[1].split('\ndev_dependencies:', 1)[0]
+          Path('pubspec_overrides.yaml').write_text('dependency_overrides:\n' + overrides.replace('path: ../rwkv_mobile_flutter', 'path: ./rwkv_mobile_flutter'))
+          PY
+      - name: Placeholder config
+        run: |
+          touch .env assets/filter.txt
+          echo '{}' > .env.web-demo.json
+      - name: Dependencies and localizations
+        run: |
+          flutter pub get
+          dart pub global activate intl_utils 2.8.14
+          dart pub global run intl_utils:generate
+      - name: Build arm64 APK
+        run: flutter build apk --release --no-pub --target-platform android-arm64 --dart-define-from-file=.env.web-demo.json
+      - name: Publish APK as a release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp build/app/outputs/flutter-apk/app-release.apk RWKV-Glitter.apk
+          TAG="glitter-${{ github.run_number }}"
+          gh release create "$TAG" RWKV-Glitter.apk --title "RWKV Glitter build ${{ github.run_number }}" --notes "Pink holo build" --target "${{ github.sha }}"

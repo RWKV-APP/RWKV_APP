@@ -33,6 +33,7 @@ enum AppPresentation {
   static AppPresentation? forStyle(AppStyle style) => switch (style) {
     .classic => null,
     .anthropic => .editorial,
+    .glitter => .editorial,
     .proMax => .dashboard,
     .taste => .studio,
     .impeccable => .ledger,
