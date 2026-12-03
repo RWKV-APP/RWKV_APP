@@ -417,73 +417,6 @@ class _WebDemoButton extends ConsumerWidget {
   }
 }
 
-class _TTSButton extends ConsumerWidget {
-  const _TTSButton();
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final s = S.of(context);
-
-    return _HomeCard(
-      heightsKey: 'tts',
-      onTap: () {
-        P.chat.startNewChat();
-        push(.talk);
-      },
-      color: Colors.orange,
-      icon: const Icon(
-        Icons.record_voice_over,
-        color: Colors.white,
-      ),
-      title: s.tts,
-      description: s.tts_detail,
-    );
-  }
-}
-
-class _VisualButton extends ConsumerWidget {
-  const _VisualButton();
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final s = S.of(context);
-
-    return _HomeCard(
-      heightsKey: 'see',
-      onTap: () {
-        push(.see);
-      },
-      color: Colors.deepPurpleAccent,
-      icon: const Icon(Icons.visibility, color: Colors.white),
-      title: s.see,
-      description: s.visual_understanding_and_ocr,
-    );
-  }
-}
-
-class _NekoButton extends ConsumerWidget {
-  const _NekoButton();
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final s = S.of(context);
-
-    return _HomeCard(
-      heightsKey: 'neko',
-      onTap: _onTap,
-      color: Colors.pinkAccent,
-      icon: const FaIcon(FontAwesomeIcons.cat, color: Colors.white),
-      title: s.neko,
-      description: s.nyan_nyan,
-    );
-  }
-
-  Future<void> _onTap() async {
-    P.chat.startNewChat();
-    push(.neko);
-  }
-}
-
 class _CompletionButton extends ConsumerWidget {
   const _CompletionButton();
 
@@ -504,28 +437,6 @@ class _CompletionButton extends ConsumerWidget {
   }
 }
 
-class _TranslatorButton extends ConsumerWidget {
-  const _TranslatorButton();
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final s = S.of(context);
-    final isDesktop = ref.watch(P.app.isDesktop);
-
-    return _HomeCard(
-      heightsKey: 'translator',
-      onTap: () {
-        if (isDesktop) push(.translator);
-        if (!isDesktop) push(.ocr);
-      },
-      color: Colors.blue,
-      icon: const Icon(Icons.translate, color: Colors.white),
-      title: s.offline_translator,
-      description: s.offline_translator_detail,
-    );
-  }
-}
-
 class _BenchmarkButton extends ConsumerWidget {
   const _BenchmarkButton();
 
@@ -541,26 +452,6 @@ class _BenchmarkButton extends ConsumerWidget {
       icon: const FaIcon(FontAwesomeIcons.gauge, color: Colors.white),
       title: s.performance_test,
       description: s.performance_test_description,
-    );
-  }
-}
-
-class _RolePlayButton extends ConsumerWidget {
-  const _RolePlayButton();
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final s = S.of(context);
-
-    return _HomeCard(
-      heightsKey: 'rolePlaying',
-      onTap: () {
-        push(.rolePlaying);
-      },
-      color: Colors.yellow,
-      icon: const Icon(Icons.emoji_emotions_outlined, color: Colors.white),
-      title: s.role_play,
-      description: s.role_play_intro,
     );
   }
 }

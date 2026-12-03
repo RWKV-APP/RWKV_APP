@@ -674,6 +674,8 @@ String _resolveFinalContent({
   required S s,
 }) {
   String finalContent = msg.changing ? (received.isEmpty ? msg.content : received) : msg.content;
+  // Display only: hide RWKV turn-boundary control tokens (U+0016, U+0017).
+  finalContent = finalContent.replaceAll('\x16', '').replaceAll('\x17', '');
   if (msg.isSensitive) {
     finalContent = s.filter;
   }
