@@ -29,7 +29,7 @@ jobs:
           path: rwkv-mobile
       - name: Build Glitter native libraries
         run: |
-          sdkmanager 'ndk;28.2.13676358'
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'ndk;28.2.13676358'
           rustup target add --toolchain stable aarch64-linux-android
           rustup target add --toolchain 1.89.0 aarch64-linux-android
           ANDROID_NDK_HOME="$ANDROID_HOME/ndk/28.2.13676358" bash tools/logi/build_android.sh rwkv-mobile rwkv_mobile_flutter
