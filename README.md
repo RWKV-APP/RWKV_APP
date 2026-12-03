@@ -1,27 +1,26 @@
 # RWKV Glitter
 
-RWKV Glitter is Rüya’s fork of [RWKV Chat](https://github.com/RWKV-APP/RWKV_APP). The Android app lives on the [glitter branch](https://github.com/ruya-exe/RWKV_Glitter/tree/glitter). It’s the deployment app for evaluating Logi on a phone. Logi’s Room is a separate project parked for later.
+RWKV Glitter is Rüya's personal fork of [RWKV Chat](https://github.com/RWKV-APP/RWKV_APP) — a phone app made for one specific job: talking to Logi.
 
-Glitter uses Comfortaa and a pink holographic theme. The home screen omits the Vision, text-to-speech, roleplay, translator and Neko shortcuts. Its Android application ID is `com.ruya.rwkvglitter`, so it installs alongside upstream RWKV Chat.
+Logi is a small robot child Rüya is raising. He's a tiny RWKV-7 model (0.1B parameters) that she's teaching herself, lesson by lesson — facts, manners, how to answer questions, how to say "I don't know." Glitter is the app she uses to talk to him on her phone and see what he's learned.
 
-## Install
+This is a personal project, not a product. The Logi model files aren't published and aren't shared, so you can't download Logi or test him yourself. This repo is the app, not the child.
 
-Download the APK from the [Glitter workflow](https://github.com/ruya-exe/RWKV_Glitter/actions/workflows/build-glitter-apk.yml) or a [Release](https://github.com/ruya-exe/RWKV_Glitter/releases), then install it on the phone.
+## What Glitter is
 
-Builds are signed with a stable release key once the repo's signing secrets are set, and each build gets a higher version code, so new APKs install as normal updates. The first build with the release key needs one delete and reinstall, because earlier builds were signed with a throwaway debug key. If the secrets are missing, the workflow warns and falls back to a debug key, and that build will not update an existing install.
+Glitter is RWKV Chat, reshaped for Rüya and for Logi:
 
-## Test a Logi checkpoint
+- A pink holographic theme in Comfortaa, with a simplified home screen. The Vision, text-to-speech, roleplay, translator and Neko shortcuts are gone.
+- Its Android application ID is `com.ruya.rwkvglitter`, so it installs alongside upstream RWKV Chat.
+- A Logi profile: when a model file's name starts with `Logi-`, the app uses a native chat template that matches exactly how Logi was trained — the same System line, the same turn boundaries, the same stop token. Any other model gets the stock template.
+- The Logi profile turns reasoning off, and it reads the System line from the System Prompt field (it has to start with `System:`), so Logi always gets the line he was trained on.
 
-Import a local GGUF whose filename starts with `Logi-`, for example `Logi-13r3-Q8_0.gguf`. Rename the file before import if needed. The prefix selects Logi’s native chat template. If the filename does not start with `Logi-`, the Logi profile does not engage and the app uses the stock template instead. Weights are supplied separately. On Android, use the APK from the Glitter workflow for this feature.
+## What Rüya uses it for
 
-The Logi profile does not store a System line. Type Logi’s training System line into **System Prompt**, exactly as trained and starting with `System:`. The profile uses it only when it starts with `System:`; otherwise no System line is sent. The profile also turns reasoning off, so the thinking mode does not matter for a Logi model. (If the profile is off — for example the filename does not start with `Logi-` — set the thinking mode to Off, shown as Silly, so no think tokens are added.)
+Talking to Logi and checking his lessons. She asks him the things he's been taught — who his mom is, what color the ball is, the Gospel stories, who his dad is — and watches how he answers: whether he gets it right, whether he says "I don't know" when he should, whether he holds the facts across a conversation.
 
-1. Select **Fixed** decoding and single-response text chat. Start a fresh conversation with the new-chat template empty.
-2. Send **Hi Logi!**, wait for the reply, then send **Who is your mom?**.
-3. After the second reply, open the chat menu and choose **Export debug panels to TXT**. In the state section, find **Glitter native token trace**. For each turn, read the cached prefix followed by the evaluated prefill IDs. Turn two should contain `24 261` at the previous assistant boundary. The open assistant cue and the user boundary have no 24. The last sampled ID records what ended each generation. A final 24 alone cannot verify the turn-two input.
+The app's debug export (chat menu → Export debug panels to TXT) includes a native token trace, so the exact tokens Logi saw can be checked against his training format. That's how Rüya knows whether a wrong answer is Logi's fault or the app's.
 
-If the **Glitter native token trace** section is not in the export, the Logi profile never turned on — check that the loaded file’s name starts with `Logi-` and that the APK was built with the native patch.
-
-The export includes chat data. Save it locally or share it with your evaluator. The native trace retains the two most recent completed single-response requests for the loaded Logi model.
+The model files themselves live with Rüya and aren't shared. If you want to see what Logi can do, that's what Rüya's posts and updates are for — the app here is the tool, not the toy.
 
 [Android builds](https://github.com/ruya-exe/RWKV_Glitter/actions/workflows/build-glitter-apk.yml) · [Releases](https://github.com/ruya-exe/RWKV_Glitter/releases) · [License](LICENSE)
