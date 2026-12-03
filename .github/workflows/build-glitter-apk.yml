@@ -59,8 +59,28 @@ jobs:
           flutter pub get
           dart pub global activate intl_utils 2.8.14
           dart pub global run intl_utils:generate
+      - name: Write release signing config
+        if: github.event_name != 'pull_request'
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "::warning::Release keystore secrets not set; signing with a throwaway debug key (install will not update)."
+            exit 0
+          fi
+          printf '%s' "$KEYSTORE_BASE64" | base64 -d > android/glitter-release.jks
+          {
+            echo "storeFile=glitter-release.jks"
+            echo "storePassword=$KEYSTORE_PASSWORD"
+            echo "keyAlias=$KEY_ALIAS"
+            echo "keyPassword=$KEY_PASSWORD"
+          } > android/key.properties
       - name: Build arm64 APK
-        run: flutter build apk --release --no-pub --target-platform android-arm64 --dart-define-from-file=.env.web-demo.json
+        # 1000 + run number keeps the version code above the 768 the earlier builds carried.
+        run: flutter build apk --release --no-pub --target-platform android-arm64 --build-name=4.9.3 --build-number=$((1000 + ${{ github.run_number }})) --dart-define-from-file=.env.web-demo.json
       - uses: actions/upload-artifact@v4
         with:
           name: RWKV-Glitter-arm64
