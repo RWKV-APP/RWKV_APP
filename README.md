@@ -14,9 +14,7 @@ Builds are signed with a stable release key once the repo's signing secrets are 
 
 Import a local GGUF whose filename starts with `Logi-`, for example `Logi-13r3-Q8_0.gguf`. Rename the file before import if needed. The prefix selects Logi’s native chat template. If the filename does not start with `Logi-`, the Logi profile does not engage and the app uses the stock template instead. Weights are supplied separately. On Android, use the APK from the Glitter workflow for this feature.
 
-The Logi profile sets the System prompt itself — you do not need to type one. It uses the exact training line from `tools/logi/logi_chat.h`.
-
-If you type a System prompt anyway, the Logi profile ignores it while it is on. The profile also turns reasoning off, so the thinking mode does not matter for a Logi model. (If the profile is off — for example the filename does not start with `Logi-` — set the thinking mode to Off, shown as Silly, so no think tokens are added.)
+The Logi profile does not store a System line. Type Logi’s training System line into **System Prompt**, exactly as trained and starting with `System:`. The profile uses it only when it starts with `System:`; otherwise no System line is sent. The profile also turns reasoning off, so the thinking mode does not matter for a Logi model. (If the profile is off — for example the filename does not start with `Logi-` — set the thinking mode to Off, shown as Silly, so no think tokens are added.)
 
 1. Select **Fixed** decoding and single-response text chat. Start a fresh conversation with the new-chat template empty.
 2. Send **Hi Logi!**, wait for the reply, then send **Who is your mom?**.
