@@ -21,6 +21,7 @@ import 'package:zone/widgets/arguments_panel.dart';
 import 'package:zone/widgets/log_panel.dart';
 import 'package:zone/widgets/model_select_button.dart';
 import 'package:zone/widgets/model_selector.dart';
+import 'package:zone/widgets/session/session_export_sheet.dart';
 import 'package:zone/widgets/state_panel.dart';
 
 class ChatAppBar extends ConsumerWidget {
@@ -130,10 +131,11 @@ class _ChatAppBar extends ConsumerWidget {
     final backgroundColor = qt.appBarBgC;
     final modelButton = ModelSelectButton(preferredDemoType: preferredDemoType, prominent: inFlow);
     final s = S.of(context);
+    final inLearning = ref.watch(P.journal.inLearning);
     final title = switch (preferredDemoType) {
       .see => s.see,
       .tts => s.tts,
-      _ => ref.watch(P.app.pageKey) == .neko ? s.neko : s.chat,
+      _ => ref.watch(P.app.pageKey) == .neko ? s.neko : (inLearning ? s.journal_learning : s.chat),
     };
 
     return Column(
@@ -181,9 +183,9 @@ class _ChatAppBar extends ConsumerWidget {
                             mainAxisSize: .min,
                             crossAxisAlignment: .end,
                             children: [
-                              const Text(
-                                Config.appTitle,
-                                style: TextStyle(fontSize: 16, fontWeight: .w600),
+                              Text(
+                                inLearning && preferredDemoType == .chat ? s.journal_learning : Config.appTitle,
+                                style: const TextStyle(fontSize: 16, fontWeight: .w600),
                               ),
                               Padding(
                                 padding: const .only(bottom: 3, left: 1),
@@ -284,6 +286,10 @@ class _MorePopupMenuButton extends ConsumerWidget {
           case 5:
             _exportDebugPanelsTapped();
             break;
+          case 6:
+            final context = getContext();
+            if (context != null) P.session.showExportSheet(context);
+            break;
           default:
             break;
         }
@@ -343,6 +349,16 @@ class _MorePopupMenuButton extends ConsumerWidget {
                 const FaIcon(FontAwesomeIcons.fileExport, size: 14),
                 const SizedBox(width: 8),
                 Text(s.export_debug_panels_to_txt),
+              ],
+            ),
+          ),
+          const PopupMenuItem(
+            value: 6,
+            child: Row(
+              children: [
+                FaIcon(FontAwesomeIcons.boxArchive, size: 14),
+                SizedBox(width: 8),
+                Text(SessionStrings.menuEntry),
               ],
             ),
           ),

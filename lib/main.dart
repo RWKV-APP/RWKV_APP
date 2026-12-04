@@ -14,6 +14,7 @@ import 'package:path/path.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 
 // Project imports:
+import 'package:zone/widgets/glitter_overlay.dart';
 import 'package:zone/args.dart';
 import 'package:zone/config.dart';
 import 'package:zone/func/debug_trace.dart';
@@ -201,6 +202,7 @@ class _App extends ConsumerWidget {
           children: [
             Positioned(left: 0, right: 0, top: 0, bottom: 0, child: Container(color: appTheme.scaffoldBg)),
             ?child,
+            const GlitterOverlay(),
             const FloatingPerformaceInfo(),
             const InputBarDebugger(),
             const Alert(),

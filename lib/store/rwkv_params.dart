@@ -107,6 +107,7 @@ extension $RWKVParams on _RWKVParams {
       for (final entry in P.rwkvModel.allLoaded.q.entries) {
         final modelID = entry.value;
         P.rwkvBridge.send(to_rwkv.SetPrompt("", modelID: modelID));
+        P.journal._noteSystemPrompt("");
       }
     } else {
       setModelConfig(thinkingMode: _thinkingMode.q);
@@ -119,12 +120,14 @@ extension $RWKVParams on _RWKVParams {
       final modelID = entry.value;
       if (prompt != null) {
         P.rwkvBridge.send(to_rwkv.SetPrompt(prompt, modelID: modelID));
+        P.journal._noteSystemPrompt(prompt);
       } else {
         String p = prompt ?? "<EOD>";
         if (systemPrompt.isNotEmpty) {
           p = "$systemPrompt\n\n";
         }
         P.rwkvBridge.send(to_rwkv.SetPrompt(p, modelID: modelID));
+        P.journal._noteSystemPrompt(p);
       }
       qqw("setPrompt: $prompt");
     }

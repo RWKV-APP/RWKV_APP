@@ -23,6 +23,8 @@ import 'package:zone/widgets/bot_message_bottom.dart';
 import 'package:zone/widgets/chat/batch_message_content.dart';
 import 'package:zone/widgets/chat/reference_info.dart';
 import 'package:zone/widgets/chat_layout_metrics.dart';
+import 'package:zone/widgets/journal/message_journal_strip.dart';
+import 'package:zone/widgets/session/token_probe_sheet.dart';
 import 'package:zone/widgets/markdown_render.dart';
 import 'package:zone/widgets/see/photo_viewer_overlay.dart';
 import 'package:zone/widgets/talk/bot_tts_content.dart';
@@ -152,6 +154,7 @@ class _MessageState extends ConsumerState<Message> {
       index: index,
     );
     final thisMessageIsReceiving = receiveId == msg.id && receiving;
+    final showJournal = !isMine && demoType == .chat && !inSee && !selectMode && !sharingMode && !batchData.isBatch && !msg.changing;
     final rawFontSize = theme.textTheme.bodyMedium?.fontSize ?? 14.0;
     final userMessageStyle = TextStyle(
       fontSize: rawFontSize * Config.msgFontScale,
@@ -236,6 +239,11 @@ class _MessageState extends ConsumerState<Message> {
                                 msg: msg,
                               );
                             }
+                          : showJournal
+                          ? (_) {
+                              P.app.hapticLight();
+                              P.journal.showMessageMenu(context, msg);
+                            }
                           : null,
                       child: isMine && !isMobile
                           ? MouseRegion(
@@ -245,6 +253,8 @@ class _MessageState extends ConsumerState<Message> {
                             )
                           : bubbleContent,
                     ),
+                    if (showJournal) MessageJournalStrip(msg: msg),
+                    if (showJournal) MessageTokenProbeChip(msg: msg),
                     if (showTTSBottomOutsideBubble)
                       ConstrainedBox(
                         constraints: BoxConstraints(maxWidth: screenWidth - _kBubbleMaxWidthAdjust),
@@ -674,6 +684,8 @@ String _resolveFinalContent({
   required S s,
 }) {
   String finalContent = msg.changing ? (received.isEmpty ? msg.content : received) : msg.content;
+  // Display only: hide RWKV turn-boundary control tokens (U+0016, U+0017).
+  finalContent = finalContent.replaceAll('\x16', '').replaceAll('\x17', '');
   if (msg.isSensitive) {
     finalContent = s.filter;
   }

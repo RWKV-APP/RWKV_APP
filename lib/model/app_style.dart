@@ -7,9 +7,41 @@ import 'package:zone/model/app_theme.dart';
 
 enum AppHomeLayout { gallery, tiles, ledger, feature }
 
-enum AppSurface { flat, lined, outline, raised, cast, bevel }
+enum AppSurface { flat, lined, outline, raised, cast, bevel, holo }
 
 enum AppStyle {
+  glitter(
+    'Glitter',
+    light: AppTheme.tinted(
+      storageId: 'glitter-light',
+      isLight: true,
+      accent: Color(0xFFC8417A),
+      canvas: Color(0xFFFFF3F9),
+      panel: Color(0xFFFBE4F1),
+      card: Color(0xFFFFFBFE),
+      bubble: Color(0xFFF8D7EB),
+    ),
+    dark: AppTheme.tinted(
+      storageId: 'glitter-dark',
+      isLight: false,
+      accent: Color(0xFFFFA8D2),
+      canvas: Color(0xFF231725),
+      panel: Color(0xFF2D1D31),
+      card: Color(0xFF36233A),
+      bubble: Color(0xFF4D2C4B),
+    ),
+    layout: .ledger,
+    radius: 16,
+    composerRadius: 24,
+    gap: 14,
+    rowInset: 16,
+    headingSize: 34,
+    headingWeight: .w700,
+    headingTracking: -.4,
+    headingFamily: 'Comfortaa',
+    surface: .holo,
+    motionMs: 180,
+  ),
   classic('Classic'),
   anthropic(
     'Anthropic frontend-design',
@@ -317,6 +349,7 @@ enum AppStyle {
   final int motionMs;
 
   bool get isClassic => this == classic;
+  bool get isGlitter => this == glitter;
   bool get centered => layout == .gallery;
   double get navigationRadius => isClassic ? 100 : radius;
   double get bubbleRadius => isClassic ? 12 : radius;
@@ -334,6 +367,7 @@ enum AppStyle {
   }
 
   static AppStyle fromId(Object? id) {
+    if (id == null) return glitter;
     for (final style in values) {
       if (style.name == id) return style;
     }
@@ -349,13 +383,29 @@ enum AppStyle {
       .lined => Border.all(color: palette.primary.withValues(alpha: .30)),
       .outline || .bevel => Border.all(color: rule),
       .cast => Border.all(color: palette.qb0.withValues(alpha: .38)),
+      .holo => Border.all(
+        color: palette.isLight ? Colors.white.withValues(alpha: .9) : palette.primary.withValues(alpha: .35),
+        width: 1.2,
+      ),
     };
 
     return BoxDecoration(
       color: color,
       borderRadius: corners,
       border: border,
-      gradient: surface == .bevel
+      gradient: surface == .holo
+          ? LinearGradient(
+              begin: .topLeft,
+              end: .bottomRight,
+              colors: [
+                Color.alphaBlend(Colors.white.withValues(alpha: palette.isLight ? .55 : .06), color),
+                Color.alphaBlend(const Color(0xFFF7B6DA).withValues(alpha: palette.isLight ? .22 : .10), color),
+                Color.alphaBlend(const Color(0xFFD9C2F5).withValues(alpha: palette.isLight ? .22 : .10), color),
+                Color.alphaBlend(const Color(0xFFBDE9F2).withValues(alpha: palette.isLight ? .22 : .08), color),
+              ],
+              stops: const [0, .45, .75, 1],
+            )
+          : surface == .bevel
           ? LinearGradient(
               begin: .topCenter,
               end: .bottomCenter,
@@ -369,6 +419,13 @@ enum AppStyle {
         .raised => [BoxShadow(color: shadow, blurRadius: 9, offset: const Offset(0, 3))],
         .cast => [BoxShadow(color: palette.qb0.withValues(alpha: .34), offset: const Offset(3, 3))],
         .bevel => [BoxShadow(color: shadow, blurRadius: 3, offset: const Offset(0, 2))],
+        .holo => [
+          BoxShadow(
+            color: palette.primary.withValues(alpha: palette.isLight ? .16 : .22),
+            blurRadius: 14,
+            offset: const Offset(0, 4),
+          ),
+        ],
         _ => null,
       },
     );
@@ -382,7 +439,7 @@ enum AppStyle {
     );
     final corners = BorderRadius.circular(radius);
     final shape = RoundedRectangleBorder(borderRadius: corners);
-    final text = base.textTheme;
+    final text = isGlitter && !customFont ? base.textTheme.apply(fontFamily: 'Comfortaa') : base.textTheme;
     TextStyle? title(TextStyle? style) => style?.copyWith(
       fontWeight: headingWeight,
       letterSpacing: headingTracking * (style.fontSize ?? headingSize) / headingSize,

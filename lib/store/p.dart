@@ -63,6 +63,8 @@ import 'package:zone/args.dart';
 import 'package:zone/config.dart';
 import 'package:zone/db/db.dart' as db;
 import 'package:zone/db/db.dart';
+import 'package:zone/db/journal_db.dart';
+import 'package:zone/db/session_db.dart';
 import 'package:zone/func/albatross_protocol.dart';
 import 'package:zone/func/agent_local_file_host.dart';
 import 'package:zone/func/agent_local_file_intent.dart';
@@ -81,12 +83,29 @@ import 'package:zone/func/get_batch_info.dart';
 import 'package:zone/func/generation_response.dart';
 import 'package:zone/func/g1h_agent_protocol.dart';
 import 'package:zone/func/is_chinese.dart';
+import 'package:zone/func/journal/chat_space_slots.dart';
+import 'package:zone/func/journal/journal_export.dart';
+import 'package:zone/func/journal/journal_service.dart';
+import 'package:zone/func/journal/journal_snapshot.dart';
+import 'package:zone/func/journal/logi_template.dart';
+import 'package:zone/func/journal/model_hash.dart';
+import 'package:zone/func/journal/praise_compose.dart';
+import 'package:zone/func/journal/reward_target.dart';
+import 'package:zone/func/session/evaluated_prompt.dart';
+import 'package:zone/func/session/rwkv_vocab.dart';
+import 'package:zone/func/session/session_export.dart';
+import 'package:zone/func/session/session_service.dart';
+import 'package:zone/func/session/token_probe.dart';
+import 'package:zone/func/session/token_probe_native.dart';
 import 'package:zone/func/json_cast.dart';
 import 'package:zone/func/local_chat_model_filter.dart';
 import 'package:zone/func/local_model_discovery.dart';
 import 'package:zone/func/model_generation_catalog.dart';
 import 'package:zone/func/weight_import.dart';
 import 'package:zone/widgets/force_import_model_dialog.dart';
+import 'package:zone/widgets/journal/journal_sheets.dart';
+import 'package:zone/widgets/session/session_export_sheet.dart';
+import 'package:zone/widgets/session/token_probe_sheet.dart';
 import 'package:zone/func/open_folder.dart';
 import 'package:zone/func/paused_reply_guidance.dart';
 import 'package:zone/func/random_utils.dart';
@@ -129,6 +148,8 @@ import 'package:zone/model/file_info.dart';
 import 'package:zone/model/folder.dart';
 import 'package:zone/model/font_info.dart';
 import 'package:zone/model/group_info.dart';
+import 'package:zone/model/journal.dart';
+import 'package:zone/model/session.dart';
 import 'package:zone/model/lambada_test_item.dart';
 import 'package:zone/model/language.dart';
 import 'package:zone/model/local_file.dart';
@@ -194,6 +215,8 @@ part "device.dart";
 part "dump.dart";
 part "remote.dart";
 part "guard.dart";
+part "journal.dart";
+part "session.dart";
 part "lambada.dart";
 part "msg.dart";
 part "networking.dart";
@@ -239,6 +262,8 @@ abstract class P {
   static final remote = _Remote();
   static final pth = _Pth();
   static final guard = _Guard();
+  static final journal = _Journal();
+  static final session = _Session();
   static final lambada = _Lambada();
   static final msg = _Msg();
   static final othello = _Othello();
@@ -299,6 +324,8 @@ abstract class P {
       _safeInit(() => adapter._init(), mark: "adapter"),
       _safeInit(() => see._init(), mark: "see"),
       _safeInit(() => conversation._init(), mark: "conversation"),
+      _safeInit(() => journal._init(), mark: "journal"),
+      _safeInit(() => session._init(), mark: "session"),
       _safeInit(() => talk._init(), mark: "talk"),
       _safeInit(() => guard._init(), mark: "guard"),
       _safeInit(() => sudoku._init(), mark: "sudoku"),

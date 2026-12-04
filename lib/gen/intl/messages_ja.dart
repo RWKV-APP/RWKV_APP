@@ -1119,6 +1119,128 @@ class MessageLookup extends MessageLookupByLibrary {
       "Discordサーバーに参加",
     ),
     "join_the_community": MessageLookupByLibrary.simpleMessage("コミュニティに参加"),
+    "journal_already_saved": MessageLookupByLibrary.simpleMessage(
+      "Already in the Journal",
+    ),
+    "journal_cancel": MessageLookupByLibrary.simpleMessage("Cancel"),
+    "journal_changes_saved": MessageLookupByLibrary.simpleMessage(
+      "Changes saved",
+    ),
+    "journal_chosen": MessageLookupByLibrary.simpleMessage("Chosen reply"),
+    "journal_context": MessageLookupByLibrary.simpleMessage("Context"),
+    "journal_continue_lesson": MessageLookupByLibrary.simpleMessage(
+      "Continue last lesson",
+    ),
+    "journal_corrected": MessageLookupByLibrary.simpleMessage("Corrected"),
+    "journal_corrected_response": MessageLookupByLibrary.simpleMessage(
+      "Corrected reply (optional)",
+    ),
+    "journal_delete": MessageLookupByLibrary.simpleMessage("Delete"),
+    "journal_delete_example": MessageLookupByLibrary.simpleMessage(
+      "Delete journal entry",
+    ),
+    "journal_delete_example_message": MessageLookupByLibrary.simpleMessage(
+      "Delete this entry? Your chats are not affected.",
+    ),
+    "journal_delete_lesson": MessageLookupByLibrary.simpleMessage(
+      "Delete lesson",
+    ),
+    "journal_delete_lesson_message": MessageLookupByLibrary.simpleMessage(
+      "Delete this lesson? Anything you saved from it stays in the Training Journal.",
+    ),
+    "journal_edit_reward": MessageLookupByLibrary.simpleMessage("Edit reward"),
+    "journal_empty": MessageLookupByLibrary.simpleMessage(
+      "Nothing here yet. Long-press a Logi reply and choose Save to Journal, or turn on the star while you praise Logi.",
+    ),
+    "journal_excluded": MessageLookupByLibrary.simpleMessage("Excluded"),
+    "journal_export": MessageLookupByLibrary.simpleMessage("Export"),
+    "journal_export_empty": MessageLookupByLibrary.simpleMessage(
+      "No entries to export",
+    ),
+    "journal_export_failed": MessageLookupByLibrary.simpleMessage(
+      "Export failed",
+    ),
+    "journal_export_include_excluded": MessageLookupByLibrary.simpleMessage(
+      "Also export excluded entries",
+    ),
+    "journal_export_save": MessageLookupByLibrary.simpleMessage(
+      "Save to folder",
+    ),
+    "journal_export_share": MessageLookupByLibrary.simpleMessage("Share files"),
+    "journal_exported": MessageLookupByLibrary.simpleMessage(
+      "Training Journal exported",
+    ),
+    "journal_included": MessageLookupByLibrary.simpleMessage("Included"),
+    "journal_invalid_number": MessageLookupByLibrary.simpleMessage(
+      "Enter a number",
+    ),
+    "journal_learning": MessageLookupByLibrary.simpleMessage("Learning"),
+    "journal_learning_desc": MessageLookupByLibrary.simpleMessage(
+      "Lessons and practice in their own sessions",
+    ),
+    "journal_learning_intro": MessageLookupByLibrary.simpleMessage(
+      "Learning sessions are kept apart from your ordinary chats. Each one has its own conversation and its own context, so going back and forth never replaces the other.",
+    ),
+    "journal_lessons": MessageLookupByLibrary.simpleMessage("Lessons"),
+    "journal_make_preference": MessageLookupByLibrary.simpleMessage(
+      "Make preference pair",
+    ),
+    "journal_new_lesson": MessageLookupByLibrary.simpleMessage("New lesson"),
+    "journal_no_lessons": MessageLookupByLibrary.simpleMessage(
+      "No lessons yet. Start one and it will show up here.",
+    ),
+    "journal_no_reply_to_reward": MessageLookupByLibrary.simpleMessage(
+      "There is no Logi reply to reward yet, so no star was added",
+    ),
+    "journal_not_reconstructible": MessageLookupByLibrary.simpleMessage(
+      "Context can\'t be fully rebuilt",
+    ),
+    "journal_note": MessageLookupByLibrary.simpleMessage("Note (optional)"),
+    "journal_open_journal": MessageLookupByLibrary.simpleMessage(
+      "Open Training Journal",
+    ),
+    "journal_original_response": MessageLookupByLibrary.simpleMessage(
+      "Logi\'s original reply",
+    ),
+    "journal_reason": MessageLookupByLibrary.simpleMessage("Reason (optional)"),
+    "journal_rejected": MessageLookupByLibrary.simpleMessage("Rejected reply"),
+    "journal_remove_reward": MessageLookupByLibrary.simpleMessage(
+      "Remove reward",
+    ),
+    "journal_reply_not_rewardable": MessageLookupByLibrary.simpleMessage(
+      "Logi\'s last reply can\'t take a star yet, so no star was added",
+    ),
+    "journal_reward": MessageLookupByLibrary.simpleMessage("Reward this reply"),
+    "journal_reward_removed": MessageLookupByLibrary.simpleMessage(
+      "Reward removed",
+    ),
+    "journal_reward_value": MessageLookupByLibrary.simpleMessage(
+      "Reward value",
+    ),
+    "journal_rewarded": MessageLookupByLibrary.simpleMessage("Rewarded"),
+    "journal_save": MessageLookupByLibrary.simpleMessage("Save"),
+    "journal_save_to_journal": MessageLookupByLibrary.simpleMessage(
+      "Save to Journal",
+    ),
+    "journal_saved": MessageLookupByLibrary.simpleMessage("Saved to Journal"),
+    "journal_star_off": MessageLookupByLibrary.simpleMessage("Star off"),
+    "journal_star_on": MessageLookupByLibrary.simpleMessage(
+      "Star on: this message will reward Logi\'s last reply",
+    ),
+    "journal_star_tooltip": MessageLookupByLibrary.simpleMessage(
+      "Reward Logi\'s last reply with this message",
+    ),
+    "journal_training_journal": MessageLookupByLibrary.simpleMessage(
+      "Training Journal",
+    ),
+    "journal_training_journal_desc": MessageLookupByLibrary.simpleMessage(
+      "Review saved exchanges, rewards and corrections",
+    ),
+    "journal_type_preference": MessageLookupByLibrary.simpleMessage(
+      "Preference pair",
+    ),
+    "journal_type_reward": MessageLookupByLibrary.simpleMessage("Reward"),
+    "journal_type_sft": MessageLookupByLibrary.simpleMessage("Exchange"),
     "just_watch_me": MessageLookupByLibrary.simpleMessage(
       "😎 私のパフォーマンスを見てください！",
     ),

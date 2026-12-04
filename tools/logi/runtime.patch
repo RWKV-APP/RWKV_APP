@@ -1,0 +1,216 @@
+diff --git a/src/runtime.cpp b/src/runtime.cpp
+index dccefd9..f84474a 100644
+--- a/src/runtime.cpp
++++ b/src/runtime.cpp
+@@ -1,3 +1,6 @@
++#include "logi_chat.h"
++#define GLITTER_PROBE_DEFINE_C_API
++#include "glitter_probe.h"
+ #include "runtime.h"
+ #include "backend.h"
+ #include "logger.h"
+@@ -615,6 +618,13 @@ int Runtime::load_model(std::string model_path, std::string backend_name, std::s
+     _models[ret_model_id]->backend_name = backend_name;
+     _models[ret_model_id]->tokenizer_path = tokenizer_path;
+ 
++    auto &loaded = *_models.at(ret_model_id);
++    loaded.logi_chat = glitter::is_logi_gguf(model_path);
++    if (loaded.logi_chat) {
++        loaded.bos_token.clear();
++        set_eos_token(ret_model_id, "\x17");
++    }
++
+     // pre-prefill "User"
+     prefill_to_cache(ret_model_id, _models[ret_model_id]->bos_token + _models[ret_model_id]->user_role);
+ 
+@@ -1063,6 +1073,15 @@ std::string Runtime::apply_chat_template(int model_id, std::vector<std::string>
+         }
+     }
+ 
++    if (model->logi_chat) {
++        for (auto &role : resolved_roles) {
++            if (role == "user") role = "User";
++            else if (role == "assistant") role = "Assistant";
++            else if (role == "system") role = "System";
++        }
++        return glitter::logi_template(model->prompt.rfind("System:", 0) == 0 ? model->prompt : std::string(), inputs, resolved_roles, add_generation_prompt);
++    }
++
+     std::string text = model->prompt;
+     for (size_t i = 0; i < inputs.size(); i++) {
+         std::string content = inputs[i];
+@@ -1451,6 +1470,11 @@ std::string Runtime::get_state_cache_info(int model_id) {
+             tmp.push_back(child.get());
+         }
+     }
++    if (model->logi_chat) {
++        std::lock_guard<std::mutex> lock(model->response_buffer_mutex);
++        state_cache_info += "\nGlitter native token trace (last two completed single-chat requests)\n";
++        for (const auto &turn : model->logi_turn_traces) state_cache_info += turn;
++    }
+     return state_cache_info;
+ }
+ 
+@@ -1484,6 +1508,10 @@ int Runtime::chat(int model_id, std::vector<std::string> inputs,
+         LOGI("forcing output language to English\n");
+     }
+ 
++    if (model->logi_chat) {
++        enable_reasoning = force_reasoning = false;
++        force_lang = 0;
++    }
+     log_chat_inputs_once(model_id, *model, inputs, roles_map);
+ 
+     auto input_text = apply_chat_template(model_id, inputs, enable_reasoning, add_generation_prompt, roles_map);
+@@ -1498,6 +1526,23 @@ int Runtime::chat(int model_id, std::vector<std::string> inputs,
+     Tensor1D logits;
+     std::vector<int> tokens_to_prefill;
+     auto node = model->backend->match_and_load_state(text_ids, tokens_to_prefill);
++    const bool trace = model->logi_chat && max_length > 0;
++    std::string turn_trace;
++    if (trace) turn_trace = glitter::token_line("cached prefix IDs:", node->ids);
++    int last_sample = -1;
++    // Glitter token probability inspector: off unless enabled from the app; read-only.
++    glitter::probe::Recorder probe;
++    std::vector<float> probe_post;
++    if (max_length > 0) {
++        glitter::probe::SamplerSettings probe_settings;
++        probe_settings.temperature = model->sampler->get_temperature();
++        probe_settings.top_k = model->sampler->get_top_k();
++        probe_settings.top_p = model->sampler->get_top_p();
++        probe_settings.presence = model->sampler->get_presence_penalty();
++        probe_settings.frequency = model->sampler->get_frequency_penalty();
++        probe_settings.decay = model->sampler->get_penalty_decay();
++        probe.begin(text_ids, node->ids.size(), (size_t)model->backend->get_num_vocab(), probe_settings);
++    }
+     LOGI("matched state cache for prefix: \"%s\"", escape_special_chars(model->tokenizer->decode(node->ids)).c_str());
+ 
+     if (tokens_to_prefill.size() > 0) {
+@@ -1508,7 +1553,16 @@ int Runtime::chat(int model_id, std::vector<std::string> inputs,
+ 
+         // Split text by image tags and token count, then process each chunk
+         int checkpoint_interval = _get_prefill_checkpoint_interval((int) tokens_to_prefill.size());
+-        auto token_chunks = split_text_by_image_and_token_num(text_to_prefill, checkpoint_interval, model_id);
++        std::vector<TokenChunk> token_chunks;
++        if (model->logi_chat) {
++            // Keep the original tokenizer boundaries on the text-only Logi path.
++            for (size_t i = 0; i < tokens_to_prefill.size(); i += checkpoint_interval) {
++                auto end = std::min(i + checkpoint_interval, tokens_to_prefill.size());
++                token_chunks.push_back({{tokens_to_prefill.begin() + i, tokens_to_prefill.begin() + end}, false, ""});
++            }
++        } else {
++            token_chunks = split_text_by_image_and_token_num(text_to_prefill, checkpoint_interval, model_id);
++        }
+ 
+         for (const auto& chunk : token_chunks) {
+             if (chunk.is_image) {
+@@ -1571,6 +1625,7 @@ int Runtime::chat(int model_id, std::vector<std::string> inputs,
+                     LOGE("failed to eval logits\n");
+                     return ret;
+                 }
++                if (trace) turn_trace += glitter::token_line("evaluated prefill IDs:", chunk.tokens);
+                 ret = model->backend->register_state_checkpoint(node, chunk.tokens, logits);
+                 if (ret) {
+                     model->is_generating = false;
+@@ -1722,6 +1777,11 @@ int Runtime::chat(int model_id, std::vector<std::string> inputs,
+             if (!model->decode_samples_us.empty()) model->decode_samples_us.back().duration_us += elapsed;
+             return status;
+         };
++        if (probe.active()) {
++            // Raw model logits, copied before penalties, masks and sampling touch them.
++            if (logits.dtype == TensorDType::F32) probe.copy_raw_f32(static_cast<const float *>(logits.data_ptr), logits.count);
++            else probe.copy_raw([&](size_t j) { return tensor1d_get_f32(logits, j); }, logits.count);
++        }
+         model->sampler->apply_penalties(logits, model->backend->get_num_vocab());
+ 
+         if (i <= 2 && first_token_ban_thinking_tag) {
+@@ -1751,6 +1811,18 @@ int Runtime::chat(int model_id, std::vector<std::string> inputs,
+             }
+         }
+         if (!device_advanced) decoded_idx = model->sampler->sample(logits, model->backend->get_num_vocab());
++        if (probe.active()) {
++            const bool probe_masked = i <= 2 && (first_token_ban_thinking_tag || force_lang == 1 || force_lang == 2);
++            if (device_advanced) {
++                probe.observe(nullptr, decoded_idx, true, probe_masked);
++            } else if (logits.dtype == TensorDType::F32) {
++                probe.observe(static_cast<const float *>(logits.data_ptr), decoded_idx, false, probe_masked);
++            } else {
++                probe_post.resize(logits.count);
++                for (size_t j = 0; j < logits.count; ++j) probe_post[j] = tensor1d_get_f32(logits, j);
++                probe.observe(probe_post.data(), decoded_idx, false, probe_masked);
++            }
++        }
+         if (proposal_submitted) {
+             if (decoded_idx == proposed_idx) device_advanced = true;
+             else {
+@@ -1759,6 +1831,7 @@ int Runtime::chat(int model_id, std::vector<std::string> inputs,
+             }
+         }
+         timing.mark(DecodeStepTiming::Sample);
++        last_sample = decoded_idx;
+         if (decoded_idx == 0) {
+             if (device_pending) {
+                 ret = discard_device();
+@@ -1786,6 +1859,7 @@ int Runtime::chat(int model_id, std::vector<std::string> inputs,
+             if (tokens_end_with_next(response_ids_raw, decoded_idx, stop_code)) {
+                 LOGD("stop code found: %s\n", escape_special_chars(model->tokenizer->decode(stop_code)).c_str());
+                 eos_found = true;
++                probe.mark_last(glitter::probe::kStopToken);
+                 {
+                     std::lock_guard<std::mutex> lock(model->response_buffer_mutex);
+                     model->response_buffer_eos_found = true;
+@@ -1805,6 +1879,7 @@ int Runtime::chat(int model_id, std::vector<std::string> inputs,
+                 ret = discard_device();
+                 if (ret) { model->is_generating = false; return ret; }
+             }
++            if (!eos_found) probe.mark_last(glitter::probe::kStopSignal);
+             LOGD("stopping generation, eos_found: %d, stop_signal: %d\n", eos_found, model->stop_signal.load());
+             break;
+         }
+@@ -1831,6 +1906,7 @@ int Runtime::chat(int model_id, std::vector<std::string> inputs,
+         }
+ 
+         response_ids_raw.emplace_back(decoded_idx);
++        probe.mark_last(glitter::probe::kEmitted);
+         std::string decoded;
+         std::string callback_response;
+         {
+@@ -1886,6 +1962,14 @@ int Runtime::chat(int model_id, std::vector<std::string> inputs,
+         }
+     }
+ 
++    if (trace) {
++        turn_trace += glitter::token_line("evaluated decode IDs:", response_ids_raw);
++        turn_trace += "last sampled ID: " + std::to_string(last_sample) + "\n\n";
++        std::lock_guard<std::mutex> lock(model->response_buffer_mutex);
++        if (model->logi_turn_traces.size() == 2) model->logi_turn_traces.pop_front();
++        model->logi_turn_traces.push_back(std::move(turn_trace));
++    }
++    probe.finish(model->stop_signal.load() ? glitter::probe::kStopped : glitter::probe::kCompleted, &response_ids_raw);
+     model->stop_signal = false;
+ 
+     model->backend->cleanup_state_tree();
+@@ -1903,6 +1987,10 @@ int Runtime::chat_batch(int model_id, std::vector<std::vector<std::string>> inpu
+         return RWKV_ERROR_RUNTIME | RWKV_ERROR_INVALID_PARAMETERS;
+     }
+     auto &model = _models.at(model_id);
++    if (model->logi_chat) {
++        enable_reasoning = force_reasoning = false;
++        std::fill(force_langs.begin(), force_langs.end(), 0);
++    }
+     DecodeStepTiming call_timing("batch_call", model_id, -1, batch_size);
+     if (model->backend == nullptr || model->tokenizer == nullptr) {
+         return RWKV_ERROR_RUNTIME | RWKV_ERROR_INVALID_PARAMETERS;
+diff --git a/src/runtime.h b/src/runtime.h
+index a73fa19..c6e6d7f 100644
+--- a/src/runtime.h
++++ b/src/runtime.h
+@@ -56,6 +56,8 @@ struct ModelInstance {
+     std::string model_path;
+     std::string backend_name;
+     std::string tokenizer_path;
++    bool logi_chat = false;
++    std::deque<std::string> logi_turn_traces; // guarded by response_buffer_mutex
+     std::unique_ptr<execution_provider, std::function<void(execution_provider*)>> backend;
+     std::unique_ptr<tokenizer_base, std::function<void(tokenizer_base*)>> tokenizer;
+     std::unique_ptr<NucleusSampler> sampler;

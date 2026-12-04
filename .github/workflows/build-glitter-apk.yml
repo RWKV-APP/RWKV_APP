@@ -1,0 +1,109 @@
+name: Build RWKV Glitter APK
+
+on:
+  pull_request:
+    branches: [glitter]
+  workflow_dispatch:
+  push:
+    branches: [glitter]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Checkout adapter
+        uses: actions/checkout@v4
+        with:
+          repository: RWKV-APP/rwkv_mobile_flutter
+          ref: 22dd913d014a7b5fbdfbfaf273ca91b81a80e3fa
+          path: rwkv_mobile_flutter
+      - name: Checkout matching native runtime
+        uses: actions/checkout@v4
+        with:
+          repository: RWKV-APP/rwkv-mobile
+          ref: ae3ca4b97ad8d33710f6e9e4f338458b8f84ff10
+          path: rwkv-mobile
+      - name: Build Glitter native libraries
+        run: |
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'ndk;28.2.13676358'
+          rustup target add --toolchain stable aarch64-linux-android
+          rustup target add --toolchain 1.89.0 aarch64-linux-android
+          ANDROID_NDK_HOME="$ANDROID_HOME/ndk/28.2.13676358" bash tools/logi/build_android.sh rwkv-mobile rwkv_mobile_flutter
+      - uses: actions/setup-java@v4
+        with:
+          distribution: zulu
+          java-version: '21'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.47.5'
+          channel: stable
+          cache: true
+      - name: Point at adapter checkout
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          source = Path('pubspec.yaml').read_text()
+          overrides = source.split('dependency_overrides:\n', 1)[1].split('\ndev_dependencies:', 1)[0]
+          Path('pubspec_overrides.yaml').write_text('dependency_overrides:\n' + overrides.replace('path: ../rwkv_mobile_flutter', 'path: ./rwkv_mobile_flutter'))
+          PY
+      - name: Placeholder config
+        run: |
+          touch .env assets/filter.txt
+          echo '{}' > .env.web-demo.json
+      - name: Dependencies and localizations
+        run: |
+          flutter pub get
+          dart pub global activate intl_utils 2.8.14
+          dart pub global run intl_utils:generate
+      - name: Learning journal, session export and chat storage tests
+        run: |
+          if ! ldconfig -p | grep -q 'libsqlite3.so '; then sudo apt-get update && sudo apt-get install -y libsqlite3-dev; fi
+          flutter test --no-pub test/journal test/session test/drift test/chat_history_test.dart test/msg_node_test.dart
+      - name: Write release signing config
+        if: github.event_name != 'pull_request'
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "::warning::Release keystore secrets not set; signing with a throwaway debug key (install will not update)."
+            exit 0
+          fi
+          printf '%s' "$KEYSTORE_BASE64" | base64 -d > android/glitter-release.jks
+          {
+            echo "storeFile=glitter-release.jks"
+            echo "storePassword=$KEYSTORE_PASSWORD"
+            echo "keyAlias=$KEY_ALIAS"
+            echo "keyPassword=$KEY_PASSWORD"
+          } > android/key.properties
+      - name: Build arm64 APK
+        # 1000 + run number keeps the version code above the 768 the earlier builds carried.
+        run: flutter build apk --release --no-pub --target-platform android-arm64 --build-name=4.9.3 --build-number=$((1000 + ${{ github.run_number }})) --dart-define-from-file=.env.web-demo.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RWKV-Glitter-arm64
+          path: build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/glitter'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: RWKV-Glitter-arm64
+      - name: Publish APK as a release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mv app-release.apk RWKV-Glitter.apk
+          gh release create "glitter-${{ github.run_number }}" RWKV-Glitter.apk --repo "$GITHUB_REPOSITORY" --title "RWKV Glitter build ${{ github.run_number }}" --notes "Glitter for Android" --target "${{ github.sha }}"

@@ -266,7 +266,9 @@ extension $ChatMessageActions on _Chat {
     // Alert.success(S.current.new_chat_started);
     dismissNewConversationGuide();
     P.msg._clear();
-    P.rwkvGeneration.clearStates();
+    // Learning sessions keep the native state cache so the ordinary Chat's
+    // cached context is not evicted; their own state is rebuilt from their text.
+    if (P.journal.space.q != ChatSpace.learning) P.rwkvGeneration.clearStates();
     P.conversation.currentCreatedAtUS.q = P.msg.msgNode.q.createAtInUS;
   }
 

@@ -16,6 +16,7 @@ import 'package:zone/func/extensions/num.dart';
 import 'package:zone/gen/l10n.dart';
 import 'package:zone/model/demo_type.dart';
 import 'package:zone/store/p.dart';
+import 'package:zone/widgets/journal/reward_star_toggle.dart';
 import 'package:zone/widgets/sending_interaction.dart';
 import 'package:zone/widgets/talk/tts_voice_source_panels.dart';
 
@@ -254,6 +255,7 @@ class InputTextField extends ConsumerWidget {
                       ),
                     ),
                   ),
+                  if (isChat) const RewardStarToggle(),
                   SendingInteraction(preferredDemoType: preferredDemoType ?? .chat),
                 ],
               ),

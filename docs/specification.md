@@ -7,6 +7,10 @@ This is the canonical entrypoint for product and process truth in `rwkv_app`.
 
 When the user says `Specification flow` or `Specification`, treat that wording as this repository's specification synchronization and self-evolution workflow unless the surrounding request clearly names another artifact. Read this file, `docs/specs/01-authority-map.md`, the relevant canonical owner, and current conflicts before changing product behavior.
 
+## Glitter Android deployment
+
+`SPEC-GLITTER-LOGI-CHAT` applies to local GGUF filenames beginning with `Logi-` (case-insensitive) in Glitter's Android build. Native text chat uses the trained system introduction, blank lines between turns, and U+0017 after completed assistant replies. The native stop sequence is token 24. In single-response chat, the state-panel export includes the cached prefix, evaluated prefill, evaluated decode, and last sampled token IDs from the last two completed requests. Model acceptance uses a fresh conversation and Fixed sampling on the target handset.
+
 ## Current Truth Sources
 
 - Topic ownership and stable assertion IDs: `docs/specs/01-authority-map.md`
