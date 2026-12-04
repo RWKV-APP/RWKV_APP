@@ -85,6 +85,14 @@ extension $ChatGenerationCompletion on _Chat {
             decodeSpeed: snapshot.decodeSpeed,
             callingFunction: callingFunction,
           );
+          P.session._noteCompleted(
+            messageId: id,
+            status: RequestStatus.finalizedAfterInterrupt,
+            responseText: finalContent,
+            prefillSpeed: snapshot.prefillSpeed,
+            decodeSpeed: snapshot.decodeSpeed,
+            peakDecodeSpeed: snapshot.peakDecodeSpeed,
+          );
         }
         return;
       }
@@ -111,6 +119,15 @@ extension $ChatGenerationCompletion on _Chat {
         overrideBotContent: receivedTokens,
         persistToMessage: true,
       ),
+    );
+
+    P.session._noteCompleted(
+      messageId: id,
+      status: RequestStatus.completed,
+      responseText: receivedTokens,
+      prefillSpeed: finalPrefillSpeed,
+      decodeSpeed: finalDecodeSpeed,
+      peakDecodeSpeed: snapshotPeak,
     );
 
     _prefillAfterReply();
@@ -146,6 +163,7 @@ extension $ChatGenerationCompletion on _Chat {
     }
 
     receiveId.q = Config.chatPrefillId;
+    P.session._recordRequest(kind: RequestKind.cacheWarmupPrefill, responseMessageId: null, history: history, batchSize: 1);
     P.rwkvGeneration.sendMessages(history, maxLength: 0);
   }
 

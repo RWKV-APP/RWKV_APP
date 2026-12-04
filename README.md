@@ -24,4 +24,8 @@ If the **Glitter native token trace** section is not in the export, the Logi pro
 
 The export includes chat data. Save it locally or share it with your evaluator. The native trace retains the two most recent completed single-response requests for the loaded Logi model.
 
+## Session exports
+
+Each conversation gets a stable session ID, and each model change inside it starts a new model segment. For new replies the app records the exact turns and prompt it sent, whether the state cache was reused, and the Logi token trace, all tagged with the session and segment. Open the chat menu and choose **Session export** (or the archive button in the State panel) to share or save the current conversation as Markdown or JSON, its debug trace, or a research bundle ZIP with a SHA-256 manifest. **All sessions** is a separate export. Recording is local and can be switched off in the same sheet. Format: [docs/SESSION_EXPORT_SCHEMA.md](docs/SESSION_EXPORT_SCHEMA.md) (`glitter.session/1.0`).
+
 [Android builds](https://github.com/ruya-exe/RWKV_Glitter/actions/workflows/build-glitter-apk.yml) · [Releases](https://github.com/ruya-exe/RWKV_Glitter/releases) · [License](LICENSE)

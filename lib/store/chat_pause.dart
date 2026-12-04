@@ -81,6 +81,13 @@ extension $ChatPause on _Chat {
       if (responseStyleResumeRequest.slotConfigs != null) {
         await _setFastThinkingModeForResponseStyleBatch();
       }
+      P.session._recordRequest(
+        kind: RequestKind.continuation,
+        responseMessageId: id,
+        history: responseStyleResumeRequest.messages,
+        batchSize: responseStyleResumeRequest.slotConfigs?.length ?? 1,
+        multiRoute: responseStyleResumeRequest.slotConfigs != null,
+      );
       P.rwkvGeneration.sendMessages(
         responseStyleResumeRequest.messages,
         batchSize: responseStyleResumeRequest.slotConfigs == null && effectiveBatchEnabled.q ? effectiveBatchCount.q : 1,
@@ -92,6 +99,12 @@ extension $ChatPause on _Chat {
     }
     final batchResumeRequest = _buildBatchResumeRequest(messageId: id);
     if (batchResumeRequest != null) {
+      P.session._recordRequest(
+        kind: RequestKind.continuation,
+        responseMessageId: id,
+        history: batchResumeRequest.messages,
+        batchSize: batchResumeRequest.batchMessages.length,
+      );
       P.rwkvGeneration.sendMessages(
         batchResumeRequest.messages,
         batchSize: batchResumeRequest.batchMessages.length,
@@ -100,7 +113,14 @@ extension $ChatPause on _Chat {
       _scheduleRefreshLiveTokenCounts(messageId: id, liveBotContent: receivedTokens.q);
       return;
     }
-    P.rwkvGeneration.sendMessages(_history(), batchSize: effectiveBatchEnabled.q ? effectiveBatchCount.q : 1);
+    final List<String> resumeHistory = _history();
+    P.session._recordRequest(
+      kind: RequestKind.continuation,
+      responseMessageId: id,
+      history: resumeHistory,
+      batchSize: effectiveBatchEnabled.q ? effectiveBatchCount.q : 1,
+    );
+    P.rwkvGeneration.sendMessages(resumeHistory, batchSize: effectiveBatchEnabled.q ? effectiveBatchCount.q : 1);
     _scheduleRefreshLiveTokenCounts(messageId: id, liveBotContent: receivedTokens.q);
   }
 
@@ -193,6 +213,14 @@ extension $ChatPause on _Chat {
 
       final finalContent = await _readPausedFinalContent(snapshot);
       await _finalizePausedMessage(snapshot, finalContent);
+      P.session._noteCompleted(
+        messageId: snapshot.messageId,
+        status: RequestStatus.paused,
+        responseText: finalContent,
+        prefillSpeed: snapshot.prefillSpeed,
+        decodeSpeed: snapshot.decodeSpeed,
+        peakDecodeSpeed: snapshot.peakDecodeSpeed,
+      );
     } catch (e, stackTrace) {
       qqe("pause finalize failed: $e");
       P.rwkvGeneration.generating.q = false;
