@@ -1,6 +1,10 @@
+// Dart imports:
+import 'dart:typed_data';
+
 // Project imports:
 import 'package:zone/db/session_db.dart';
 import 'package:zone/func/journal/journal_ids.dart';
+import 'package:zone/func/session/token_probe.dart';
 import 'package:zone/model/session.dart';
 
 /// Why a segment ended.
@@ -134,6 +138,29 @@ class SessionService {
     return t;
   }
 
+  /// Stores a token probability capture under [request]'s own session and
+  /// segment. [blob] must parse (it is validated here, not at export).
+  Future<TokenProbeRecord> addTokenProbe(
+    RequestRecord request, {
+    required Uint8List blob,
+    required Map<String, Object?> meta,
+    required int nowMs,
+  }) async {
+    TokenProbeCapture.parse(blob);
+    final TokenProbeRecord p = TokenProbeRecord(
+      probeId: newId(),
+      requestId: request.requestId,
+      sessionId: request.sessionId,
+      segmentId: request.segmentId,
+      responseMessageId: request.responseMessageId,
+      capturedAtMs: nowMs,
+      meta: meta,
+      blob: blob,
+    );
+    await db.insertTokenProbe(p);
+    return p;
+  }
+
   /// Everything recorded for the conversation, or null when it has no session yet.
   Future<SessionData?> load(int conversationId) async {
     final SessionRecord? s = await db.sessionForConversation(conversationId);
@@ -143,6 +170,7 @@ class SessionService {
       segments: await db.segments(s.sessionId),
       requests: await db.requests(s.sessionId),
       traces: await db.traces(s.sessionId),
+      tokenProbes: await db.tokenProbes(s.sessionId),
     );
   }
 

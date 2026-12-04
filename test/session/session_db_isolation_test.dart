@@ -39,7 +39,7 @@ void main() {
     await journal.close();
 
     final SessionDatabase sessions = SessionDatabase(NativeDatabase(sessionFile));
-    expect(sessions.schemaVersion, 1);
+    expect(sessions.schemaVersion, 2);
     await recordResponse(
       SessionService(sessions),
       conversationId: 111,
@@ -51,13 +51,13 @@ void main() {
     final List<QueryRow> sTables = await sessions.customSelect("SELECT name FROM sqlite_master WHERE type = 'table'").get();
     expect({
       for (final QueryRow r in sTables) r.read<String>("name"),
-    }, containsAll(["session_meta", "session", "segment", "request", "trace"]));
+    }, containsAll(["session_meta", "session", "segment", "request", "trace", "token_probe"]));
     await sessions.close();
 
     chat = AppDatabase(NativeDatabase(chatFile));
     final List<QueryRow> tables = await chat.customSelect("SELECT name FROM sqlite_master WHERE type = 'table'").get();
     final Set<String> names = {for (final QueryRow r in tables) r.read<String>("name")};
-    expect(names.intersection({"session", "segment", "request", "trace", "session_meta"}), isEmpty);
+    expect(names.intersection({"session", "segment", "request", "trace", "session_meta", "token_probe"}), isEmpty);
     expect(await chat.getMessagesByIds([1000]), hasLength(1));
     final QueryRow v = await chat.customSelect("PRAGMA user_version").getSingle();
     expect(v.read<int>("user_version"), 8);

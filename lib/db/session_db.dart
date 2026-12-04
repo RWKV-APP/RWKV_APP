@@ -7,6 +7,7 @@ import 'package:drift_flutter/drift_flutter.dart';
 import 'package:path_provider/path_provider.dart';
 
 // Project imports:
+import 'package:zone/func/session/token_probe.dart';
 import 'package:zone/model/session.dart';
 
 /// Local store for session recording (session IDs, model segments, inference
@@ -32,17 +33,19 @@ class SessionDatabase extends GeneratedDatabase {
   Iterable<TableInfo<Table, dynamic>> get allTables => const [];
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   @override
   MigrationStrategy get migration {
     return MigrationStrategy(
       onCreate: (Migrator m) async {
         await _migrateTo1();
+        await _migrateTo2();
       },
       onUpgrade: (Migrator m, int from, int to) async {
         // Additive steps only. Version 1 is the first schema.
         if (from < 1) await _migrateTo1();
+        if (from < 2) await _migrateTo2();
       },
     );
   }
@@ -75,6 +78,18 @@ class SessionDatabase extends GeneratedDatabase {
     await customStatement("CREATE INDEX IF NOT EXISTS request_by_session ON request (session_id, created_at_ms)");
     await customStatement("CREATE INDEX IF NOT EXISTS request_by_message ON request (response_message_id, created_at_ms)");
     await customStatement("CREATE INDEX IF NOT EXISTS trace_by_session ON trace (session_id, captured_at_ms)");
+  }
+
+  /// Version 2: token probability captures (one row per captured request).
+  Future<void> _migrateTo2() async {
+    await customStatement(
+      "CREATE TABLE IF NOT EXISTS token_probe ("
+      "probe_id TEXT NOT NULL PRIMARY KEY, request_id TEXT NOT NULL, session_id TEXT NOT NULL, segment_id TEXT NOT NULL, "
+      "response_message_id INTEGER, captured_at_ms INTEGER NOT NULL, meta TEXT NOT NULL, blob BLOB NOT NULL)",
+    );
+    await customStatement("CREATE INDEX IF NOT EXISTS token_probe_by_session ON token_probe (session_id, captured_at_ms)");
+    await customStatement("CREATE INDEX IF NOT EXISTS token_probe_by_message ON token_probe (response_message_id, captured_at_ms)");
+    await customStatement("CREATE INDEX IF NOT EXISTS token_probe_by_request ON token_probe (request_id)");
   }
 
   // ---------------------------------------------------------------------------
@@ -138,6 +153,7 @@ class SessionDatabase extends GeneratedDatabase {
   /// Removes everything recorded for a session (used when its conversation is deleted).
   Future<void> deleteSession(String sessionId) async {
     await transaction(() async {
+      await customStatement("DELETE FROM token_probe WHERE session_id = ?", [sessionId]);
       await customStatement("DELETE FROM trace WHERE session_id = ?", [sessionId]);
       await customStatement("DELETE FROM request WHERE session_id = ?", [sessionId]);
       await customStatement("DELETE FROM segment WHERE session_id = ?", [sessionId]);
@@ -319,5 +335,52 @@ class SessionDatabase extends GeneratedDatabase {
       variables: [Variable.withString(kind)],
     ).getSingleOrNull();
     return row == null ? null : _traceFromRow(row);
+  }
+
+  // ---------------------------------------------------------------------------
+  // Token probes
+  // ---------------------------------------------------------------------------
+
+  TokenProbeRecord _probeFromRow(QueryRow r) => TokenProbeRecord(
+    probeId: r.read<String>("probe_id"),
+    requestId: r.read<String>("request_id"),
+    sessionId: r.read<String>("session_id"),
+    segmentId: r.read<String>("segment_id"),
+    responseMessageId: r.readNullable<int>("response_message_id"),
+    capturedAtMs: r.read<int>("captured_at_ms"),
+    meta: (jsonDecode(r.read<String>("meta")) as Map).cast<String, Object?>(),
+    blob: r.read<Uint8List>("blob"),
+  );
+
+  Future<void> insertTokenProbe(TokenProbeRecord p) async {
+    await customStatement(
+      "INSERT INTO token_probe (probe_id, request_id, session_id, segment_id, response_message_id, captured_at_ms, meta, blob) "
+      "VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+      [p.probeId, p.requestId, p.sessionId, p.segmentId, p.responseMessageId, p.capturedAtMs, jsonEncode(p.meta), p.blob],
+    );
+  }
+
+  Future<List<TokenProbeRecord>> tokenProbes(String sessionId) async {
+    final List<QueryRow> rows = await customSelect(
+      "SELECT * FROM token_probe WHERE session_id = ? ORDER BY captured_at_ms, rowid",
+      variables: [Variable.withString(sessionId)],
+    ).get();
+    return [for (final QueryRow r in rows) _probeFromRow(r)];
+  }
+
+  Future<List<TokenProbeRecord>> tokenProbesForMessage(int messageId) async {
+    final List<QueryRow> rows = await customSelect(
+      "SELECT * FROM token_probe WHERE response_message_id = ? ORDER BY captured_at_ms, rowid",
+      variables: [Variable.withInt(messageId)],
+    ).get();
+    return [for (final QueryRow r in rows) _probeFromRow(r)];
+  }
+
+  /// Response message IDs that have at least one capture.
+  Future<Set<int>> messagesWithTokenProbes() async {
+    final List<QueryRow> rows = await customSelect(
+      "SELECT DISTINCT response_message_id AS id FROM token_probe WHERE response_message_id IS NOT NULL",
+    ).get();
+    return {for (final QueryRow r in rows) r.read<int>("id")};
   }
 }
