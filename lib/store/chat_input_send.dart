@@ -52,6 +52,9 @@ extension $ChatInputSend on _Chat {
       }
     }
 
+    // Star toggle: metadata only. The typed text is sent unchanged.
+    final praiseCapture = inSee ? null : P.journal._capturePraise();
+    if (!inSee) P.journal._noteSend();
     focusNode.unfocus();
     textInInput.q = "";
 
@@ -122,7 +125,9 @@ extension $ChatInputSend on _Chat {
       return;
     }
 
-    await send(textToSend);
+    final ComposedSend composed = composeSend(textToSend, starArmed: praiseCapture != null);
+    await send(composed.modelText);
+    if (praiseCapture != null) await P.journal._applyPraise(praiseCapture);
   }
 
   Future<void> onEditingComplete() async {
@@ -466,6 +471,7 @@ extension $ChatInputSend on _Chat {
       final List<ResponseStyleRoute> routes = responseStyle.q.enabledRoutesInOrder;
       if (routes.length > 1) {
         await _setFastThinkingModeForResponseStyleBatch();
+        P.journal._recordGeneration(receiveId: receiveId, history: history, batchSize: routes.length, multiRoute: true);
         if (_shouldUseResponseStyleBatchExecution(routes.length)) {
           final List<to_rwkv.ChatBatchSlotConfig> slotConfigs = _buildResponseStyleSlotConfigs(
             history: history,
@@ -496,6 +502,11 @@ extension $ChatInputSend on _Chat {
       final List<String> singleRouteHistory = _buildRequestHistoryForResponseStyleRoute(
         history: history,
         route: route,
+      );
+      P.journal._recordGeneration(
+        receiveId: receiveId,
+        history: singleRouteHistory,
+        batchSize: effectiveBatchEnabled.q ? effectiveBatchCount.q : 1,
       );
       P.rwkvGeneration.sendMessages(
         singleRouteHistory,

@@ -70,6 +70,7 @@ extension $ChatPause on _Chat {
       paused: false,
       callingFunction: "resumeMessageById",
     );
+    P.journal._noteContinuation(id);
     _liveTokenCountThrottler.cancel();
     final bool resumedSequentially = await _resumeResponseStyleSequentialMessage(messageId: id);
     if (resumedSequentially) {

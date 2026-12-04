@@ -48,6 +48,7 @@ class _App extends RawApp {
     // Finish SQLite callbacks while their Dart isolate is still alive.
     await (_closingDatabase ??= _db.close());
     qqq("Chat database closed before app exit");
+    await P.journal._close();
     return ui.AppExitResponse.exit;
   }
 

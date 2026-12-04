@@ -130,10 +130,11 @@ class _ChatAppBar extends ConsumerWidget {
     final backgroundColor = qt.appBarBgC;
     final modelButton = ModelSelectButton(preferredDemoType: preferredDemoType, prominent: inFlow);
     final s = S.of(context);
+    final inLearning = ref.watch(P.journal.inLearning);
     final title = switch (preferredDemoType) {
       .see => s.see,
       .tts => s.tts,
-      _ => ref.watch(P.app.pageKey) == .neko ? s.neko : s.chat,
+      _ => ref.watch(P.app.pageKey) == .neko ? s.neko : (inLearning ? s.journal_learning : s.chat),
     };
 
     return Column(
@@ -181,9 +182,9 @@ class _ChatAppBar extends ConsumerWidget {
                             mainAxisSize: .min,
                             crossAxisAlignment: .end,
                             children: [
-                              const Text(
-                                Config.appTitle,
-                                style: TextStyle(fontSize: 16, fontWeight: .w600),
+                              Text(
+                                inLearning && preferredDemoType == .chat ? s.journal_learning : Config.appTitle,
+                                style: const TextStyle(fontSize: 16, fontWeight: .w600),
                               ),
                               Padding(
                                 padding: const .only(bottom: 3, left: 1),
