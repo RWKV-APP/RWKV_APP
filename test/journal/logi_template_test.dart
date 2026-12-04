@@ -20,15 +20,27 @@ void main() {
     test("native sources are byte-identical to the glitter-9 baseline", () {
       // Any change to the native template, detection or token handling must be
       // deliberate: update these pins together with the native test.
+      // runtime.patch and build_android.sh were re-pinned for the read-only
+      // token probability inspector (glitter_probe.h); the template hunks
+      // below are unchanged from the glitter-9 baseline.
       const Map<String, String> pinned = {
         "tools/logi/logi_chat.h": "0fbb628c803a800551b3280138dfacbfb200320ac1b2f2f5c278fdf276588853",
-        "tools/logi/runtime.patch": "9a061f7900f19442e2de4f052defc5b3ebfc54a0e235b2b63d915bd8e06e327e",
+        "tools/logi/runtime.patch": "02281d4f86a220bad33f0975c64cf4da72a30253d2c09dd637bd0067026a3845",
         "tools/logi/test_chat.cpp": "0c4b524e0d6062706a58593807cb62a4d169335bcfd35c3faba40527bdab5a8f",
-        "tools/logi/build_android.sh": "8e3ba171e28168b038e6e6de1152c35e659f2719ef4335cb12881c0d429927a2",
+        "tools/logi/build_android.sh": "e7a8a4aded6469896be1ccde5bc6822d0fac24357b5f2076226830be59025632",
       };
       for (final MapEntry<String, String> entry in pinned.entries) {
         final List<int> bytes = File(entry.key).readAsBytesSync();
         expect(sha256.convert(bytes).toString(), entry.value, reason: entry.key);
+      }
+      final String patch = File("tools/logi/runtime.patch").readAsStringSync();
+      for (final String line in const [
+        "+    loaded.logi_chat = glitter::is_logi_gguf(model_path);",
+        "+        set_eos_token(ret_model_id, \"\\x17\");",
+        "+        return glitter::logi_template(model->prompt.rfind(\"System:\", 0) == 0 ? model->prompt : std::string(), inputs, resolved_roles, add_generation_prompt);",
+        "+        enable_reasoning = force_reasoning = false;",
+      ]) {
+        expect(patch.contains(line), isTrue, reason: line);
       }
     });
 
