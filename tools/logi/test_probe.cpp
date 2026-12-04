@@ -1,6 +1,6 @@
 // Host-side tests for glitter_probe.h, built in CI by build_android.sh against
 // the pinned rwkv-mobile sampler.cpp:
-//   g++ -std=c++17 -O2 -I<rwkv-mobile>/src test_probe.cpp <rwkv-mobile>/src/sampler.cpp
+//   g++ -std=c++17 -O2 -DHALF_ENABLE_F16C_INTRINSICS=0 -I<rwkv-mobile>/src test_probe.cpp <rwkv-mobile>/src/sampler.cpp
 //   ./a.out <golden.bin> [--write-golden]
 #include "glitter_probe.h"
 #include "sampler.h"
