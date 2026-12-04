@@ -124,7 +124,13 @@ void main() {
     });
 
     test("empty context still cues an assistant turn", () {
-      final RenderedTraining r = renderTraining(templateId: kLogiTemplateId, system: "", contextContents: [], contextRoles: [], response: "Hello");
+      final RenderedTraining r = renderTraining(
+        templateId: kLogiTemplateId,
+        system: "",
+        contextContents: [],
+        contextRoles: [],
+        response: "Hello",
+      );
       expect(r.full, "Assistant: Hello\x17");
     });
   });
