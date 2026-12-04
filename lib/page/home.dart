@@ -33,6 +33,8 @@ class PageHome extends ConsumerWidget {
     final isDesktop = ref.watch(P.app.isDesktop);
     final showAlbatross = ref.watch(P.albatrossRuntime.canShowHomeEntry);
     final features = [
+      const _LearningButton(),
+      const _JournalButton(),
       const _CompletionButton(),
       if (isDesktop) const _WebDemoButton(),
     ];
@@ -349,15 +351,49 @@ class _ChatButton extends ConsumerWidget {
 
     return _HomeCard(
       heightsKey: 'chat',
-      onTap: () {
-        P.albatrossRuntime.disableExternalMode();
-        P.chat.startNewChat();
-        push(.chat);
-      },
+      onTap: P.journal.openOrdinaryChat,
       color: Colors.blueAccent,
       icon: const FaIcon(FontAwesomeIcons.comments, color: Colors.white),
       title: s.chat,
       description: s.chat_with_rwkv_model,
+    );
+  }
+}
+
+class _LearningButton extends ConsumerWidget {
+  const _LearningButton();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final theme = Theme.of(context);
+    final s = S.of(context);
+
+    return _HomeCard(
+      heightsKey: 'learning',
+      onTap: P.journal.openLearningHub,
+      color: theme.colorScheme.primary,
+      icon: const Icon(Icons.school_rounded, color: Colors.white),
+      title: s.journal_learning,
+      description: s.journal_learning_desc,
+    );
+  }
+}
+
+class _JournalButton extends ConsumerWidget {
+  const _JournalButton();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final theme = Theme.of(context);
+    final s = S.of(context);
+
+    return _HomeCard(
+      heightsKey: 'journal',
+      onTap: P.journal.openJournal,
+      color: theme.colorScheme.secondary,
+      icon: const Icon(Icons.menu_book_rounded, color: Colors.white),
+      title: s.journal_training_journal,
+      description: s.journal_training_journal_desc,
     );
   }
 }

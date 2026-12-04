@@ -21,6 +21,8 @@ import 'package:zone/page/completion/completion_page.dart';
 import 'package:zone/page/conversation.dart';
 import 'package:zone/page/font_settings.dart';
 import 'package:zone/page/home.dart';
+import 'package:zone/page/journal.dart';
+import 'package:zone/page/learning.dart';
 import 'package:zone/page/ocr.dart';
 import 'package:zone/page/othello.dart';
 import 'package:zone/page/see.dart';
@@ -62,11 +64,13 @@ enum PageKey {
   test2,
   apiServer,
   webDemo,
+  learning,
+  journal,
   ;
 
   String get path => "/$name";
 
-  bool get hasTransition => {chat, completion, advancedSettings, fontSettings, rolePlaying}.contains(this);
+  bool get hasTransition => {chat, completion, advancedSettings, fontSettings, rolePlaying, learning, journal}.contains(this);
 
   Widget scaffold(Map<String, String> param) => switch (this) {
     chat => const PageChat(),
@@ -113,6 +117,8 @@ enum PageKey {
     test2 => const PageTest2(),
     apiServer => const PageApiServer(),
     webDemo => const PageWebDemo(),
+    learning => const PageLearning(),
+    journal => const PageJournal(),
   };
 
   GoRoute get route {

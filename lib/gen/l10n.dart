@@ -8931,6 +8931,536 @@ class S {
       args: [],
     );
   }
+
+  /// `Learning`
+  String get journal_learning {
+    return Intl.message(
+      'Learning',
+      name: 'journal_learning',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Lessons and practice in their own sessions`
+  String get journal_learning_desc {
+    return Intl.message(
+      'Lessons and practice in their own sessions',
+      name: 'journal_learning_desc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Learning sessions are kept apart from your ordinary chats. Each one has its own conversation and its own context, so going back and forth never replaces the other.`
+  String get journal_learning_intro {
+    return Intl.message(
+      'Learning sessions are kept apart from your ordinary chats. Each one has its own conversation and its own context, so going back and forth never replaces the other.',
+      name: 'journal_learning_intro',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `New lesson`
+  String get journal_new_lesson {
+    return Intl.message(
+      'New lesson',
+      name: 'journal_new_lesson',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No lessons yet. Start one and it will show up here.`
+  String get journal_no_lessons {
+    return Intl.message(
+      'No lessons yet. Start one and it will show up here.',
+      name: 'journal_no_lessons',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Lessons`
+  String get journal_lessons {
+    return Intl.message('Lessons', name: 'journal_lessons', desc: '', args: []);
+  }
+
+  /// `Delete lesson`
+  String get journal_delete_lesson {
+    return Intl.message(
+      'Delete lesson',
+      name: 'journal_delete_lesson',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Delete this lesson? Anything you saved from it stays in the Training Journal.`
+  String get journal_delete_lesson_message {
+    return Intl.message(
+      'Delete this lesson? Anything you saved from it stays in the Training Journal.',
+      name: 'journal_delete_lesson_message',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Training Journal`
+  String get journal_training_journal {
+    return Intl.message(
+      'Training Journal',
+      name: 'journal_training_journal',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Review saved exchanges, rewards and corrections`
+  String get journal_training_journal_desc {
+    return Intl.message(
+      'Review saved exchanges, rewards and corrections',
+      name: 'journal_training_journal_desc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Reward Logi's last reply with this message`
+  String get journal_star_tooltip {
+    return Intl.message(
+      'Reward Logi\'s last reply with this message',
+      name: 'journal_star_tooltip',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Star on: this message will reward Logi's last reply`
+  String get journal_star_on {
+    return Intl.message(
+      'Star on: this message will reward Logi\'s last reply',
+      name: 'journal_star_on',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Star off`
+  String get journal_star_off {
+    return Intl.message(
+      'Star off',
+      name: 'journal_star_off',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Rewarded`
+  String get journal_rewarded {
+    return Intl.message(
+      'Rewarded',
+      name: 'journal_rewarded',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Reward removed`
+  String get journal_reward_removed {
+    return Intl.message(
+      'Reward removed',
+      name: 'journal_reward_removed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `There is no Logi reply to reward yet, so no star was added`
+  String get journal_no_reply_to_reward {
+    return Intl.message(
+      'There is no Logi reply to reward yet, so no star was added',
+      name: 'journal_no_reply_to_reward',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Logi's last reply can't take a star yet, so no star was added`
+  String get journal_reply_not_rewardable {
+    return Intl.message(
+      'Logi\'s last reply can\'t take a star yet, so no star was added',
+      name: 'journal_reply_not_rewardable',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Reward this reply`
+  String get journal_reward {
+    return Intl.message(
+      'Reward this reply',
+      name: 'journal_reward',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Remove reward`
+  String get journal_remove_reward {
+    return Intl.message(
+      'Remove reward',
+      name: 'journal_remove_reward',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Edit reward`
+  String get journal_edit_reward {
+    return Intl.message(
+      'Edit reward',
+      name: 'journal_edit_reward',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Save to Journal`
+  String get journal_save_to_journal {
+    return Intl.message(
+      'Save to Journal',
+      name: 'journal_save_to_journal',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Saved to Journal`
+  String get journal_saved {
+    return Intl.message(
+      'Saved to Journal',
+      name: 'journal_saved',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Already in the Journal`
+  String get journal_already_saved {
+    return Intl.message(
+      'Already in the Journal',
+      name: 'journal_already_saved',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Open Training Journal`
+  String get journal_open_journal {
+    return Intl.message(
+      'Open Training Journal',
+      name: 'journal_open_journal',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Reward value`
+  String get journal_reward_value {
+    return Intl.message(
+      'Reward value',
+      name: 'journal_reward_value',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Reason (optional)`
+  String get journal_reason {
+    return Intl.message(
+      'Reason (optional)',
+      name: 'journal_reason',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Note (optional)`
+  String get journal_note {
+    return Intl.message(
+      'Note (optional)',
+      name: 'journal_note',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enter a number`
+  String get journal_invalid_number {
+    return Intl.message(
+      'Enter a number',
+      name: 'journal_invalid_number',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Save`
+  String get journal_save {
+    return Intl.message('Save', name: 'journal_save', desc: '', args: []);
+  }
+
+  /// `Delete`
+  String get journal_delete {
+    return Intl.message('Delete', name: 'journal_delete', desc: '', args: []);
+  }
+
+  /// `Cancel`
+  String get journal_cancel {
+    return Intl.message('Cancel', name: 'journal_cancel', desc: '', args: []);
+  }
+
+  /// `Changes saved`
+  String get journal_changes_saved {
+    return Intl.message(
+      'Changes saved',
+      name: 'journal_changes_saved',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Nothing here yet. Long-press a Logi reply and choose Save to Journal, or turn on the star while you praise Logi.`
+  String get journal_empty {
+    return Intl.message(
+      'Nothing here yet. Long-press a Logi reply and choose Save to Journal, or turn on the star while you praise Logi.',
+      name: 'journal_empty',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Included`
+  String get journal_included {
+    return Intl.message(
+      'Included',
+      name: 'journal_included',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Excluded`
+  String get journal_excluded {
+    return Intl.message(
+      'Excluded',
+      name: 'journal_excluded',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Exchange`
+  String get journal_type_sft {
+    return Intl.message(
+      'Exchange',
+      name: 'journal_type_sft',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Reward`
+  String get journal_type_reward {
+    return Intl.message(
+      'Reward',
+      name: 'journal_type_reward',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Preference pair`
+  String get journal_type_preference {
+    return Intl.message(
+      'Preference pair',
+      name: 'journal_type_preference',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Context`
+  String get journal_context {
+    return Intl.message('Context', name: 'journal_context', desc: '', args: []);
+  }
+
+  /// `Logi's original reply`
+  String get journal_original_response {
+    return Intl.message(
+      'Logi\'s original reply',
+      name: 'journal_original_response',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Corrected reply (optional)`
+  String get journal_corrected_response {
+    return Intl.message(
+      'Corrected reply (optional)',
+      name: 'journal_corrected_response',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Chosen reply`
+  String get journal_chosen {
+    return Intl.message(
+      'Chosen reply',
+      name: 'journal_chosen',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Rejected reply`
+  String get journal_rejected {
+    return Intl.message(
+      'Rejected reply',
+      name: 'journal_rejected',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Make preference pair`
+  String get journal_make_preference {
+    return Intl.message(
+      'Make preference pair',
+      name: 'journal_make_preference',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Delete journal entry`
+  String get journal_delete_example {
+    return Intl.message(
+      'Delete journal entry',
+      name: 'journal_delete_example',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Delete this entry? Your chats are not affected.`
+  String get journal_delete_example_message {
+    return Intl.message(
+      'Delete this entry? Your chats are not affected.',
+      name: 'journal_delete_example_message',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Export`
+  String get journal_export {
+    return Intl.message('Export', name: 'journal_export', desc: '', args: []);
+  }
+
+  /// `Also export excluded entries`
+  String get journal_export_include_excluded {
+    return Intl.message(
+      'Also export excluded entries',
+      name: 'journal_export_include_excluded',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Share files`
+  String get journal_export_share {
+    return Intl.message(
+      'Share files',
+      name: 'journal_export_share',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Save to folder`
+  String get journal_export_save {
+    return Intl.message(
+      'Save to folder',
+      name: 'journal_export_save',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Training Journal exported`
+  String get journal_exported {
+    return Intl.message(
+      'Training Journal exported',
+      name: 'journal_exported',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No entries to export`
+  String get journal_export_empty {
+    return Intl.message(
+      'No entries to export',
+      name: 'journal_export_empty',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Export failed`
+  String get journal_export_failed {
+    return Intl.message(
+      'Export failed',
+      name: 'journal_export_failed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Context can't be fully rebuilt`
+  String get journal_not_reconstructible {
+    return Intl.message(
+      'Context can\'t be fully rebuilt',
+      name: 'journal_not_reconstructible',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Corrected`
+  String get journal_corrected {
+    return Intl.message(
+      'Corrected',
+      name: 'journal_corrected',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Continue last lesson`
+  String get journal_continue_lesson {
+    return Intl.message(
+      'Continue last lesson',
+      name: 'journal_continue_lesson',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

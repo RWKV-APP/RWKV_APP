@@ -270,6 +270,7 @@ extension $RWKVGeneration on _RWKVGeneration {
   }
 
   Future<void> clearStates() async {
+    P.journal._noteStatesCleared();
     prefillSpeed.q = 0;
     decodeSpeed.q = 0;
     prefillProgress.q = 0;

@@ -348,7 +348,7 @@ extension $Conversation on _Conversation {
     try {
       final db = P.app._db;
       final list = await db.convPage();
-      conversations.q = list;
+      conversations.q = P.journal._filterChatConversations(list);
     } catch (e) {
       qqe(e);
       Sentry.captureException(e, stackTrace: StackTrace.current);
@@ -362,6 +362,7 @@ extension $Conversation on _Conversation {
 
   Future<void> onTapInList(ConversationData conversation) async {
     qq;
+    await P.journal._enterSpaceForConversation(conversation.createdAtUS);
     currentCreatedAtUS.q = conversation.createdAtUS;
     // Pager.toggle();
     final msgNode = _buildMsgNodeFromConversation(conversation);

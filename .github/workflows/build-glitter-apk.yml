@@ -59,6 +59,10 @@ jobs:
           flutter pub get
           dart pub global activate intl_utils 2.8.14
           dart pub global run intl_utils:generate
+      - name: Learning journal and chat storage tests
+        run: |
+          if ! ldconfig -p | grep -q 'libsqlite3.so '; then sudo apt-get update && sudo apt-get install -y libsqlite3-dev; fi
+          flutter test --no-pub test/journal test/drift test/chat_history_test.dart test/msg_node_test.dart
       - name: Write release signing config
         if: github.event_name != 'pull_request'
         env:
