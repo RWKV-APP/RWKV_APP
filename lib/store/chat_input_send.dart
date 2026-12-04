@@ -54,6 +54,7 @@ extension $ChatInputSend on _Chat {
 
     // Star toggle: metadata only. The typed text is sent unchanged.
     final praiseCapture = inSee ? null : P.journal._capturePraise();
+    if (!inSee) P.journal._noteSend();
     focusNode.unfocus();
     textInInput.q = "";
 

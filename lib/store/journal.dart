@@ -243,8 +243,8 @@ extension _$Journal on _Journal {
     final JournalDatabase? db = _db;
     if (db == null) return;
     if (learningConversationIds.q.contains(conversationId)) return;
-    await db.tagConversation(conversationId, ChatSpace.learning, nowMs: DateTime.now().millisecondsSinceEpoch);
     learningConversationIds.q = {...learningConversationIds.q, conversationId};
+    await db.tagConversation(conversationId, ChatSpace.learning, nowMs: DateTime.now().millisecondsSinceEpoch);
     unawaited(P.conversation.load());
   }
 
@@ -313,6 +313,13 @@ extension _$Journal on _Journal {
         _hashing.remove(key);
       }
     }());
+  }
+
+  /// Tags the open conversation as a Learning session before its first
+  /// message is stored, so it never shows up in the ordinary list.
+  void _noteSend() {
+    if (space.q != ChatSpace.learning) return;
+    unawaited(_tagLearning(_conversationId));
   }
 
   /// Captures what the star needs before the praise message is added.
