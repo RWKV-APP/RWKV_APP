@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:zone/model/session.dart';
 import 'package:zone/store/p.dart';
 import 'package:zone/widgets/alert.dart';
+import 'package:zone/widgets/session/token_probe_sheet.dart';
 
 /// Strings for session exports. English only for now (like the journal's
 /// additions to the language files).
@@ -51,6 +52,8 @@ class SessionExportSheet extends ConsumerWidget {
     final sessionId = ref.watch(P.session.currentSessionId);
     final segments = ref.watch(P.session.currentSegmentCount);
     final requests = ref.watch(P.session.currentRequestCount);
+    final probeOn = ref.watch(P.session.tokenProbeEnabled);
+    final probeTopK = ref.watch(P.session.tokenProbeTopK);
     final muted = theme.colorScheme.onSurface.withValues(alpha: .65);
 
     Widget item(IconData icon, String label, SessionExportKind kind, {String? hint}) {
@@ -116,6 +119,38 @@ class SessionExportSheet extends ConsumerWidget {
               Switch(value: recording, onChanged: (bool v) => P.session.setRecordingEnabled(v)),
             ],
           ),
+          const SizedBox(height: 8),
+          Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: .start,
+                  children: [
+                    Text(TokenProbeStrings.toggle, style: theme.textTheme.bodyMedium),
+                    Text(TokenProbeStrings.toggleHint, style: TextStyle(color: muted, fontSize: 12)),
+                  ],
+                ),
+              ),
+              Switch(value: probeOn, onChanged: recording ? (bool v) => P.session.setTokenProbeEnabled(v) : null),
+            ],
+          ),
+          if (probeOn)
+            Row(
+              children: [
+                Expanded(
+                  child: Text(TokenProbeStrings.topK, style: TextStyle(color: muted, fontSize: 12)),
+                ),
+                DropdownButton<int>(
+                  value: const [5, 10, 20, 40, 64].contains(probeTopK) ? probeTopK : 20,
+                  items: [
+                    for (final int k in const [5, 10, 20, 40, 64]) DropdownMenuItem<int>(value: k, child: Text("$k")),
+                  ],
+                  onChanged: (int? v) {
+                    if (v != null) P.session.setTokenProbeTopK(v);
+                  },
+                ),
+              ],
+            ),
           const SizedBox(height: 12),
           SegmentedButton<SessionExportTarget>(
             segments: const [

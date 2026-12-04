@@ -11,6 +11,7 @@ import 'package:zone/config.dart';
 import 'package:zone/func/journal/journal_ids.dart';
 import 'package:zone/func/session/evaluated_prompt.dart';
 import 'package:zone/func/session/rwkv_vocab.dart';
+import 'package:zone/func/session/token_probe.dart';
 import 'package:zone/model/message.dart';
 import 'package:zone/model/msg_node.dart';
 import 'package:zone/model/session.dart';
@@ -417,6 +418,9 @@ String? _traceNullReason(RequestRecord r, List<TraceRecord> traces) {
 Map<String, Object?> buildDebugTraceDocument(StoredConversation conv, SessionData? data, SessionExportContext ctx) {
   final _Index ix = _Index.build(conv, data, ctx);
   final String? sessionId = ix.sessionId;
+  final Map<String, TokenProbeRecord> probes = {
+    for (final TokenProbeRecord p in sessionTokenProbes(data)) p.requestId: p,
+  };
   final List<Map<String, Object?>> requests = [];
   for (final RequestRecord r in data?.requests ?? const <RequestRecord>[]) {
     final List<TraceRecord> traces = ix.tracesByRequest[r.requestId] ?? const [];
@@ -442,6 +446,7 @@ Map<String, Object?> buildDebugTraceDocument(StoredConversation conv, SessionDat
       },
       "measurements": r.completion,
       "state_cache": stateCacheFacts(native, nullReason: _traceNullReason(r, traces)),
+      ..._tokenProbeFields(r, probes[r.requestId]),
       "traces": [
         for (final TraceRecord t in traces)
           {
@@ -535,6 +540,54 @@ Map<String, Object?> buildEvaluatedPromptsDocument(StoredConversation conv, Sess
 
 const JsonEncoder _pretty = JsonEncoder.withIndent("  ");
 
+/// The session's token probe captures: only records of this session whose
+/// request belongs to it, newest capture per request.
+List<TokenProbeRecord> sessionTokenProbes(SessionData? data) {
+  if (data == null) return const [];
+  final String sid = data.session.sessionId;
+  final Map<String, RequestRecord> requests = {
+    for (final RequestRecord r in data.requests)
+      if (r.sessionId == sid) r.requestId: r,
+  };
+  final Map<String, TokenProbeRecord> byRequest = {};
+  for (final TokenProbeRecord p in data.tokenProbes) {
+    final RequestRecord? r = requests[p.requestId];
+    if (p.sessionId != sid || r == null || r.segmentId != p.segmentId) continue;
+    byRequest[p.requestId] = p;
+  }
+  return byRequest.values.toList();
+}
+
+Map<String, Object?> _tokenProbeFields(RequestRecord r, TokenProbeRecord? p) {
+  if (p != null) {
+    try {
+      return {"token_probe": tokenProbeSummary(p), "token_probe_null_reason": null};
+    } on FormatException catch (e) {
+      return {"token_probe": null, "token_probe_null_reason": "the stored capture could not be read: ${e.message}"};
+    }
+  }
+  return {
+    "token_probe": null,
+    "token_probe_null_reason":
+        r.completion?["token_probe_null_reason"] as String? ??
+        "token probability capture was off for this request (or the request predates schema 1.1)",
+  };
+}
+
+/// Binary sidecars of a session (schema 1.1): token probe tensors under
+/// `tensors/<request_id>/`. Unreadable captures are skipped.
+List<TensorFile> buildSessionTensors(SessionData? data) {
+  final List<TensorFile> out = [];
+  for (final TokenProbeRecord p in sessionTokenProbes(data)) {
+    try {
+      out.addAll(buildTokenProbeTensors(p));
+    } on FormatException {
+      continue;
+    }
+  }
+  return out;
+}
+
 /// The four files of one session, by file name, UTF-8 encoded.
 Map<String, Uint8List> buildSessionFiles(StoredConversation conv, SessionData? data, SessionExportContext ctx) {
   final Map<String, Object?> doc = buildConversationDocument(conv, data, ctx);
@@ -571,17 +624,22 @@ final class BundleSession {
   final String directory;
   final Map<String, Uint8List> files;
 
+  /// Binary tensor sidecars (listed in `manifest.tensors`, not in `files`).
+  final List<TensorFile> tensors;
+
   const BundleSession({
     required this.sessionId,
     required this.conversationId,
     required this.title,
     required this.directory,
     required this.files,
+    this.tensors = const [],
   });
 }
 
-/// Fields every future entry of `manifest.tensors` will carry. Reserved now,
-/// empty in this version: tensors go in separate binary files, never in JSON.
+/// Fields every entry of `manifest.tensors` carries (schema 1.1 adds
+/// `probe_id`, `columns`, `description` and more on token probe entries).
+/// Tensors go in separate binary files, never in JSON.
 const List<String> kTensorEntryFields = [
   "path",
   "session_id",
@@ -613,6 +671,17 @@ Map<String, Object?> buildManifest({required List<BundleSession> sessions, requi
       });
     }
   }
+  final List<Map<String, Object?>> tensors = [];
+  for (final BundleSession s in sessions) {
+    for (final TensorFile t in s.tensors) {
+      tensors.add({
+        "path": s.directory.isEmpty ? t.path : "${s.directory}/${t.path}",
+        ...t.entry,
+        "bytes": t.bytes.length,
+        "sha256": sha256Hex(t.bytes),
+      });
+    }
+  }
   return {
     ..._header("bundle_manifest", ctx),
     "bundle_type": bundleType,
@@ -621,12 +690,13 @@ Map<String, Object?> buildManifest({required List<BundleSession> sessions, requi
         {"session_id": s.sessionId, "conversation_local_id": s.conversationId, "title": s.title, "directory": s.directory},
     ],
     "files": files,
-    "tensors": const <Object>[],
+    "tensors": tensors,
     "tensor_directory": kTensorDirectory,
     "tensor_entry_fields": kTensorEntryFields,
     "notes": [
       "manifest.json is not listed in files (it cannot hash itself).",
-      "tensors is reserved: future versions list binary tensor files here (dtype, shape, layout, capture site); JSON files never hold tensors.",
+      "tensors lists binary sidecar files (dtype, shape, layout, byte_order, capture_site, sha256); JSON files never hold tensors.",
+      "Token probe tensors (capture_site pre_sampler_logits_topk, post_sampler_topk, sampled_token_stats, evaluated_input_ids, generated_ids) live under tensors/<request_id>/ and are only present when token probability capture was on.",
       "Every record carries its session_id and segment_id; nothing is merged across sessions.",
     ],
   };
@@ -639,6 +709,9 @@ Uint8List buildBundleZip({required List<BundleSession> sessions, required String
     final List<String> names = s.files.keys.toList()..sort();
     for (final String name in names) {
       archive.addFile(ArchiveFile.bytes(s.directory.isEmpty ? name : "${s.directory}/$name", s.files[name]!));
+    }
+    for (final TensorFile t in s.tensors) {
+      archive.addFile(ArchiveFile.bytes(s.directory.isEmpty ? t.path : "${s.directory}/${t.path}", t.bytes));
     }
   }
   final Map<String, Object?> manifest = buildManifest(sessions: sessions, bundleType: bundleType, ctx: ctx);

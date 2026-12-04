@@ -9,9 +9,12 @@ build="${RUNNER_TEMP:-/tmp}/glitter-native-build"
 
 test "$(git -C "$native" rev-parse HEAD)" = ae3ca4b97ad8d33710f6e9e4f338458b8f84ff10
 git -C "$native" apply "$tools/runtime.patch"
-cp "$tools/logi_chat.h" "$native/src/"
+cp "$tools/logi_chat.h" "$tools/glitter_probe.h" "$native/src/"
 g++ -std=c++17 -I"$native/src" "$tools/test_chat.cpp" -o "$native/test_glitter_template"
 "$native/test_glitter_template" assets/config/chat/rwkv_vocab_v20230424.txt
+# Token probability inspector: math, exact agreement with the pinned sampler, recorder, binary format.
+g++ -std=c++17 -O2 -DHALF_ENABLE_F16C_INTRINSICS=0 -I"$native/src" "$tools/test_probe.cpp" "$native/src/sampler.cpp" -o "$native/test_glitter_probe"
+"$native/test_glitter_probe" test/session/fixtures/token_probe_golden.bin
 
 # Match the upstream arm64 release's backend matrix.
 cmake -S "$native" -B "$build" -G Ninja \

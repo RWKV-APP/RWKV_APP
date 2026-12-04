@@ -1,9 +1,9 @@
-# Session export schema — `glitter.session/1.0`
+# Session export schema — `glitter.session/1.1`
 
 Session recording and research exports for RWKV Glitter. Written so a separate research app (Nursery) can import a bundle without guessing. Everything here is **optional and local**: recording can be turned off, nothing is uploaded, and exports only leave the device when you share or save them.
 
 - Schema name: `glitter.session`
-- Schema version: `1.0` (string, `MAJOR.MINOR`)
+- Schema version: `1.1` (string, `MAJOR.MINOR`). 1.1 adds token probability captures (§5) as binary sidecars in `manifest.tensors`, plus `token_probe` / `token_probe_null_reason` on each request in `debug_trace.json`. Nothing from 1.0 changed meaning; 1.0 readers can ignore the additions.
 - Every JSON document starts with `schema`, `schema_version`, `kind`, `exported_at`, `app`.
 
 ## 1. How the app works (what this builds on)
@@ -15,12 +15,13 @@ Session recording and research exports for RWKV Glitter. Written so a separate r
 | Prompt assembly | native `Runtime::apply_chat_template`; for `Logi-*.gguf`, `glitter::logi_template` (`tools/logi/logi_chat.h`), mirrored in `lib/func/journal/logi_template.dart` and pinned by SHA-256 in `test/journal/logi_template_test.dart` | The System Prompt (sent with `SetPrompt`) is prepended for Logi only when it starts with `System:`. |
 | State cache | native `match_and_load_state` | Reuses the longest cached state whose token prefix is identical, prefills the rest. The cache is **shared by all conversations** and is cleared by New chat / model load. |
 | Token trace | `tools/logi/runtime.patch` (PR #1), shown in the State panel | For Logi models the runtime keeps the last two completed single-chat requests: cached prefix IDs, evaluated prefill IDs (per checkpoint chunk), evaluated decode IDs, last sampled ID. |
+| Token probability inspector (1.1) | `tools/logi/glitter_probe.h` + `runtime.patch` hooks in `Runtime::chat`; `lib/func/session/token_probe*.dart` | Off by default. When on, each decode step of a single-chat request records the raw logits' statistics (copied before penalties and sampling) and the distribution the sampler actually drew from. Read-only: sampling results are identical with it on or off. |
 | Global runtime history | `P.rwkvDebug.rawRuntimeLog` / `rawStateInfo`, *Export debug panels* | One log for the whole app run, mixed across conversations. **Not** used by session exports. |
 | Journal | `lib/db/journal_db.dart` (`glitter_journal.sqlite`), `docs/LEARNING_JOURNAL.md` | Unchanged. Session exports reuse its model-hash cache (SHA-256 by path + size + mtime, computed in a background isolate). |
 
 ## 2. Storage
 
-Session data lives in its own SQLite file, `glitter_sessions.sqlite` (schema v1), next to the chat database. The chat database stays at version 8 and the journal is untouched (`test/session/session_db_isolation_test.dart`). Future changes must be additive (new tables or nullable columns in a new `_migrateTo<N>` step).
+Session data lives in its own SQLite file, `glitter_sessions.sqlite` (schema v2; v1 → v2 only adds the `token_probe` table), next to the chat database. The chat database stays at version 8 and the journal is untouched (`test/session/session_db_isolation_test.dart`). Future changes must be additive (new tables or nullable columns in a new `_migrateTo<N>` step).
 
 | Table | Key | Holds |
 | --- | --- | --- |
@@ -29,6 +30,7 @@ Session data lives in its own SQLite file, `glitter_sessions.sqlite` (schema v1)
 | `segment` | `segment_id` (unique `session_id, ordinal`) | Model segments |
 | `request` | `request_id` | One row per inference request |
 | `trace` | `trace_id` | Debug measurements per request (native token trace) |
+| `token_probe` | `probe_id` | Token probability capture per request (binary blob, format in §5.2), with its `request_id`, `session_id`, `segment_id`, response message ID and app-side checks |
 
 Deleting a conversation deletes its session rows.
 
@@ -39,7 +41,7 @@ Deleting a conversation deletes its session rows.
   - System prompt and sampling changes do **not** split a segment. The segment stores the values at its start; every request stores its own; `config_varies_within_segment` is true when any request differs from the start.
 - **Request**: UUID v4. `kind` is `response`, `continuation` (a paused reply resumed) or `cache_warmup_prefill` (the app's silent max-length-0 prefill after each reply).
 - **Message**: `local_id` (creation time, ms) plus `message_uuid` = UUID v5 of `"message:<local_id>"` in the namespace `session_id`.
-- Every request, trace and assistant message carries `session_id` and `segment_id`. Records of another session are never included, even when mistakenly passed to the exporter (`test/session/session_service_test.dart`).
+- Every request, trace, token probe and assistant message carries `session_id` and `segment_id`. Records of another session are never included, even when mistakenly passed to the exporter (`test/session/session_service_test.dart`).
 
 ## 4. Files
 
@@ -51,7 +53,8 @@ A session export produces these documents; the bundle ZIP holds all of them plus
 | `conversation.md` | — | Human-readable transcript of the active path, rendered from `conversation.json` |
 | `debug_trace.json` | `debug_trace` | Every request of the session with measurements, state-cache facts and traces |
 | `evaluated_prompts.json` | `evaluated_prompts` | What was actually fed for each request, plus messages that have none |
-| `manifest.json` | `bundle_manifest` | File list with SHA-256, app version, reserved tensor slot |
+| `manifest.json` | `bundle_manifest` | File list with SHA-256, app version, tensor sidecars (1.1) |
+| `tensors/<request_id>/*.bin` | — | Token probe sidecars (1.1), only for requests captured with the inspector on; listed in `manifest.tensors`, not in `files` |
 
 Single exports from the sheet are named `glitter-session-<first 8 of session id>-<local time>.md|.json|.debug-trace.json|.zip`. *All sessions* is a separate ZIP (`glitter-all-sessions-<time>.zip`) with one folder per session: `sessions/<session_id>/<file>`.
 
@@ -59,7 +62,7 @@ Single exports from the sheet are named `glitter-session-<first 8 of session id>
 
 ```json
 {
-  "schema": "glitter.session", "schema_version": "1.0", "kind": "conversation",
+  "schema": "glitter.session", "schema_version": "1.1", "kind": "conversation",
   "exported_at": "2026-12-04T12:00:00.000Z",
   "app": {"name": "RWKV Glitter", "application_id": "com.ruya.rwkvglitter", "version": "4.9.3", "build_number": "1013", "platform": "android"},
   "session": {"session_id": "…", "created_at": "…", "created_by": "request|export", "first_app_build": "1013"},
@@ -102,7 +105,7 @@ Single exports from the sheet are named `glitter-session-<first 8 of session id>
 
 ```json
 {
-  "schema": "glitter.session", "schema_version": "1.0", "kind": "debug_trace",
+  "schema": "glitter.session", "schema_version": "1.1", "kind": "debug_trace",
   "session_id": "…", "conversation_local_id": 1764817800000000,
   "segments": [ … ],
   "requests": [
@@ -114,7 +117,18 @@ Single exports from the sheet are named `glitter-session-<first 8 of session id>
       "measurements": {"response_text_at_completion": "…", "response_chars": 17,
                        "prefill_speed_tokens_per_s": 210.5, "decode_speed_tokens_per_s": 38.2,
                        "peak_decode_speed_tokens_per_s": 41.0, "state_epoch_at_completion": 3,
-                       "native_trace_null_reason": null},
+                       "native_trace_null_reason": null, "token_probe_null_reason": null},
+      "token_probe": {"probe_id": "…", "request_id": "…", "session_id": "…", "segment_id": "…",
+                      "captured_at_ms": 1764817801900, "status": "completed", "top_k": 20, "steps": 8,
+                      "emitted_tokens": 7, "input_tokens": 40, "cached_prefix_tokens": 31, "truncated": false,
+                      "sampler": {"temperature": 1.0, "temperature_used": 1.0, "top_k": 0, "top_p": 0.3,
+                                  "presence_penalty": 0.0, "frequency_penalty": 0.0, "penalty_decay": 0.996,
+                                  "penalties_active": false},
+                      "meta": {"native_seq": 12, "native_seq_at_send": 11, "native_latest_seq_at_read": 12,
+                               "response_text_match": true, "response_text_match_null_reason": null,
+                               "generated_ids_match_native_trace": true, "generated_ids_match_null_reason": null},
+                      "tensor_paths": ["tensors/<request_id>/input_ids.i32.bin", "…"]},
+      "token_probe_null_reason": null,
       "state_cache": {"reused": true, "prefix_token_count": 31, "prefill_token_count": 9,
                       "source": "native_token_trace", "null_reason": null},
       "traces": [
@@ -138,13 +152,14 @@ Single exports from the sheet are named `glitter-session-<first 8 of session id>
 - Speeds are tokens per second as reported by the runtime at completion (the same values stored on the message).
 - `state_cache.reused` is true when the request started from a cached prefix. It is null (with `null_reason`) when there is no native trace: non-Logi models, batch or multi-route requests, a remote runtime, requests that did not complete, or a trace that had not changed since the previous capture.
 - The cached prefix may have been computed during another conversation; it is equivalent by construction (identical token prefix).
+- `token_probe` (1.1) summarises the request's token probability capture; `tensor_paths` are relative to the session's directory in the bundle. When it is null, `token_probe_null_reason` says why (capture off, remote runtime, batch or multi-route request, the runtime had no finished capture, or the request predates 1.1).
 - `decoded` is present when the app could load its tokenizer vocabulary. `input_matches_evaluated_prompt` compares the decoded cached + prefilled IDs with `evaluated_prompt.text` byte for byte: a `false` here is a real discrepancy worth investigating.
 
 ### 4.3 `evaluated_prompts.json`
 
 ```json
 {
-  "schema": "glitter.session", "schema_version": "1.0", "kind": "evaluated_prompts",
+  "schema": "glitter.session", "schema_version": "1.1", "kind": "evaluated_prompts",
   "session_id": "…", "conversation_local_id": 1764817800000000,
   "records": [
     {
@@ -198,7 +213,7 @@ Single exports from the sheet are named `glitter-session-<first 8 of session id>
 
 ```json
 {
-  "schema": "glitter.session", "schema_version": "1.0", "kind": "bundle_manifest",
+  "schema": "glitter.session", "schema_version": "1.1", "kind": "bundle_manifest",
   "exported_at": "…", "app": {…},
   "bundle_type": "session|all_sessions",
   "sessions": [{"session_id": "…", "conversation_local_id": 1764817800000000, "title": "…", "directory": ""}],
@@ -206,7 +221,12 @@ Single exports from the sheet are named `glitter-session-<first 8 of session id>
     {"path": "conversation.json", "role": "conversation", "media_type": "application/json",
      "session_id": "…", "bytes": 4210, "sha256": "…"}
   ],
-  "tensors": [],
+  "tensors": [
+    {"path": "tensors/<request_id>/pre_sampler_topk_probs.f16.bin", "session_id": "…", "segment_id": "…",
+     "request_id": "…", "probe_id": "…", "capture_site": "pre_sampler_logits_topk", "dtype": "f16",
+     "shape": [8, 20], "layout": "row_major", "byte_order": "little", "token_range": [0, 8],
+     "description": "…", "bytes": 320, "sha256": "…"}
+  ],
   "tensor_directory": "tensors/",
   "tensor_entry_fields": ["path", "session_id", "segment_id", "request_id", "capture_site", "dtype", "shape",
                           "layout", "byte_order", "token_range", "bytes", "sha256"],
@@ -216,9 +236,9 @@ Single exports from the sheet are named `glitter-session-<first 8 of session id>
 
 `role` is one of `conversation`, `conversation_markdown`, `debug_trace`, `evaluated_prompts`. `sha256` is of the exact bytes in the ZIP. All text files are UTF-8; control characters are JSON escapes.
 
-## 5. Reserved: tensors (future)
+## 5. Tensors
 
-Large tensors (states, activations, logits) will **never** be inlined in JSON. A later version will write them as separate binary files under `tensors/` and list each in `manifest.tensors` with the fields in `tensor_entry_fields`:
+Large tensors (states, activations, logits) are **never** inlined in JSON. They are separate binary files under `tensors/`, each listed in `manifest.tensors` with the fields in `tensor_entry_fields`:
 
 | Field | Meaning |
 | --- | --- |
@@ -232,7 +252,55 @@ Large tensors (states, activations, logits) will **never** be inlined in JSON. A
 | `token_range` | `[start, end)` token positions covered |
 | `bytes`, `sha256` | Size and hash of the file |
 
-Importers must accept an empty `tensors` array and ignore unknown fields.
+Importers must accept an empty `tensors` array and ignore unknown fields. Entries may carry extra fields (`probe_id`, `columns`, `flag_bits`, `cached_prefix_tokens`, `description`).
+
+### 5.1 Token probability sidecars (1.1)
+
+Written for each request captured with *Capture token probabilities* on. One row per **decode step** (every token the sampler picked, including a final stop or end token that is not shown in the reply; see the `emitted` flag). K = the "alternatives kept per token" setting (default 20, max 64). All little-endian, row-major.
+
+| File | `capture_site` | dtype | shape | Content |
+| --- | --- | --- | --- | --- |
+| `input_ids.i32.bin` | `evaluated_input_ids` | i32 | `[n_input]` | Full tokenized input of the request. The first `cached_prefix_tokens` (entry field) came from the state cache; the rest were prefilled. |
+| `generated_ids.i32.bin` | `generated_ids` | i32 | `[n_generated]` | The runtime's generated IDs (`response_ids_raw`). A sampled end token 0 appears as the EOS token the runtime then evaluated. |
+| `step_ints.i32.bin` | `sampled_token_stats` | i32 | `[n_steps, 5]` | Columns `token_id, flags, raw_rank, post_rank, nucleus_size`. Ranks are 1-based (1 + number of tokens with a strictly higher value, so ties share a rank). `post_rank` −1 = outside the sampling distribution. `nucleus_size` = tokens with non-zero sampling probability. |
+| `step_stats.f32.bin` | `sampled_token_stats` | f32 | `[n_steps, 6]` | Columns `raw_prob, sampled_prob, raw_entropy_nats, post_entropy_nats, raw_logit, post_logit`. NaN = not observed. |
+| `pre_sampler_topk_ids.i32.bin` | `pre_sampler_logits_topk` | i32 | `[n_steps, K]` | Top-K IDs of the raw model logits, by probability desc (ties by ID asc); −1 = padding. |
+| `pre_sampler_topk_probs.f16.bin` | `pre_sampler_logits_topk` | f16 | `[n_steps, K]` | Softmax over the **full vocabulary** of the raw logits at those IDs. |
+| `post_sampler_topk_ids.i32.bin` | `post_sampler_topk` | i32 | `[n_steps, K]` | Top-K IDs of the sampling distribution; −1 = padding (when fewer than K tokens were kept). |
+| `post_sampler_topk_probs.f16.bin` | `post_sampler_topk` | f16 | `[n_steps, K]` | Sampling probabilities at those IDs. |
+
+Definitions:
+
+- **Raw** (`raw_*`, `pre_sampler_logits_topk`): `softmax(logits)` of the logits the model produced for this step, copied in `Runtime::chat` **before** `apply_penalties`, the thinking-tag / language masks and sampling. Temperature is not applied. Entropy in nats over the whole vocabulary. Computed in double precision on the device.
+- **Sampling-adjusted** (`sampled_prob`, `post_*`, `post_sampler_topk`): the distribution `NucleusSampler::sample` drew from, rebuilt from the logits it read (after presence/frequency penalties and masks): temperature clamped to [0.1, 5], the top-k logits (k ≤ 0 = whole vocabulary), softmax with temperature, cut where the cumulative probability first reaches top-p, renormalised over the kept tokens. Greedy settings (top-k 1 or top-p ≈ 0) give probability 1 to the argmax. The native test (`tools/logi/test_probe.cpp`) feeds the same random draws to the pinned sampler and checks that this rebuilt distribution predicts its pick exactly (1,800 cases).
+- `post_logit` − `raw_logit` is the penalty or mask applied to the picked token.
+- Step flags (`step_ints` column 2; also as `flag_bits` in the entry): 1 `emitted` (became part of the reply), 2 `stop_token` (completed a stop sequence, not shown), 4 `end_token` (token 0), 8 `greedy`, 16 `device_path` (picked by a device sampler; nothing observed, stats NaN; not used by the llama.cpp CPU backend), 32 `masked` (thinking-tag / language masks were active, first three steps), 64 `not_in_nucleus` (would mean the rebuilt distribution disagrees with the sampler; should never be set), 128 `stop_signal` (user stop arrived after this token was sampled; discarded).
+- f16 top-K probabilities keep about 3 significant digits; the picked token's own probabilities are f32 in `step_stats`.
+
+### 5.2 Native capture blob
+
+`glitter_sessions.sqlite` → `token_probe.blob` stores the runtime's record verbatim (`glitter::probe::serialize`, mirrored by `TokenProbeCapture.parse`). Little-endian:
+
+- Header, 88 bytes: `u32 magic 0x42525047 ("GPRB")`, `u32 version (1)`, `u64 seq`, `i32 status (0 in progress, 1 completed, 2 stopped, 3 aborted)`, `i32 K`, `i64 started_ms`, `i64 finished_ms`, `i32 vocab`, `i32 n_input`, `i32 n_cached`, `i32 n_generated`, `i32 n_steps`, `u32 flags (1 penalties active, 2 truncated)`, `f32 temperature`, `i32 top_k`, `f32 top_p`, `f32 presence`, `f32 frequency`, `f32 decay`.
+- `i32 input_ids[n_input]`, `i32 generated_ids[n_generated]`.
+- `n_steps` × (44 + 16K bytes): `i32 token, u32 flags, i32 raw_rank, i32 post_rank, i32 nucleus_size, f32 raw_logit, post_logit, raw_prob, sampled_prob, raw_entropy, post_entropy, i32 raw_ids[K], f32 raw_probs[K], i32 post_ids[K], f32 post_probs[K]`.
+
+Exports never contain the blob itself, only the sidecars above. `test/session/fixtures/token_probe_golden.bin` is a blob written by the native code; both the native and the Dart tests check it.
+
+### 5.3 How capture works (and what it costs)
+
+- Switch: *Session export* sheet → *Capture token probabilities* (needs *Record sessions on this device*). Off by default. While off the app never calls the native inspector, and the runtime pays one relaxed atomic read per request.
+- Native side: a process-wide switch and a ring buffer of the last 4 captures (one per `Runtime::chat` call with `max_length > 0`; the silent cache-warm-up prefill is not captured), at most 8,192 steps each. C API (exported from `librwkv_mobile.so`): `glitter_probe_abi_version`, `glitter_probe_set_config(enabled, top_k)`, `glitter_probe_get_config`, `glitter_probe_latest_seq`, `glitter_probe_fetch(seq, buf, cap)` (returns the blob size; copies when `cap` is large enough; −1 when gone). A capture can be fetched while it is still generating (status 0).
+- App side: when a reply is sent the app notes the newest sequence number; when it completes it reads the next capture (waiting up to 3 s for it to finish), checks that the emitted tokens decode to the stored reply (`meta.response_text_match`) and, for Logi models, that `generated_ids` equals the native token trace's decode IDs (`meta.generated_ids_match_native_trace`), then stores it under the request's session and segment.
+- Cost while on: per generated token, one 256 KB copy of the logits plus two passes and a sort of the top-k logits (top-k 0 sorts the whole 65,536-token vocabulary). Not measured on a phone yet.
+- Captures are deleted with their conversation.
+
+### 5.4 Note for Nursery
+
+- Bump your reader to accept `schema_version` `1.1`. Everything in 1.0 is unchanged.
+- `manifest.tensors` is no longer always empty. Read entries by `capture_site`, not by file name; check `bytes` and `sha256`; interpret with `dtype`, `shape`, `layout` and `byte_order`. Unknown capture sites and extra fields must be ignored.
+- Join sidecars to records with `request_id` (and `session_id` / `segment_id`). `debug_trace.json` → `requests[].token_probe.tensor_paths` lists the files of each request.
+- Keep the two distributions separate: `pre_sampler_logits_topk` is the model; `post_sampler_topk` is the model after this app's sampling settings and penalties.
 
 ## 6. Versioning
 
@@ -246,7 +314,10 @@ Chat page → ⋮ menu → *Session export*, or the archive button in the State 
 
 ## 8. Known limitations
 
-- **Not tested on a device.** Verified with unit tests and a CI build only.
+- **Not tested on a device.** Verified with unit tests and a CI build only. This includes the token probability inspector (1.1): its native hooks are compiled and its math is tested against the pinned sampler on the CI host, but it has not run on a phone.
+- Token probabilities cover `Runtime::chat` single-chat requests only (not batch or multi-route replies, not a remote runtime, not completion mode). A paused-and-resumed reply has one capture per request.
+- The raw distribution is the logits handed to the sampler at the start of a step. In the rare case that a request's whole prompt is already in the state cache, those logits come from the cache, which can hold logits that were penalised by the previous reply's last step (upstream behaviour).
+- Exact ties on the top-p boundary may be ordered differently from the sampler's heap; this only changes which tied token is listed as kept.
 - Replies from before this release have no request, evaluated prompt, segment, completion time or trace; they are listed with reasons.
 - The native token trace exists only for `Logi-*.gguf` models and single-chat requests. It is read from the runtime right after each reply. A trace identical to the previous capture is dropped and marked; in the unlikely case that another traced request finished before the read, the decode check (`input_matches_evaluated_prompt: false`) exposes the mismatch.
 - `evaluated_prompt.text` is null for non-Logi models.
@@ -264,3 +335,5 @@ Chat page → ⋮ menu → *Session export*, or the archive button in the State 
 - `session_export_test.dart`: JSON and Markdown exports match the stored messages (speaker, order, timestamps, branches) from a real schema-8 chat database; bundle ZIP manifest bytes and SHA-256 match every file; all-sessions bundle keeps sessions in separate folders; old-data null handling; Logi evaluated prompt text and non-Logi null reasons.
 - `native_trace_test.dart`: the runtime vocabulary parses completely; native token trace parsing; decoded IDs match the evaluated prompt.
 - `session_db_isolation_test.dart`: chat database stays at schema 8 with its rows; journal untouched.
+- `token_probe_test.dart` (1.1): the native golden blob parses and re-encodes byte for byte; its raw and sampling statistics match the Dart reference math (entropy, rank, top-K, rebuilt distribution); entropy, rank, tie, temperature-clamp and top-p edge cases; float16 encoding; captures are stored under their request's session and segment, never leak across sessions (also when handed to the exporter), and are deleted with their conversation; malformed blobs are refused; a schema-1 database migrates additively; bundle sidecars match `manifest.tensors` (dtype × shape = bytes, SHA-256, capture sites, IDs) and decode back to the capture; with capture off the bundle is unchanged (no tensors, reason given).
+- Native (run by `tools/logi/build_android.sh` before the Android build): `tools/logi/test_probe.cpp` — math against long-double references, exact agreement with the pinned `NucleusSampler` on 1,800 random cases, the recorder (disabled path records nothing; the logits are left byte-identical; in-progress, aborted and evicted captures), and the golden blob.

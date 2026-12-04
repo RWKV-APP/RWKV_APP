@@ -1,6 +1,9 @@
 // Dart imports:
 import 'dart:convert';
 
+// Project imports:
+import 'package:zone/func/session/token_probe.dart';
+
 /// Session recording for research exports (`glitter.session/1.0`).
 ///
 /// A *session* is one conversation (one row in the chat database's `conv`
@@ -10,7 +13,7 @@ import 'dart:convert';
 /// request and every trace carries both IDs. See docs/SESSION_EXPORT_SCHEMA.md.
 
 const String kSessionSchemaName = "glitter.session";
-const String kSessionSchemaVersion = "1.0";
+const String kSessionSchemaVersion = "1.1";
 const String kSessionSchema = "$kSessionSchemaName/$kSessionSchemaVersion";
 
 /// What kind of inference request a [RequestRecord] describes.
@@ -276,5 +279,14 @@ final class SessionData {
   final List<RequestRecord> requests;
   final List<TraceRecord> traces;
 
-  const SessionData({required this.session, required this.segments, required this.requests, required this.traces});
+  /// Token probability captures (schema 1.1), one per captured request.
+  final List<TokenProbeRecord> tokenProbes;
+
+  const SessionData({
+    required this.session,
+    required this.segments,
+    required this.requests,
+    required this.traces,
+    this.tokenProbes = const [],
+  });
 }
