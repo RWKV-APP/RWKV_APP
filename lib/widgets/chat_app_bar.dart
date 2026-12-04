@@ -21,6 +21,7 @@ import 'package:zone/widgets/arguments_panel.dart';
 import 'package:zone/widgets/log_panel.dart';
 import 'package:zone/widgets/model_select_button.dart';
 import 'package:zone/widgets/model_selector.dart';
+import 'package:zone/widgets/session/session_export_sheet.dart';
 import 'package:zone/widgets/state_panel.dart';
 
 class ChatAppBar extends ConsumerWidget {
@@ -285,6 +286,10 @@ class _MorePopupMenuButton extends ConsumerWidget {
           case 5:
             _exportDebugPanelsTapped();
             break;
+          case 6:
+            final context = getContext();
+            if (context != null) P.session.showExportSheet(context);
+            break;
           default:
             break;
         }
@@ -344,6 +349,16 @@ class _MorePopupMenuButton extends ConsumerWidget {
                 const FaIcon(FontAwesomeIcons.fileExport, size: 14),
                 const SizedBox(width: 8),
                 Text(s.export_debug_panels_to_txt),
+              ],
+            ),
+          ),
+          const PopupMenuItem(
+            value: 6,
+            child: Row(
+              children: [
+                FaIcon(FontAwesomeIcons.boxArchive, size: 14),
+                SizedBox(width: 8),
+                Text(SessionStrings.menuEntry),
               ],
             ),
           ),

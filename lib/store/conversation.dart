@@ -88,6 +88,7 @@ extension _$Conversation on _Conversation {
       return false;
     }
     await db.deleteMsgsByCreateAtInUS(allRelatedMsgIds);
+    P.session._forgetConversation(createdAtUS);
     return true;
   }
 

@@ -472,6 +472,13 @@ extension $ChatInputSend on _Chat {
       if (routes.length > 1) {
         await _setFastThinkingModeForResponseStyleBatch();
         P.journal._recordGeneration(receiveId: receiveId, history: history, batchSize: routes.length, multiRoute: true);
+        P.session._recordRequest(
+          kind: RequestKind.response,
+          responseMessageId: receiveId,
+          history: history,
+          batchSize: routes.length,
+          multiRoute: true,
+        );
         if (_shouldUseResponseStyleBatchExecution(routes.length)) {
           final List<to_rwkv.ChatBatchSlotConfig> slotConfigs = _buildResponseStyleSlotConfigs(
             history: history,
@@ -505,6 +512,12 @@ extension $ChatInputSend on _Chat {
       );
       P.journal._recordGeneration(
         receiveId: receiveId,
+        history: singleRouteHistory,
+        batchSize: effectiveBatchEnabled.q ? effectiveBatchCount.q : 1,
+      );
+      P.session._recordRequest(
+        kind: RequestKind.response,
+        responseMessageId: receiveId,
         history: singleRouteHistory,
         batchSize: effectiveBatchEnabled.q ? effectiveBatchCount.q : 1,
       );

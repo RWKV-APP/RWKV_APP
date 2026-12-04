@@ -11,6 +11,7 @@ import 'package:zone/router/method.dart';
 import 'package:zone/store/p.dart';
 import 'package:zone/widgets/alert.dart';
 import 'package:zone/widgets/debug_text_display_settings_section.dart';
+import 'package:zone/widgets/session/session_export_sheet.dart';
 
 class StatePanel extends ConsumerWidget {
   static const String panelKey = 'StatePanel';
@@ -205,6 +206,12 @@ class _StatePanelBar extends ConsumerWidget {
                 ),
               ],
             ),
+          ),
+          IconButton(
+            onPressed: () => P.session.showExportSheet(context),
+            icon: const Icon(Icons.archive_outlined),
+            tooltip: SessionStrings.title,
+            style: IconButton.styleFrom(visualDensity: .compact),
           ),
           IconButton(
             onPressed: pop,
