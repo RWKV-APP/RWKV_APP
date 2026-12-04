@@ -113,12 +113,11 @@ class _JournalExampleEditorState extends ConsumerState<JournalExampleEditor> {
     final annotations = ref.watch(P.journal.allRewards.select((Map<int, List<RewardAnnotation>> m) => m[e.targetMessageId]));
     final effective = JournalService.effectiveRewardValue(e, annotations ?? const <RewardAnnotation>[]);
     final isPreference = e.type == JournalExampleType.preference;
-    final bottom = MediaQuery.viewInsetsOf(context).bottom;
+    final keyboardInset = MediaQuery.viewInsetsOf(context).bottom;
     final reconstructible = e.snapshot.provenance["context_reconstructible"] == true;
     final labelStyle = theme.textTheme.labelLarge?.copyWith(color: theme.colorScheme.primary);
 
-    return Padding(
-      padding: .only(left: 16, right: 16, top: 12, bottom: bottom + 16),
+    final form = Flexible(
       child: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: .stretch,
@@ -198,13 +197,38 @@ class _JournalExampleEditorState extends ConsumerState<JournalExampleEditor> {
               controller: _note,
               decoration: InputDecoration(labelText: s.journal_note, border: const OutlineInputBorder()),
             ),
+          ],
+        ),
+      ),
+    );
+
+    return SafeArea(
+      top: false,
+      child: Padding(
+        padding: .only(left: 16, right: 16, top: 12, bottom: keyboardInset + 16),
+        child: Column(
+          crossAxisAlignment: .stretch,
+          mainAxisSize: .min,
+          children: [
+            form,
             const SizedBox(height: 16),
             Row(
               children: [
-                if (!isPreference)
-                  TextButton(onPressed: _makePreference, child: Text(s.journal_make_preference)),
-                const Spacer(),
-                TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(s.journal_cancel)),
+                Expanded(
+                  child: Align(
+                    alignment: .centerLeft,
+                    child: isPreference
+                        ? null
+                        : TextButton(
+                            onPressed: _makePreference,
+                            child: Text(s.journal_make_preference),
+                          ),
+                  ),
+                ),
+                TextButton(
+                  onPressed: () => Navigator.of(context).pop(),
+                  child: Text(s.journal_cancel),
+                ),
                 const SizedBox(width: 8),
                 FilledButton(onPressed: _save, child: Text(s.journal_save)),
               ],
