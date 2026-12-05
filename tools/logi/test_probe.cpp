@@ -234,6 +234,113 @@ static void test_recorder() {
     CHECK(latest_seq() == 0); // turning capture off drops finished captures
 }
 
+// Residual rows used by the golden blob (also in test/session/fixtures/make_resid_golden.py).
+static const float kResidRows[4][4] = {
+    {0.1f, -2.5f, 1e-5f, 65504.0f},
+    {70000.0f, 3.14159f, -0.0f, 1e-8f},
+    {0.33333f, 100.5f, 2049.0f, 6.1e-5f},
+    {-1.0f, 0.5f, 2.0f, -1000.25f},
+};
+
+static void test_f16() {
+    // Bits from numpy's float32 -> float16 conversion (round to nearest even).
+    CHECK(f32_to_f16(0.0f) == 0x0000);
+    CHECK(f32_to_f16(-0.0f) == 0x8000);
+    CHECK(f32_to_f16(1.0f) == 0x3c00);
+    CHECK(f32_to_f16(-2.0f) == 0xc000);
+    CHECK(f32_to_f16(65504.0f) == 0x7bff);
+    CHECK(f32_to_f16(65520.0f) == 0x7c00); // rounds up to inf
+    CHECK(f32_to_f16(1e-8f) == 0x0000);
+    CHECK(f32_to_f16(5.9604645e-08f) == 0x0001); // smallest subnormal
+    CHECK(f32_to_f16(2049.0f) == 0x6800);   // tie to even (2048)
+    CHECK(f32_to_f16(2051.0f) == 0x6802);   // tie to even (2052)
+    CHECK(f32_to_f16(std::numeric_limits<float>::infinity()) == 0x7c00);
+    CHECK((f32_to_f16(std::numeric_limits<float>::quiet_NaN()) & 0x7c00) == 0x7c00);
+    CHECK((f32_to_f16(std::numeric_limits<float>::quiet_NaN()) & 0x03ff) != 0);
+}
+
+// Byte-compares a residual blob with the golden, ignoring the sequence number (bytes 8..15).
+static bool same_resid_blob(std::vector<uint8_t> a, std::vector<uint8_t> b) {
+    if (a.size() != b.size() || a.size() < kResidHeaderBytes) return false;
+    std::memset(a.data() + 8, 0, 8);
+    std::memset(b.data() + 8, 0, 8);
+    return a == b;
+}
+
+static void test_resid(const std::string& golden_path, bool write) {
+    int owner = 0, other = 0;
+    set_config(true, 2);
+    set_resid_layer(-1);
+    {
+        // Residual capture off: nothing is asked for and the blob says so.
+        Recorder r;
+        r.begin({11, 12}, 0, 4, {});
+        r.arm_resid(&owner);
+        CHECK(!resid_wants(&owner, "l_out-6"));
+        r.finish(kCompleted, nullptr);
+        CHECK(fetch_resid(latest_seq(), nullptr, 0) == -2);
+    }
+    set_resid_layer(6);
+    uint64_t seq = 0;
+    {
+        Recorder r;
+        r.begin({11, 12, 13, 14}, 1, 4, {});
+        CHECK(!resid_wants(&owner, "l_out-6")); // not armed yet
+        r.arm_resid(&owner);
+        seq = latest_seq();
+        CHECK(resid_wants(&owner, "l_out-6"));
+        CHECK(!resid_wants(&owner, "l_out-11"));
+        CHECK(!resid_wants(&owner, "l_out-60"));
+        CHECK(!resid_wants(&other, "l_out-6")); // another context
+        CHECK(!resid_wants(&owner, nullptr));
+        r.expect_resid(std::vector<int>{12, 13, 14});   // prefill of the uncached tokens
+        resid_push(&other, &kResidRows[0][0], 4, 3);    // wrong owner: ignored
+        resid_push(&owner, &kResidRows[0][0], 4, 3);
+        r.expect_resid_one(2);                           // one decode step
+        resid_push(&owner, &kResidRows[3][0], 4, 1);
+        std::vector<int> gen = {2, 5};
+        r.finish(kCompleted, &gen);
+        CHECK(!resid_wants(&owner, "l_out-6")); // disarmed when the call ends
+        resid_push(&owner, &kResidRows[0][0], 4, 1);     // after finish: ignored
+    }
+    std::vector<uint8_t> blob((size_t)fetch_resid(seq, nullptr, 0));
+    CHECK(blob.size() == kResidHeaderBytes + 4 * 4 + 2 * 16);
+    CHECK(fetch_resid(seq, blob.data(), (int64_t)blob.size()) == (int64_t)blob.size());
+    uint32_t magic, flags;
+    int32_t layer, dim, rows, ntok;
+    std::memcpy(&magic, blob.data(), 4);
+    std::memcpy(&layer, blob.data() + 16, 4);
+    std::memcpy(&dim, blob.data() + 20, 4);
+    std::memcpy(&rows, blob.data() + 24, 4);
+    std::memcpy(&ntok, blob.data() + 28, 4);
+    std::memcpy(&flags, blob.data() + 32, 4);
+    CHECK(magic == kResidMagic);
+    CHECK(layer == 6 && dim == 4 && rows == 4 && ntok == 4 && flags == 0);
+    if (write) {
+        std::ofstream(golden_path, std::ios::binary).write((const char*)blob.data(), (std::streamsize)blob.size());
+    } else {
+        std::ifstream in(golden_path, std::ios::binary);
+        std::vector<uint8_t> expected((std::istreambuf_iterator<char>(in)), std::istreambuf_iterator<char>());
+        CHECK(same_resid_blob(expected, blob));
+    }
+    {
+        // Rows nobody announced (an image chunk) and a width change are flagged.
+        Recorder r;
+        r.begin({1}, 0, 4, {});
+        r.arm_resid(&owner);
+        r.expect_resid_one(1);
+        resid_push(&owner, &kResidRows[0][0], 4, 2);
+        resid_push(&owner, &kResidRows[0][0], 3, 1);
+        r.finish(kCompleted, nullptr);
+        std::vector<uint8_t> b((size_t)fetch_resid(latest_seq(), nullptr, 0));
+        fetch_resid(latest_seq(), b.data(), (int64_t)b.size());
+        std::memcpy(&flags, b.data() + 32, 4);
+        CHECK(flags == (kResidUnannounced | kResidBadTensor));
+    }
+    set_resid_layer(-1);
+    set_config(false, 20);
+}
+
 int main(int argc, char** argv) {
     if (argc < 2) { std::fprintf(stderr, "usage: %s golden.bin [--write-golden]\n", argv[0]); return 2; }
     const bool write = argc > 2 && std::string(argv[2]) == "--write-golden";
@@ -242,6 +349,14 @@ int main(int argc, char** argv) {
     test_matches_sampler();
     test_golden(argv[1], write);
     test_recorder();
+    test_f16();
+    {
+        // The residual golden sits next to the token probe golden.
+        std::string g = argv[1];
+        const size_t slash = g.find_last_of('/');
+        g = (slash == std::string::npos ? std::string() : g.substr(0, slash + 1)) + "resid_golden.bin";
+        test_resid(g, write);
+    }
     if (failures) { std::fprintf(stderr, "%d failure(s)\n", failures); return 1; }
     std::printf("glitter probe tests passed\n");
     return 0;

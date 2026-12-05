@@ -91,8 +91,13 @@ import 'package:zone/func/journal/logi_template.dart';
 import 'package:zone/func/journal/model_hash.dart';
 import 'package:zone/func/journal/praise_compose.dart';
 import 'package:zone/func/journal/reward_target.dart';
+import 'package:zone/func/interp/gguf_identity.dart';
+import 'package:zone/func/interp/giart.dart';
+import 'package:zone/func/interp/giart_compat.dart';
+import 'package:zone/func/interp/interp_library.dart';
 import 'package:zone/func/session/evaluated_prompt.dart';
 import 'package:zone/func/session/rwkv_vocab.dart';
+import 'package:zone/func/session/sae_capture.dart';
 import 'package:zone/func/session/session_export.dart';
 import 'package:zone/func/session/session_service.dart';
 import 'package:zone/func/session/token_probe.dart';
@@ -104,6 +109,9 @@ import 'package:zone/func/model_generation_catalog.dart';
 import 'package:zone/func/weight_import.dart';
 import 'package:zone/widgets/force_import_model_dialog.dart';
 import 'package:zone/widgets/journal/journal_sheets.dart';
+import 'package:zone/widgets/interp/interp_artifacts_page.dart';
+import 'package:zone/widgets/interp/interp_ui.dart';
+import 'package:zone/widgets/interp/sae_feature_sheet.dart';
 import 'package:zone/widgets/session/session_export_sheet.dart';
 import 'package:zone/widgets/session/token_probe_sheet.dart';
 import 'package:zone/func/open_folder.dart';
@@ -215,6 +223,7 @@ part "device.dart";
 part "dump.dart";
 part "remote.dart";
 part "guard.dart";
+part "interp.dart";
 part "journal.dart";
 part "session.dart";
 part "lambada.dart";
@@ -262,6 +271,7 @@ abstract class P {
   static final remote = _Remote();
   static final pth = _Pth();
   static final guard = _Guard();
+  static final interp = _Interp();
   static final journal = _Journal();
   static final session = _Session();
   static final lambada = _Lambada();
@@ -326,6 +336,7 @@ abstract class P {
       _safeInit(() => conversation._init(), mark: "conversation"),
       _safeInit(() => journal._init(), mark: "journal"),
       _safeInit(() => session._init(), mark: "session"),
+      _safeInit(() => interp._init(), mark: "interp"),
       _safeInit(() => talk._init(), mark: "talk"),
       _safeInit(() => guard._init(), mark: "guard"),
       _safeInit(() => sudoku._init(), mark: "sudoku"),

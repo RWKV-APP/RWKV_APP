@@ -21,11 +21,12 @@ void main() {
       // Any change to the native template, detection or token handling must be
       // deliberate: update these pins together with the native test.
       // runtime.patch and build_android.sh were re-pinned for the read-only
-      // token probability inspector (glitter_probe.h); the template hunks
-      // below are unchanged from the glitter-9 baseline.
+      // token probability inspector (glitter_probe.h), and runtime.patch again
+      // for the read-only layer residual copy (SAE viewer, schema 1.2); the
+      // template hunks below are unchanged from the glitter-9 baseline.
       const Map<String, String> pinned = {
         "tools/logi/logi_chat.h": "0fbb628c803a800551b3280138dfacbfb200320ac1b2f2f5c278fdf276588853",
-        "tools/logi/runtime.patch": "02281d4f86a220bad33f0975c64cf4da72a30253d2c09dd637bd0067026a3845",
+        "tools/logi/runtime.patch": "00def43ddf58a9cfeff2b723de4c9298d1db51c72620e5310f6ad6ac4bc4a0f2",
         "tools/logi/test_chat.cpp": "0c4b524e0d6062706a58593807cb62a4d169335bcfd35c3faba40527bdab5a8f",
         "tools/logi/build_android.sh": "e7a8a4aded6469896be1ccde5bc6822d0fac24357b5f2076226830be59025632",
       };

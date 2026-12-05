@@ -13,7 +13,7 @@ import 'package:zone/func/session/token_probe.dart';
 /// request and every trace carries both IDs. See docs/SESSION_EXPORT_SCHEMA.md.
 
 const String kSessionSchemaName = "glitter.session";
-const String kSessionSchemaVersion = "1.1";
+const String kSessionSchemaVersion = "1.2";
 const String kSessionSchema = "$kSessionSchemaName/$kSessionSchemaVersion";
 
 /// What kind of inference request a [RequestRecord] describes.

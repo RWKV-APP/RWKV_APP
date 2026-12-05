@@ -1,9 +1,9 @@
-# Session export schema — `glitter.session/1.1`
+# Session export schema — `glitter.session/1.2`
 
 Session recording and research exports for RWKV Glitter. Written so a separate research app (Nursery) can import a bundle without guessing. Everything here is **optional and local**: recording can be turned off, nothing is uploaded, and exports only leave the device when you share or save them.
 
 - Schema name: `glitter.session`
-- Schema version: `1.1` (string, `MAJOR.MINOR`). 1.1 adds token probability captures (§5) as binary sidecars in `manifest.tensors`, plus `token_probe` / `token_probe_null_reason` on each request in `debug_trace.json`. Nothing from 1.0 changed meaning; 1.0 readers can ignore the additions.
+- Schema version: `1.2` (string, `MAJOR.MINOR`). 1.1 added token probability captures (§5) as binary sidecars in `manifest.tensors`, plus `token_probe` / `token_probe_null_reason` on each request in `debug_trace.json`. 1.2 adds the layer residual capture for the SAE feature viewer (§5.5): two more sidecars per captured request (`capture_site` `l_out-<layer>`) and `resid_capture` / `resid_capture_null_reason` next to `token_probe`. Nothing from 1.0 or 1.1 changed meaning; older readers can ignore the additions.
 - Every JSON document starts with `schema`, `schema_version`, `kind`, `exported_at`, `app`.
 
 ## 1. How the app works (what this builds on)
@@ -16,12 +16,13 @@ Session recording and research exports for RWKV Glitter. Written so a separate r
 | State cache | native `match_and_load_state` | Reuses the longest cached state whose token prefix is identical, prefills the rest. The cache is **shared by all conversations** and is cleared by New chat / model load. |
 | Token trace | `tools/logi/runtime.patch` (PR #1), shown in the State panel | For Logi models the runtime keeps the last two completed single-chat requests: cached prefix IDs, evaluated prefill IDs (per checkpoint chunk), evaluated decode IDs, last sampled ID. |
 | Token probability inspector (1.1) | `tools/logi/glitter_probe.h` + `runtime.patch` hooks in `Runtime::chat`; `lib/func/session/token_probe*.dart` | Off by default. When on, each decode step of a single-chat request records the raw logits' statistics (copied before penalties and sampling) and the distribution the sampler actually drew from. Read-only: sampling results are identical with it on or off. |
+| SAE feature viewer (1.2) | `glitter_probe.h` residual copy via llama.cpp `cb_eval`; `lib/func/session/sae_capture.dart`, `lib/func/interp/*`, `lib/store/interp.dart`, `lib/widgets/interp/*` | Off by default. When on (with token probabilities), the runtime copies the residual stream after one block (`l_out-6` for the shipped artifact) for every token it evaluates. A pure copy: the callback reads the node after it is computed and never writes to it. Imported `.giart` SAEs turn the rows into per-token features on the phone. |
 | Global runtime history | `P.rwkvDebug.rawRuntimeLog` / `rawStateInfo`, *Export debug panels* | One log for the whole app run, mixed across conversations. **Not** used by session exports. |
 | Journal | `lib/db/journal_db.dart` (`glitter_journal.sqlite`), `docs/LEARNING_JOURNAL.md` | Unchanged. Session exports reuse its model-hash cache (SHA-256 by path + size + mtime, computed in a background isolate). |
 
 ## 2. Storage
 
-Session data lives in its own SQLite file, `glitter_sessions.sqlite` (schema v2; v1 → v2 only adds the `token_probe` table), next to the chat database. The chat database stays at version 8 and the journal is untouched (`test/session/session_db_isolation_test.dart`). Future changes must be additive (new tables or nullable columns in a new `_migrateTo<N>` step).
+Session data lives in its own SQLite file, `glitter_sessions.sqlite` (schema v3; v1 → v2 only adds the `token_probe` table, v2 → v3 only adds the nullable `token_probe.resid` column), next to the chat database. The chat database stays at version 8 and the journal is untouched (`test/session/session_db_isolation_test.dart`). Future changes must be additive (new tables or nullable columns in a new `_migrateTo<N>` step).
 
 | Table | Key | Holds |
 | --- | --- | --- |
@@ -54,7 +55,7 @@ A session export produces these documents; the bundle ZIP holds all of them plus
 | `debug_trace.json` | `debug_trace` | Every request of the session with measurements, state-cache facts and traces |
 | `evaluated_prompts.json` | `evaluated_prompts` | What was actually fed for each request, plus messages that have none |
 | `manifest.json` | `bundle_manifest` | File list with SHA-256, app version, tensor sidecars (1.1) |
-| `tensors/<request_id>/*.bin` | — | Token probe sidecars (1.1), only for requests captured with the inspector on; listed in `manifest.tensors`, not in `files` |
+| `tensors/<request_id>/*.bin` | — | Token probe sidecars (1.1) and residual sidecars (1.2), only for requests captured with those switches on; listed in `manifest.tensors`, not in `files` |
 
 Single exports from the sheet are named `glitter-session-<first 8 of session id>-<local time>.md|.json|.debug-trace.json|.zip`. *All sessions* is a separate ZIP (`glitter-all-sessions-<time>.zip`) with one folder per session: `sessions/<session_id>/<file>`.
 
@@ -62,7 +63,7 @@ Single exports from the sheet are named `glitter-session-<first 8 of session id>
 
 ```json
 {
-  "schema": "glitter.session", "schema_version": "1.1", "kind": "conversation",
+  "schema": "glitter.session", "schema_version": "1.2", "kind": "conversation",
   "exported_at": "2026-12-04T12:00:00.000Z",
   "app": {"name": "RWKV Glitter", "application_id": "com.ruya.rwkvglitter", "version": "4.9.3", "build_number": "1013", "platform": "android"},
   "session": {"session_id": "…", "created_at": "…", "created_by": "request|export", "first_app_build": "1013"},
@@ -105,7 +106,7 @@ Single exports from the sheet are named `glitter-session-<first 8 of session id>
 
 ```json
 {
-  "schema": "glitter.session", "schema_version": "1.1", "kind": "debug_trace",
+  "schema": "glitter.session", "schema_version": "1.2", "kind": "debug_trace",
   "session_id": "…", "conversation_local_id": 1764817800000000,
   "segments": [ … ],
   "requests": [
@@ -153,13 +154,14 @@ Single exports from the sheet are named `glitter-session-<first 8 of session id>
 - `state_cache.reused` is true when the request started from a cached prefix. It is null (with `null_reason`) when there is no native trace: non-Logi models, batch or multi-route requests, a remote runtime, requests that did not complete, or a trace that had not changed since the previous capture.
 - The cached prefix may have been computed during another conversation; it is equivalent by construction (identical token prefix).
 - `token_probe` (1.1) summarises the request's token probability capture; `tensor_paths` are relative to the session's directory in the bundle. When it is null, `token_probe_null_reason` says why (capture off, remote runtime, batch or multi-route request, the runtime had no finished capture, or the request predates 1.1).
+- `resid_capture` (1.2) summarises the request's residual capture (`site`, `layer`, `dim`, `rows`, `announced_tokens`, `flags`, `aligned`, `tensor_paths`). When it is null, `resid_capture_null_reason` says why (SAE residual capture was off, or the stored blob could not be read). It is only present on requests that have a `token_probe`.
 - `decoded` is present when the app could load its tokenizer vocabulary. `input_matches_evaluated_prompt` compares the decoded cached + prefilled IDs with `evaluated_prompt.text` byte for byte: a `false` here is a real discrepancy worth investigating.
 
 ### 4.3 `evaluated_prompts.json`
 
 ```json
 {
-  "schema": "glitter.session", "schema_version": "1.1", "kind": "evaluated_prompts",
+  "schema": "glitter.session", "schema_version": "1.2", "kind": "evaluated_prompts",
   "session_id": "…", "conversation_local_id": 1764817800000000,
   "records": [
     {
@@ -213,7 +215,7 @@ Single exports from the sheet are named `glitter-session-<first 8 of session id>
 
 ```json
 {
-  "schema": "glitter.session", "schema_version": "1.1", "kind": "bundle_manifest",
+  "schema": "glitter.session", "schema_version": "1.2", "kind": "bundle_manifest",
   "exported_at": "…", "app": {…},
   "bundle_type": "session|all_sessions",
   "sessions": [{"session_id": "…", "conversation_local_id": 1764817800000000, "title": "…", "directory": ""}],
@@ -297,24 +299,50 @@ Exports never contain the blob itself, only the sidecars above. `test/session/fi
 
 ### 5.4 Note for Nursery
 
-- Bump your reader to accept `schema_version` `1.1`. Everything in 1.0 is unchanged.
+- Bump your reader to accept `schema_version` `1.2` (and `1.1`). Everything in 1.0 is unchanged.
 - `manifest.tensors` is no longer always empty. Read entries by `capture_site`, not by file name; check `bytes` and `sha256`; interpret with `dtype`, `shape`, `layout` and `byte_order`. Unknown capture sites and extra fields must be ignored.
 - Join sidecars to records with `request_id` (and `session_id` / `segment_id`). `debug_trace.json` → `requests[].token_probe.tensor_paths` lists the files of each request.
 - Keep the two distributions separate: `pre_sampler_logits_topk` is the model; `post_sampler_topk` is the model after this app's sampling settings and penalties.
+- Residual sidecars (1.2) have `capture_site` `l_out-<layer>`; join them with `token_range` to `input_ids` followed by `generated_ids`.
+
+### 5.5 Residual sidecars and the SAE feature viewer (1.2)
+
+Written for each request captured with *Capture SAE residuals* on (Interp artifacts screen; it also switches on token probabilities, which it rides on). All little-endian, row-major.
+
+| File | `capture_site` | dtype | shape | Content |
+| --- | --- | --- | --- | --- |
+| `resid_l_out-<L>.f16.bin` | `l_out-<L>` | f16 | `[rows, d_model]` | The residual stream after block L for every token the runtime evaluated in this request, in feed order: the prefilled (uncached) input tokens, then each generated token that was fed back. The last sampled token is never fed back, so it has no row. |
+| `resid_tokens.i32.bin` | `l_out-<L>` | i32 | `[n_announced]` | The token fed for each row (row i belongs to entry i). |
+
+Entry fields: `token_range` `[start, end)` indexes the request's full sequence (`input_ids` followed by `generated_ids`); `layer`; `resid_flags` (`truncated` = more than 4,096 rows, `unannounced_rows` = a row arrived without a token, `bad_tensor` = an unexpected node shape); `aligned` (rows and tokens line up one to one).
+
+Native blob (`token_probe.resid`, `glitter::probe::serialize_resid`, mirrored by `ResidCapture.parse`), 48-byte header: `u32 magic 0x44535247 ("GRSD")`, `u32 version (1)`, `u64 seq`, `i32 layer`, `i32 dim`, `i32 rows`, `i32 n_tokens`, `u32 flags`, `i32 n_cached`, `i32 n_input`, `u32 reserved`; then `i32 tokens[n_tokens]`, then `rows × dim` half floats. C API: `glitter_probe_set_resid_layer(layer)` (−1 = off), `glitter_probe_get_resid_layer`, `glitter_probe_fetch_resid(seq, buf, cap)`. `test/session/fixtures/resid_golden.bin` is checked by the native and the Dart tests.
+
+Each capture's `meta.model_identity` records the model file it came from (`file_name`, a path + size + mtime `cache_key`) and, when it was known by then, that file's identity (`weights_sha256`, `arch_fingerprint`, `tokenizer_sha256`, computed exactly as the glitter-interp pipeline's `gguf_identity`). The model file is only read.
+
+**Artifacts.** `.giart` files are glitter-interp GGUF containers (`general.architecture = glitter-interp`, never named `.gguf`); the viewer supports `gi.kind = resid_sae` with a TopK method: `x_n = (x − gi.norm.mean) / gi.norm.scale`, `z = TopK_k(W_enc (x_n − b_dec) + b_enc)` with negative kept values set to 0, `x̂_n = W_dec z + b_dec` (`W_enc [n_latents, d]`, `W_dec [d, n_latents]`). `.giart-examples` is gzip JSON (`tools/interp/make_giart_examples.py`) keyed to its artifact by the artifact file's SHA-256: the strongest held-out public-corpus snippets per feature. Features are never named. Both are imported with the system file picker into app storage (`<app support>/interp/<sha256>.giart`).
+
+**Compatibility.** An artifact is checked against the capture's own model identity:
+
+- *Exact*: the recorded `gi.model.weights_sha256` equals the model's tensor-data SHA-256. Shown by default.
+- *Transferred*: same arch, architecture fingerprint and tokenizer, other weights (a fine-tune, another quantization). Refused by default; the user can opt in per artifact. The viewer then shows a permanent *Transferred* badge and the FVU it measures on that reply's rows.
+- *Refused*: different arch, tokenizer, architecture fingerprint, width or layer, or an unknown identity. Always refused, with the reason shown.
+
+**FVU.** In normalized space, as the pipeline reports it: Σ‖x_n − x̂_n‖² / Σ‖x_n − mean(x_n)‖² over the reply's rows (at most 512, evenly spaced), leaving out absolute position 0 as the fit did. The token sheet also shows the *position FVU* of one token, ‖x_n − x̂_n‖² / ‖x_n‖².
 
 ## 6. Versioning
 
-- Additive changes (new optional fields, new `kind`s, new `sha256_status` values) bump the minor version (`1.1`). Readers of `1.x` must ignore unknown fields.
+- Additive changes (new optional fields, new `kind`s, new `sha256_status` values) bump the minor version (`1.2`). Readers of `1.x` must ignore unknown fields.
 - Removing or changing the meaning of a field bumps the major version (`2.0`).
 - `null` always comes with a sibling `*_null_reason` (or `null_reason`) when the absence has a cause the app knows.
 
 ## 7. Using it in the app
 
-Chat page → ⋮ menu → *Session export*, or the archive button in the State panel. The sheet shows the current session ID (tap to copy), the number of segments and recorded requests, the *Record sessions on this device* switch, and *Share* / *Save to folder* (Android share sheet or the system folder picker). Exports: conversation as Markdown, as JSON, this session's debug trace, the research bundle (ZIP), and, separately, all sessions (ZIP). Exports are refused (with a short note) while a reply is still generating.
+Chat page → ⋮ menu → *Session export*, or the archive button in the State panel. *Interp artifacts (SAE features)* in that sheet opens the artifact screen: the residual capture switch, the loaded model's fingerprint, and the imported artifacts with their compatibility. Replies with a residual capture get an *SAE features* chip: tap it, tap a token for its active features (id, activation, position FVU), tap a feature for its example snippets. The sheet shows the current session ID (tap to copy), the number of segments and recorded requests, the *Record sessions on this device* switch, and *Share* / *Save to folder* (Android share sheet or the system folder picker). Exports: conversation as Markdown, as JSON, this session's debug trace, the research bundle (ZIP), and, separately, all sessions (ZIP). Exports are refused (with a short note) while a reply is still generating.
 
 ## 8. Known limitations
 
-- **Not tested on a device.** Verified with unit tests and a CI build only. This includes the token probability inspector (1.1): its native hooks are compiled and its math is tested against the pinned sampler on the CI host, but it has not run on a phone.
+- **Not tested on a device.** Verified with unit tests and a CI build only. This includes the token probability inspector (1.1): its native hooks are compiled and its math is tested against the pinned sampler on the CI host, but it has not run on a phone. The same holds for the residual capture and the SAE feature viewer (1.2): the capture was checked on a desktop llama.cpp build of the same commit (bit-identical logits with it on and off, every prefill row present) and the viewer with widget tests at 360 dp.
 - Token probabilities cover `Runtime::chat` single-chat requests only (not batch or multi-route replies, not a remote runtime, not completion mode). A paused-and-resumed reply has one capture per request.
 - The raw distribution is the logits handed to the sampler at the start of a step. In the rare case that a request's whole prompt is already in the state cache, those logits come from the cache, which can hold logits that were penalised by the previous reply's last step (upstream behaviour).
 - Exact ties on the top-p boundary may be ordered differently from the sampler's heap; this only changes which tied token is listed as kept.
@@ -336,4 +364,6 @@ Chat page → ⋮ menu → *Session export*, or the archive button in the State 
 - `native_trace_test.dart`: the runtime vocabulary parses completely; native token trace parsing; decoded IDs match the evaluated prompt.
 - `session_db_isolation_test.dart`: chat database stays at schema 8 with its rows; journal untouched.
 - `token_probe_test.dart` (1.1): the native golden blob parses and re-encodes byte for byte; its raw and sampling statistics match the Dart reference math (entropy, rank, top-K, rebuilt distribution); entropy, rank, tie, temperature-clamp and top-p edge cases; float16 encoding; captures are stored under their request's session and segment, never leak across sessions (also when handed to the exporter), and are deleted with their conversation; malformed blobs are refused; a schema-1 database migrates additively; bundle sidecars match `manifest.tensors` (dtype × shape = bytes, SHA-256, capture sites, IDs) and decode back to the capture; with capture off the bundle is unchanged (no tensors, reason given).
+- `sae_capture_test.dart` (1.2): the native residual golden blob parses (header, tokens, half floats); malformed blobs are refused; decode steps map to rows only where the fed token matches; a v2 database gains the `resid` column; bundle residual sidecars match `manifest.tensors` and `debug_trace.json`; with capture off nothing is written.
+- `test/interp/*` (1.2): a small `.giart` fixture parses; the TopK encoder matches a numpy reference; the model identity matches the glitter-interp pipeline; exact / transferred / refused gating and opt-in; import, pairing and deletion in app storage; widget no-overflow tests at 360 dp, text scale 1.0 and 1.3, light and dark.
 - Native (run by `tools/logi/build_android.sh` before the Android build): `tools/logi/test_probe.cpp` — math against long-double references, exact agreement with the pinned `NucleusSampler` on 1,800 random cases, the recorder (disabled path records nothing; the logits are left byte-identical; in-progress, aborted and evicted captures), and the golden blob.

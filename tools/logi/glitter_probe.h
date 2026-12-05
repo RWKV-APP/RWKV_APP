@@ -15,12 +15,22 @@
 // call, newest kRingSize kept) and are read through the C functions at the
 // end of this file as one little-endian binary blob (format below, mirrored
 // by lib/func/session/token_probe.dart).
+//
+// Residual capture (Phase C-lite, off by default): when a layer is set with
+// glitter_probe_set_resid_layer and the capture above is on, the llama.cpp
+// backend's cb_eval hands this file a copy of graph node "l_out-<layer>" (the
+// residual stream after that block, every row of every prefill ubatch and
+// decode step). Runtime::chat announces the tokens it feeds before each eval
+// so every row is tied to a token. The callback only reads the node after it
+// is computed; it never writes to it, so outputs are identical with capture on
+// or off. Rows are kept as IEEE half floats in a separate blob ("GRSD", below).
 
 #include <algorithm>
 #include <atomic>
 #include <chrono>
 #include <cmath>
 #include <cstdint>
+#include <cstdio>
 #include <cstring>
 #include <deque>
 #include <limits>
@@ -54,6 +64,16 @@ enum : uint32_t {
     kPenaltiesActive = 1u, // presence, frequency and decay all > 0 (NucleusSampler applies penalties only then)
     kTruncated = 2u,       // more than kMaxSteps steps; later steps not recorded
 };
+
+// Residual capture flags.
+enum : uint32_t {
+    kResidTruncated = 1u,  // more than kMaxResidRows rows; later rows not kept
+    kResidUnannounced = 2u, // rows arrived that no fed token announced (image chunk, device path)
+    kResidBadTensor = 4u,  // the node was not a contiguous F32 tensor, or its width changed
+};
+constexpr uint32_t kResidMagic = 0x44535247u; // "GRSD"
+constexpr uint32_t kResidFormatVersion = 1;
+constexpr size_t kMaxResidRows = 4096;
 
 enum Status : int32_t { kInProgress = 0, kCompleted = 1, kStopped = 2, kAborted = 3 };
 
@@ -97,6 +117,13 @@ struct Capture {
     std::vector<int32_t> input_ids;
     std::vector<int32_t> generated_ids;
     std::vector<Step> steps;
+
+    // Residual capture; resid_layer < 0 when it was off for this call.
+    int32_t resid_layer = -1;
+    int32_t resid_dim = 0;
+    uint32_t resid_flags = 0;
+    std::vector<int32_t> resid_tokens; // token announced for each row, in feed order
+    std::vector<uint16_t> resid;       // rows x resid_dim, IEEE half, row-major
 };
 
 // ---------------------------------------------------------------------------
@@ -351,6 +378,69 @@ inline std::vector<uint8_t> serialize(const Capture& c) {
     return out;
 }
 
+// IEEE 754 binary16, round to nearest even (what numpy's astype(float16) does).
+inline uint16_t f32_to_f16(float f) {
+    uint32_t x;
+    std::memcpy(&x, &f, 4);
+    const uint32_t sign = (x >> 16) & 0x8000u;
+    uint32_t mant = x & 0x007fffffu;
+    const int32_t exp = (int32_t)((x >> 23) & 0xffu);
+    if (exp == 0xff) return (uint16_t)(sign | 0x7c00u | (mant ? 0x0200u : 0u)); // inf / nan
+    const int32_t e = exp - 127 + 15;
+    if (e >= 0x1f) return (uint16_t)(sign | 0x7c00u); // overflow: inf
+    if (e <= 0) {
+        if (e < -10) return (uint16_t)sign; // below half the smallest subnormal: zero
+        mant |= 0x00800000u;
+        const uint32_t shift = (uint32_t)(14 - e);
+        uint32_t half = mant >> shift;
+        const uint32_t rem = mant & ((1u << shift) - 1u);
+        const uint32_t mid = 1u << (shift - 1u);
+        if (rem > mid || (rem == mid && (half & 1u))) ++half;
+        return (uint16_t)(sign | half);
+    }
+    uint32_t half = sign | ((uint32_t)e << 10) | (mant >> 13);
+    const uint32_t rem = mant & 0x1fffu;
+    if (rem > 0x1000u || (rem == 0x1000u && (half & 1u))) ++half; // a carry rounds up into the exponent, as it should
+    return (uint16_t)half;
+}
+
+// ---------------------------------------------------------------------------
+// Residual blob (little-endian), version 1
+//   header (48 bytes):
+//     u32 magic "GRSD", u32 version, u64 seq, i32 layer, i32 dim, i32 n_rows,
+//     i32 n_tokens, u32 flags, i32 n_cached, i32 n_input, u32 reserved (0)
+//   i32 tokens[n_tokens]         (token fed for each announced row, feed order)
+//   u16 rows[n_rows * dim]       (IEEE half, row-major; row i belongs to tokens[i] when i < n_tokens)
+// ---------------------------------------------------------------------------
+
+constexpr size_t kResidHeaderBytes = 48;
+
+inline size_t resid_rows(const Capture& c) { return c.resid_dim > 0 ? c.resid.size() / (size_t)c.resid_dim : 0; }
+
+inline size_t resid_serialized_size(const Capture& c) {
+    return kResidHeaderBytes + 4 * c.resid_tokens.size() + 2 * c.resid.size();
+}
+
+inline std::vector<uint8_t> serialize_resid(const Capture& c) {
+    using detail::put;
+    std::vector<uint8_t> out;
+    out.reserve(resid_serialized_size(c));
+    put<uint32_t>(out, kResidMagic);
+    put<uint32_t>(out, kResidFormatVersion);
+    put<uint64_t>(out, c.seq);
+    put<int32_t>(out, c.resid_layer);
+    put<int32_t>(out, c.resid_dim);
+    put<int32_t>(out, (int32_t)resid_rows(c));
+    put<int32_t>(out, (int32_t)c.resid_tokens.size());
+    put<uint32_t>(out, c.resid_flags);
+    put<int32_t>(out, c.n_cached);
+    put<int32_t>(out, (int32_t)c.input_ids.size());
+    put<uint32_t>(out, 0u);
+    for (int32_t id : c.resid_tokens) put<int32_t>(out, id);
+    for (uint16_t h : c.resid) put<uint16_t>(out, h);
+    return out;
+}
+
 // ---------------------------------------------------------------------------
 // Process-wide switch and ring buffer
 // ---------------------------------------------------------------------------
@@ -364,6 +454,19 @@ struct Store {
     uint64_t next_seq = 1;
 };
 inline Store& store() { static Store s; return s; }
+
+// Block whose output residual is captured; -1 = residual capture off.
+inline std::atomic<int>& resid_layer_setting() { static std::atomic<int> v{-1}; return v; }
+
+// The capture the llama.cpp callback writes to. [owner] is the backend that
+// runs the armed chat() call; other contexts (another model, an embedding
+// model) never match it.
+struct ResidSink {
+    std::atomic<const void*> owner{nullptr};
+    char name[32] = {0};
+    uint64_t seq = 0;
+};
+inline ResidSink& resid_sink() { static ResidSink s; return s; }
 
 inline int64_t now_ms() {
     return std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::system_clock::now().time_since_epoch()).count();
@@ -382,7 +485,7 @@ public:
     Recorder() = default;
     Recorder(const Recorder&) = delete;
     Recorder& operator=(const Recorder&) = delete;
-    ~Recorder() { finish(kAborted, nullptr); }
+    ~Recorder() { finish(kAborted, nullptr); disarm_resid(); }
 
     bool active() const { return _active; }
 
@@ -396,6 +499,7 @@ public:
         c.sampler = s;
         if (s.presence > 0 && s.frequency > 0 && s.decay > 0) c.flags |= kPenaltiesActive;
         c.input_ids.assign(input_ids.begin(), input_ids.end());
+        c.resid_layer = std::max(-1, resid_layer_setting().load(std::memory_order_relaxed));
         Store& st = store();
         std::lock_guard<std::mutex> lock(st.mutex);
         c.seq = st.next_seq++;
@@ -407,6 +511,42 @@ public:
         _settings = s;
         _raw.resize(vocab);
         _active = true;
+    }
+
+    // Lets the llama.cpp eval callback of [owner] (the backend running this
+    // chat() call) copy the residual rows into this capture.
+    void arm_resid(const void* owner) {
+        if (!_active || !owner) return;
+        Store& st = store();
+        std::lock_guard<std::mutex> lock(st.mutex);
+        Capture* c = find_locked(st, _seq);
+        if (!c || c->resid_layer < 0) return;
+        ResidSink& k = resid_sink();
+        std::snprintf(k.name, sizeof(k.name), "l_out-%d", (int)c->resid_layer);
+        k.seq = _seq;
+        k.owner.store(owner, std::memory_order_release);
+        _resid_owner = owner;
+    }
+
+    // The tokens the next eval feeds, in order; one residual row each.
+    template <typename Ids> void expect_resid(const Ids& ids) {
+        if (!_resid_owner) return;
+        Store& st = store();
+        std::lock_guard<std::mutex> lock(st.mutex);
+        Capture* c = find_locked(st, _seq);
+        if (!c) return;
+        for (const auto id : ids) {
+            if (c->resid_tokens.size() >= kMaxResidRows) { c->resid_flags |= kResidTruncated; break; }
+            c->resid_tokens.push_back((int32_t)id);
+        }
+    }
+    void expect_resid_one(int id) { expect_resid(std::vector<int>{id}); }
+
+    void disarm_resid() {
+        if (!_resid_owner) return;
+        const void* expected = _resid_owner;
+        resid_sink().owner.compare_exchange_strong(expected, nullptr);
+        _resid_owner = nullptr;
     }
 
     // Copy of the raw logits, before penalties/masks. [get] reads element i as float.
@@ -456,6 +596,7 @@ public:
     }
 
     void finish(Status status, const std::vector<int>* generated) {
+        disarm_resid();
         if (!_active) return;
         _active = false;
         Store& st = store();
@@ -475,7 +616,43 @@ private:
     int _top_k = kDefaultTopK;
     SamplerSettings _settings;
     std::vector<float> _raw;
+    const void* _resid_owner = nullptr;
 };
+
+// Called by the llama.cpp eval callback while scheduling: true only for the
+// armed backend's "l_out-<layer>" node.
+inline bool resid_wants(const void* owner, const char* name) {
+    ResidSink& k = resid_sink();
+    const void* o = k.owner.load(std::memory_order_acquire);
+    return o != nullptr && o == owner && name != nullptr && std::strcmp(name, k.name) == 0;
+}
+
+// Copies computed rows (n_rows x dim floats) into the armed capture as half floats.
+inline void resid_push(const void* owner, const float* rows, int64_t dim, int64_t n_rows) {
+    ResidSink& k = resid_sink();
+    Store& st = store();
+    std::lock_guard<std::mutex> lock(st.mutex);
+    if (owner == nullptr || k.owner.load(std::memory_order_acquire) != owner) return;
+    Capture* c = find_locked(st, k.seq);
+    if (!c || c->resid_layer < 0) return;
+    if (!rows || dim <= 0 || n_rows < 0 || (c->resid_dim != 0 && c->resid_dim != dim)) { c->resid_flags |= kResidBadTensor; return; }
+    c->resid_dim = (int32_t)dim;
+    for (int64_t r = 0; r < n_rows; ++r) {
+        if (resid_rows(*c) >= kMaxResidRows) { c->resid_flags |= kResidTruncated; break; }
+        const float* row = rows + r * dim;
+        for (int64_t j = 0; j < dim; ++j) c->resid.push_back(f32_to_f16(row[j]));
+    }
+    if (resid_rows(*c) > c->resid_tokens.size()) c->resid_flags |= kResidUnannounced;
+}
+
+// The node could not be read (not contiguous F32).
+inline void resid_fail(const void* owner) {
+    ResidSink& k = resid_sink();
+    Store& st = store();
+    std::lock_guard<std::mutex> lock(st.mutex);
+    if (owner == nullptr || k.owner.load(std::memory_order_acquire) != owner) return;
+    if (Capture* c = find_locked(st, k.seq)) c->resid_flags |= kResidBadTensor;
+}
 
 inline void set_config(bool enabled, int top_k) {
     top_k_setting().store(std::clamp(top_k <= 0 ? kDefaultTopK : top_k, 1, kMaxTopK));
@@ -508,6 +685,24 @@ inline int64_t fetch(uint64_t seq, uint8_t* buf, int64_t cap) {
     return (int64_t)need;
 }
 
+inline void set_resid_layer(int layer) { resid_layer_setting().store(layer < 0 ? -1 : layer); }
+
+// Returns the residual blob size; copies it when [cap] is large enough;
+// -1 when [seq] is gone, -2 when that capture had residual capture off.
+inline int64_t fetch_resid(uint64_t seq, uint8_t* buf, int64_t cap) {
+    Store& st = store();
+    std::lock_guard<std::mutex> lock(st.mutex);
+    Capture* c = find_locked(st, seq);
+    if (!c) return -1;
+    if (c->resid_layer < 0) return -2;
+    const size_t need = resid_serialized_size(*c);
+    if (buf && cap >= (int64_t)need) {
+        const std::vector<uint8_t> bytes = serialize_resid(*c);
+        std::memcpy(buf, bytes.data(), bytes.size());
+    }
+    return (int64_t)need;
+}
+
 } // namespace probe
 } // namespace glitter
 
@@ -527,5 +722,15 @@ GLITTER_PROBE_EXPORT int glitter_probe_get_config(int* enabled, int* top_k) {
 GLITTER_PROBE_EXPORT int64_t glitter_probe_latest_seq(void) { return (int64_t)glitter::probe::latest_seq(); }
 GLITTER_PROBE_EXPORT int64_t glitter_probe_fetch(int64_t seq, uint8_t* buf, int64_t cap) {
     return glitter::probe::fetch((uint64_t)seq, buf, cap);
+}
+// Residual capture (Phase C-lite). Layer < 0 turns it off.
+GLITTER_PROBE_EXPORT int glitter_probe_resid_version(void) { return (int)glitter::probe::kResidFormatVersion; }
+GLITTER_PROBE_EXPORT int glitter_probe_set_resid_layer(int layer) {
+    glitter::probe::set_resid_layer(layer);
+    return 0;
+}
+GLITTER_PROBE_EXPORT int glitter_probe_get_resid_layer(void) { return glitter::probe::resid_layer_setting().load(); }
+GLITTER_PROBE_EXPORT int64_t glitter_probe_fetch_resid(int64_t seq, uint8_t* buf, int64_t cap) {
+    return glitter::probe::fetch_resid((uint64_t)seq, buf, cap);
 }
 #endif

@@ -33,7 +33,7 @@ class SessionDatabase extends GeneratedDatabase {
   Iterable<TableInfo<Table, dynamic>> get allTables => const [];
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration {
@@ -41,11 +41,13 @@ class SessionDatabase extends GeneratedDatabase {
       onCreate: (Migrator m) async {
         await _migrateTo1();
         await _migrateTo2();
+        await _migrateTo3();
       },
       onUpgrade: (Migrator m, int from, int to) async {
         // Additive steps only. Version 1 is the first schema.
         if (from < 1) await _migrateTo1();
         if (from < 2) await _migrateTo2();
+        if (from < 3) await _migrateTo3();
       },
     );
   }
@@ -90,6 +92,13 @@ class SessionDatabase extends GeneratedDatabase {
     await customStatement("CREATE INDEX IF NOT EXISTS token_probe_by_session ON token_probe (session_id, captured_at_ms)");
     await customStatement("CREATE INDEX IF NOT EXISTS token_probe_by_message ON token_probe (response_message_id, captured_at_ms)");
     await customStatement("CREATE INDEX IF NOT EXISTS token_probe_by_request ON token_probe (request_id)");
+  }
+
+  /// Version 3: the residual capture (SAE viewer, schema 1.2) of a token probe's request.
+  Future<void> _migrateTo3() async {
+    final List<QueryRow> cols = await customSelect("PRAGMA table_info(token_probe)").get();
+    if (cols.any((QueryRow r) => r.read<String>("name") == "resid")) return;
+    await customStatement("ALTER TABLE token_probe ADD COLUMN resid BLOB");
   }
 
   // ---------------------------------------------------------------------------
@@ -350,13 +359,14 @@ class SessionDatabase extends GeneratedDatabase {
     capturedAtMs: r.read<int>("captured_at_ms"),
     meta: (jsonDecode(r.read<String>("meta")) as Map).cast<String, Object?>(),
     blob: r.read<Uint8List>("blob"),
+    resid: r.data.containsKey("resid") ? r.readNullable<Uint8List>("resid") : null,
   );
 
   Future<void> insertTokenProbe(TokenProbeRecord p) async {
     await customStatement(
-      "INSERT INTO token_probe (probe_id, request_id, session_id, segment_id, response_message_id, captured_at_ms, meta, blob) "
-      "VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
-      [p.probeId, p.requestId, p.sessionId, p.segmentId, p.responseMessageId, p.capturedAtMs, jsonEncode(p.meta), p.blob],
+      "INSERT INTO token_probe (probe_id, request_id, session_id, segment_id, response_message_id, captured_at_ms, meta, blob, resid) "
+      "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+      [p.probeId, p.requestId, p.sessionId, p.segmentId, p.responseMessageId, p.capturedAtMs, jsonEncode(p.meta), p.blob, p.resid],
     );
   }
 
@@ -374,6 +384,14 @@ class SessionDatabase extends GeneratedDatabase {
       variables: [Variable.withInt(messageId)],
     ).get();
     return [for (final QueryRow r in rows) _probeFromRow(r)];
+  }
+
+  /// Response message IDs that have at least one residual capture (schema 1.2).
+  Future<Set<int>> messagesWithResid() async {
+    final List<QueryRow> rows = await customSelect(
+      "SELECT DISTINCT response_message_id AS id FROM token_probe WHERE response_message_id IS NOT NULL AND resid IS NOT NULL",
+    ).get();
+    return {for (final QueryRow r in rows) r.read<int>("id")};
   }
 
   /// Response message IDs that have at least one capture.

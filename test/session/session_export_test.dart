@@ -168,7 +168,7 @@ void main() {
 
     final Map manifest = jsonDecode(utf8.decode(entries[kFileManifest]!)) as Map;
     expect(manifest["schema"], "glitter.session");
-    expect(manifest["schema_version"], "1.1");
+    expect(manifest["schema_version"], "1.2");
     expect(manifest["kind"], "bundle_manifest");
     expect((manifest["app"] as Map)["application_id"], "com.ruya.rwkvglitter");
     expect((manifest["app"] as Map)["version"], "4.9.3");
@@ -186,7 +186,7 @@ void main() {
     for (final String name in [kFileConversationJson, kFileDebugTrace, kFileEvaluatedPrompts]) {
       final Map doc = jsonDecode(utf8.decode(entries[name]!)) as Map;
       expect(doc["schema"], "glitter.session", reason: name);
-      expect(doc["schema_version"], "1.1", reason: name);
+      expect(doc["schema_version"], "1.2", reason: name);
     }
     final Map conv = jsonDecode(utf8.decode(entries[kFileConversationJson]!)) as Map;
     final List segs = conv["segments"] as List;

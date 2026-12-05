@@ -11,6 +11,7 @@ import 'package:zone/config.dart';
 import 'package:zone/func/journal/journal_ids.dart';
 import 'package:zone/func/session/evaluated_prompt.dart';
 import 'package:zone/func/session/rwkv_vocab.dart';
+import 'package:zone/func/session/sae_capture.dart';
 import 'package:zone/func/session/token_probe.dart';
 import 'package:zone/model/message.dart';
 import 'package:zone/model/msg_node.dart';
@@ -561,7 +562,11 @@ List<TokenProbeRecord> sessionTokenProbes(SessionData? data) {
 Map<String, Object?> _tokenProbeFields(RequestRecord r, TokenProbeRecord? p) {
   if (p != null) {
     try {
-      return {"token_probe": tokenProbeSummary(p), "token_probe_null_reason": null};
+      return {
+        "token_probe": tokenProbeSummary(p),
+        "token_probe_null_reason": null,
+        ..._residFields(p),
+      };
     } on FormatException catch (e) {
       return {"token_probe": null, "token_probe_null_reason": "the stored capture could not be read: ${e.message}"};
     }
@@ -574,6 +579,26 @@ Map<String, Object?> _tokenProbeFields(RequestRecord r, TokenProbeRecord? p) {
   };
 }
 
+/// Residual capture summary (schema 1.2) of a request with a token probe.
+Map<String, Object?> _residFields(TokenProbeRecord p) {
+  final Uint8List? resid = p.resid;
+  if (resid == null) {
+    return {"resid_capture": null, "resid_capture_null_reason": "SAE residual capture was off for this request"};
+  }
+  try {
+    final ResidCapture c = ResidCapture.parse(resid);
+    return {
+      "resid_capture": {
+        ...c.summary(),
+        "tensor_paths": [for (final TensorFile t in buildResidTensors(p, c)) t.path],
+      },
+      "resid_capture_null_reason": null,
+    };
+  } on FormatException catch (e) {
+    return {"resid_capture": null, "resid_capture_null_reason": "the stored residual capture could not be read: ${e.message}"};
+  }
+}
+
 /// Binary sidecars of a session (schema 1.1): token probe tensors under
 /// `tensors/<request_id>/`. Unreadable captures are skipped.
 List<TensorFile> buildSessionTensors(SessionData? data) {
@@ -581,6 +606,13 @@ List<TensorFile> buildSessionTensors(SessionData? data) {
   for (final TokenProbeRecord p in sessionTokenProbes(data)) {
     try {
       out.addAll(buildTokenProbeTensors(p));
+    } on FormatException {
+      continue;
+    }
+    final Uint8List? resid = p.resid;
+    if (resid == null) continue;
+    try {
+      out.addAll(buildResidTensors(p, ResidCapture.parse(resid)));
     } on FormatException {
       continue;
     }
@@ -697,6 +729,7 @@ Map<String, Object?> buildManifest({required List<BundleSession> sessions, requi
       "manifest.json is not listed in files (it cannot hash itself).",
       "tensors lists binary sidecar files (dtype, shape, layout, byte_order, capture_site, sha256); JSON files never hold tensors.",
       "Token probe tensors (capture_site pre_sampler_logits_topk, post_sampler_topk, sampled_token_stats, evaluated_input_ids, generated_ids) live under tensors/<request_id>/ and are only present when token probability capture was on.",
+      "Residual tensors (schema 1.2, capture_site l_out-<layer>: resid_l_out-<layer>.f16.bin and resid_tokens.i32.bin) sit next to them only when SAE residual capture was on.",
       "Every record carries its session_id and segment_id; nothing is merged across sessions.",
     ],
   };

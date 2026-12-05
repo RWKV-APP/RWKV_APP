@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:zone/model/session.dart';
 import 'package:zone/store/p.dart';
 import 'package:zone/widgets/alert.dart';
+import 'package:zone/widgets/interp/interp_ui.dart';
 import 'package:zone/widgets/session/token_probe_sheet.dart';
 
 /// Strings for session exports. English only for now (like the journal's
@@ -151,6 +152,14 @@ class SessionExportSheet extends ConsumerWidget {
                 ),
               ],
             ),
+          ListTile(
+            contentPadding: const .symmetric(horizontal: 4),
+            leading: Icon(Icons.scatter_plot_outlined, color: theme.colorScheme.primary),
+            title: const Text(InterpStrings.menuEntry, maxLines: 1, softWrap: false, overflow: TextOverflow.ellipsis),
+            subtitle: Text(InterpStrings.menuHint, style: TextStyle(color: muted, fontSize: 12)),
+            trailing: const Icon(Icons.chevron_right_rounded),
+            onTap: () => P.interp.showArtifactsScreen(context),
+          ),
           const SizedBox(height: 12),
           SegmentedButton<SessionExportTarget>(
             segments: const [

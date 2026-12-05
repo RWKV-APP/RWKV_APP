@@ -39,7 +39,7 @@ void main() {
     await journal.close();
 
     final SessionDatabase sessions = SessionDatabase(NativeDatabase(sessionFile));
-    expect(sessions.schemaVersion, 2);
+    expect(sessions.schemaVersion, 3);
     await recordResponse(
       SessionService(sessions),
       conversationId: 111,

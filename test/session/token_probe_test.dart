@@ -275,13 +275,13 @@ void main() {
           },
         ),
       );
-      expect(v1.schemaVersion, 2);
+      expect(v1.schemaVersion, 3);
       expect((await v1.sessionForConversation(42))!.sessionId, "old-session");
       expect(await v1.meta("recording_enabled"), "false");
       final List<QueryRow> tables = await v1.customSelect("SELECT name FROM sqlite_master WHERE type = 'table'").get();
       expect({for (final r in tables) r.read<String>("name")}, containsAll(["session", "request", "trace", "token_probe"]));
       final QueryRow v = await v1.customSelect("PRAGMA user_version").getSingle();
-      expect(v.read<int>("user_version"), 2);
+      expect(v.read<int>("user_version"), 3);
       await v1.close();
       dir.deleteSync(recursive: true);
     });
@@ -317,7 +317,7 @@ void main() {
           if (e.isFile) e.name: e.content as List<int>,
       };
       final Map manifest = jsonDecode(utf8.decode(entries[kFileManifest]!)) as Map;
-      expect(manifest["schema_version"], "1.1");
+      expect(manifest["schema_version"], "1.2");
       final List tensors = manifest["tensors"] as List;
       expect(tensors.length, 8);
       // JSON files stay in `files`; tensors are only in `tensors`.

@@ -1,5 +1,41 @@
+diff --git a/src/backends/llama_cpp/llama_cpp_backend.cpp b/src/backends/llama_cpp/llama_cpp_backend.cpp
+index cc797d4..0484935 100644
+--- a/src/backends/llama_cpp/llama_cpp_backend.cpp
++++ b/src/backends/llama_cpp/llama_cpp_backend.cpp
+@@ -27,6 +27,22 @@
+ #include "llama-memory-recurrent.h"
+ #include "commondef.h"
+ #include "logger.h"
++#include "glitter_probe.h"
++
++// Glitter residual capture: read-only copy of one graph node ("l_out-<layer>")
++// after it is computed. Asks for nothing unless a chat() call armed this
++// backend (glitter_probe.h), and never writes to the tensor.
++static bool glitter_resid_eval_cb(struct ggml_tensor * t, bool ask, void * user_data) {
++    if (ask) return glitter::probe::resid_wants(user_data, t->name);
++    if (t->type == GGML_TYPE_F32 && ggml_is_contiguous(t) && t->ne[0] > 0) {
++        std::vector<float> rows((size_t) ggml_nelements(t));
++        ggml_backend_tensor_get(t, rows.data(), 0, ggml_nbytes(t));
++        glitter::probe::resid_push(user_data, rows.data(), t->ne[0], ggml_nelements(t) / t->ne[0]);
++    } else {
++        glitter::probe::resid_fail(user_data);
++    }
++    return true;
++}
+ 
+ namespace rwkvmobile {
+ 
+@@ -283,6 +299,8 @@ int llama_cpp_backend::load_model(std::string model_path, void * extra) {
+     ctx_params.n_threads_batch = requested_threads("RWKV_LLAMACPP_THREADS_BATCH", ctx_params.n_threads);
+     LOGI("llama.cpp effective CPU threads: decode=%d batch=%d", ctx_params.n_threads, ctx_params.n_threads_batch);
+ #endif
++    ctx_params.cb_eval = glitter_resid_eval_cb;
++    ctx_params.cb_eval_user_data = static_cast<execution_provider *>(this);
+     ctx = llama_init_from_model(model, ctx_params);
+ #if defined(_WIN32) || (defined(__linux__) && !defined(__ANDROID__) && !defined(__OHOS__))
+     if (desktop_llama_cpu_only(model_params.n_gpu_layers, !model->devices.empty())) {
 diff --git a/src/runtime.cpp b/src/runtime.cpp
-index dccefd9..f84474a 100644
+index dccefd9..57b5f0e 100644
 --- a/src/runtime.cpp
 +++ b/src/runtime.cpp
 @@ -1,3 +1,6 @@
@@ -62,7 +98,7 @@ index dccefd9..f84474a 100644
      log_chat_inputs_once(model_id, *model, inputs, roles_map);
  
      auto input_text = apply_chat_template(model_id, inputs, enable_reasoning, add_generation_prompt, roles_map);
-@@ -1498,6 +1526,23 @@ int Runtime::chat(int model_id, std::vector<std::string> inputs,
+@@ -1498,6 +1526,25 @@ int Runtime::chat(int model_id, std::vector<std::string> inputs,
      Tensor1D logits;
      std::vector<int> tokens_to_prefill;
      auto node = model->backend->match_and_load_state(text_ids, tokens_to_prefill);
@@ -82,11 +118,13 @@ index dccefd9..f84474a 100644
 +        probe_settings.frequency = model->sampler->get_frequency_penalty();
 +        probe_settings.decay = model->sampler->get_penalty_decay();
 +        probe.begin(text_ids, node->ids.size(), (size_t)model->backend->get_num_vocab(), probe_settings);
++        // Residual capture (off unless a layer is set): the llama.cpp eval callback copies l_out-<layer> rows.
++        probe.arm_resid(model->backend.get());
 +    }
      LOGI("matched state cache for prefix: \"%s\"", escape_special_chars(model->tokenizer->decode(node->ids)).c_str());
  
      if (tokens_to_prefill.size() > 0) {
-@@ -1508,7 +1553,16 @@ int Runtime::chat(int model_id, std::vector<std::string> inputs,
+@@ -1508,7 +1555,16 @@ int Runtime::chat(int model_id, std::vector<std::string> inputs,
  
          // Split text by image tags and token count, then process each chunk
          int checkpoint_interval = _get_prefill_checkpoint_interval((int) tokens_to_prefill.size());
@@ -104,7 +142,14 @@ index dccefd9..f84474a 100644
  
          for (const auto& chunk : token_chunks) {
              if (chunk.is_image) {
-@@ -1571,6 +1625,7 @@ int Runtime::chat(int model_id, std::vector<std::string> inputs,
+@@ -1565,12 +1621,14 @@ int Runtime::chat(int model_id, std::vector<std::string> inputs,
+                     continue;
+                 }
+ 
++                probe.expect_resid(chunk.tokens);
+                 int ret = eval_logits(model_id, chunk.tokens, logits);
+                 if (ret) {
+                     model->is_generating = false;
                      LOGE("failed to eval logits\n");
                      return ret;
                  }
@@ -112,7 +157,7 @@ index dccefd9..f84474a 100644
                  ret = model->backend->register_state_checkpoint(node, chunk.tokens, logits);
                  if (ret) {
                      model->is_generating = false;
-@@ -1722,6 +1777,11 @@ int Runtime::chat(int model_id, std::vector<std::string> inputs,
+@@ -1722,6 +1780,11 @@ int Runtime::chat(int model_id, std::vector<std::string> inputs,
              if (!model->decode_samples_us.empty()) model->decode_samples_us.back().duration_us += elapsed;
              return status;
          };
@@ -124,7 +169,7 @@ index dccefd9..f84474a 100644
          model->sampler->apply_penalties(logits, model->backend->get_num_vocab());
  
          if (i <= 2 && first_token_ban_thinking_tag) {
-@@ -1751,6 +1811,18 @@ int Runtime::chat(int model_id, std::vector<std::string> inputs,
+@@ -1751,6 +1814,18 @@ int Runtime::chat(int model_id, std::vector<std::string> inputs,
              }
          }
          if (!device_advanced) decoded_idx = model->sampler->sample(logits, model->backend->get_num_vocab());
@@ -143,7 +188,7 @@ index dccefd9..f84474a 100644
          if (proposal_submitted) {
              if (decoded_idx == proposed_idx) device_advanced = true;
              else {
-@@ -1759,6 +1831,7 @@ int Runtime::chat(int model_id, std::vector<std::string> inputs,
+@@ -1759,6 +1834,7 @@ int Runtime::chat(int model_id, std::vector<std::string> inputs,
              }
          }
          timing.mark(DecodeStepTiming::Sample);
@@ -151,7 +196,7 @@ index dccefd9..f84474a 100644
          if (decoded_idx == 0) {
              if (device_pending) {
                  ret = discard_device();
-@@ -1786,6 +1859,7 @@ int Runtime::chat(int model_id, std::vector<std::string> inputs,
+@@ -1786,6 +1862,7 @@ int Runtime::chat(int model_id, std::vector<std::string> inputs,
              if (tokens_end_with_next(response_ids_raw, decoded_idx, stop_code)) {
                  LOGD("stop code found: %s\n", escape_special_chars(model->tokenizer->decode(stop_code)).c_str());
                  eos_found = true;
@@ -159,7 +204,7 @@ index dccefd9..f84474a 100644
                  {
                      std::lock_guard<std::mutex> lock(model->response_buffer_mutex);
                      model->response_buffer_eos_found = true;
-@@ -1805,6 +1879,7 @@ int Runtime::chat(int model_id, std::vector<std::string> inputs,
+@@ -1805,6 +1882,7 @@ int Runtime::chat(int model_id, std::vector<std::string> inputs,
                  ret = discard_device();
                  if (ret) { model->is_generating = false; return ret; }
              }
@@ -167,7 +212,15 @@ index dccefd9..f84474a 100644
              LOGD("stopping generation, eos_found: %d, stop_signal: %d\n", eos_found, model->stop_signal.load());
              break;
          }
-@@ -1831,6 +1906,7 @@ int Runtime::chat(int model_id, std::vector<std::string> inputs,
+@@ -1819,6 +1897,7 @@ int Runtime::chat(int model_id, std::vector<std::string> inputs,
+             ret = RWKV_SUCCESS;
+         } else {
+             // Submit the first accepted token before delivering it; read its logits afterward.
++            probe.expect_resid_one(decoded_idx);
+             ret = i == 0 ? model->backend->eval_deferred(decoded_idx) : RWKV_ERROR_UNSUPPORTED;
+             if (ret == RWKV_ERROR_UNSUPPORTED) ret = eval_logits(model_id, decoded_idx, logits);
+             else if (ret == RWKV_SUCCESS) deferred_pending = true;
+@@ -1831,6 +1910,7 @@ int Runtime::chat(int model_id, std::vector<std::string> inputs,
          }
  
          response_ids_raw.emplace_back(decoded_idx);
@@ -175,7 +228,7 @@ index dccefd9..f84474a 100644
          std::string decoded;
          std::string callback_response;
          {
-@@ -1886,6 +1962,14 @@ int Runtime::chat(int model_id, std::vector<std::string> inputs,
+@@ -1886,6 +1966,14 @@ int Runtime::chat(int model_id, std::vector<std::string> inputs,
          }
      }
  
@@ -190,7 +243,7 @@ index dccefd9..f84474a 100644
      model->stop_signal = false;
  
      model->backend->cleanup_state_tree();
-@@ -1903,6 +1987,10 @@ int Runtime::chat_batch(int model_id, std::vector<std::vector<std::string>> inpu
+@@ -1903,6 +1991,10 @@ int Runtime::chat_batch(int model_id, std::vector<std::vector<std::string>> inpu
          return RWKV_ERROR_RUNTIME | RWKV_ERROR_INVALID_PARAMETERS;
      }
      auto &model = _models.at(model_id);

@@ -54,6 +54,7 @@ extension _$Session on _Session {
     tokenProbeTopK.q = (int.tryParse(await db.meta("token_probe_top_k") ?? "") ?? kProbeDefaultTopK).clamp(1, kProbeMaxTopK);
     tokenProbeEnabled.q = (await db.meta("token_probe_enabled")) == "true";
     if (tokenProbeEnabled.q) _applyProbeConfig();
+    P.interp.syncCapture();
     probeMessages.q = await db.messagesWithTokenProbes();
     ready.q = true;
     P.conversation.currentCreatedAtUS.lv(_refreshCurrent, fireImmediately: true);
@@ -90,13 +91,18 @@ extension _$Session on _Session {
 
   /// Reads this response's capture from the native ring buffer: the first
   /// capture started after [seqBefore] (taken when the request was sent).
-  Future<({Uint8List? blob, String? reason, Map<String, Object?> meta})> _fetchProbe(int? seqBefore) async {
+  Future<({Uint8List? blob, String? reason, Map<String, Object?> meta, Uint8List? resid})> _fetchProbe(int? seqBefore) async {
     final TokenProbeNative? native = TokenProbeNative.instance;
     if (native == null) {
-      return (blob: null, reason: "this build's native library has no token probability inspector", meta: const <String, Object?>{});
+      return (
+        blob: null,
+        reason: "this build's native library has no token probability inspector",
+        meta: const <String, Object?>{},
+        resid: null,
+      );
     }
     if (seqBefore == null) {
-      return (blob: null, reason: "capture was switched on after this request was sent", meta: const <String, Object?>{});
+      return (blob: null, reason: "capture was switched on after this request was sent", meta: const <String, Object?>{}, resid: null);
     }
     final int target = seqBefore + 1;
     for (int attempt = 0; attempt < 30; attempt++) {
@@ -104,20 +110,29 @@ extension _$Session on _Session {
       if (latest >= target) {
         final Uint8List? blob = native.fetch(target);
         if (blob == null) {
-          return (blob: null, reason: "the runtime no longer held this request's capture", meta: const <String, Object?>{});
+          return (blob: null, reason: "the runtime no longer held this request's capture", meta: const <String, Object?>{}, resid: null);
         }
         final TokenProbeCapture c = TokenProbeCapture.parse(blob);
         if (c.status != ProbeStatus.inProgress) {
+          // The residual rows of the same call, when SAE capture was on (null otherwise).
+          final Uint8List? resid = native.hasResidCapture ? native.fetchResid(target) : null;
           return (
             blob: blob,
             reason: null,
-            meta: <String, Object?>{"native_seq": c.seq, "native_seq_at_send": seqBefore, "native_latest_seq_at_read": latest},
+            meta: <String, Object?>{
+              "native_seq": c.seq,
+              "native_seq_at_send": seqBefore,
+              "native_latest_seq_at_read": latest,
+              "resid_capture_requested": P.interp.captureLayer.q >= 0,
+              if (resid != null) "model_identity": P.interp._captureModelIdentity(),
+            },
+            resid: resid,
           );
         }
       }
       await Future<void>.delayed(const Duration(milliseconds: 100));
     }
-    return (blob: null, reason: "the runtime made no finished capture for this request", meta: const <String, Object?>{});
+    return (blob: null, reason: "the runtime made no finished capture for this request", meta: const <String, Object?>{}, resid: null);
   }
 
   Future<void> _refreshCurrent() async {
@@ -217,9 +232,8 @@ extension _$Session on _Session {
     final Future<String>? stateInfo = remote || batch ? null : P.rwkvDebug._requestLatestRawStateInfo();
     final bool probeOn = _probe != null;
     final int? probeSeqBefore = _probeSeqAtSend.remove(messageId);
-    final Future<({Uint8List? blob, String? reason, Map<String, Object?> meta})>? probeFetch = probeOn && !remote && !batch
-        ? _fetchProbe(probeSeqBefore)
-        : null;
+    final Future<({Uint8List? blob, String? reason, Map<String, Object?> meta, Uint8List? resid})>? probeFetch =
+        probeOn && !remote && !batch ? _fetchProbe(probeSeqBefore) : null;
     _enqueue(() async {
       final SessionService? service = _service;
       if (service == null) return;
@@ -245,7 +259,7 @@ extension _$Session on _Session {
           }
         }
       }
-      ({Uint8List? blob, String? reason, Map<String, Object?> meta})? probe;
+      ({Uint8List? blob, String? reason, Map<String, Object?> meta, Uint8List? resid})? probe;
       String? probeNull;
       if (!probeOn) {
         probeNull = "token probability capture was off for this request";
@@ -285,9 +299,16 @@ extension _$Session on _Session {
         final TokenProbeCapture capture = TokenProbeCapture.parse(blob);
         final RwkvVocab? vocab = await _loadVocab();
         final bool? textMatch = probeMatchesResponse(capture, vocab, responseText);
+        Uint8List? resid = probe?.resid;
+        try {
+          if (resid != null) ResidCapture.parse(resid);
+        } on FormatException {
+          resid = null;
+        }
         await service.addTokenProbe(
           done,
           blob: blob,
+          resid: resid,
           nowMs: nowMs,
           meta: {
             ...probe!.meta,
@@ -298,6 +319,7 @@ extension _$Session on _Session {
           },
         );
         probeMessages.q = {...probeMessages.q, messageId};
+        if (resid != null) P.interp.residMessages.q = {...P.interp.residMessages.q, messageId};
       }
       if (done.conversationId == _conversationId) await _refreshCurrent();
     });
@@ -321,7 +343,10 @@ extension _$Session on _Session {
     _enqueue(() async {
       await _service?.forgetConversation(conversationId);
       final SessionDatabase? db = _db;
-      if (db != null) probeMessages.q = await db.messagesWithTokenProbes();
+      if (db != null) {
+        probeMessages.q = await db.messagesWithTokenProbes();
+        P.interp.residMessages.q = await db.messagesWithResid();
+      }
       if (conversationId == _conversationId) await _refreshCurrent();
     });
   }
@@ -433,6 +458,7 @@ extension $Session on _Session {
     recordingEnabled.q = value;
     await _db?.putMeta("recording_enabled", value ? "true" : "false");
     if (tokenProbeEnabled.q) _applyProbeConfig();
+    P.interp.syncCapture();
   }
 
   /// Switches the token probability inspector. Turning it on loads the
@@ -445,6 +471,7 @@ extension $Session on _Session {
     tokenProbeEnabled.q = value;
     await _db?.putMeta("token_probe_enabled", value ? "true" : "false");
     _applyProbeConfig();
+    P.interp.syncCapture();
   }
 
   Future<void> setTokenProbeTopK(int value) async {

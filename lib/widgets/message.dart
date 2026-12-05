@@ -24,6 +24,7 @@ import 'package:zone/widgets/chat/batch_message_content.dart';
 import 'package:zone/widgets/chat/reference_info.dart';
 import 'package:zone/widgets/chat_layout_metrics.dart';
 import 'package:zone/widgets/journal/message_journal_strip.dart';
+import 'package:zone/widgets/interp/sae_feature_sheet.dart';
 import 'package:zone/widgets/session/token_probe_sheet.dart';
 import 'package:zone/widgets/markdown_render.dart';
 import 'package:zone/widgets/see/photo_viewer_overlay.dart';
@@ -255,6 +256,7 @@ class _MessageState extends ConsumerState<Message> {
                     ),
                     if (showJournal) MessageJournalStrip(msg: msg),
                     if (showJournal) MessageTokenProbeChip(msg: msg),
+                    if (showJournal) MessageSaeFeatureChip(msg: msg),
                     if (showTTSBottomOutsideBubble)
                       ConstrainedBox(
                         constraints: BoxConstraints(maxWidth: screenWidth - _kBubbleMaxWidthAdjust),

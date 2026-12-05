@@ -463,6 +463,10 @@ final class TokenProbeRecord {
   final Map<String, Object?> meta;
   final Uint8List blob;
 
+  /// Residual capture ("GRSD" blob, schema 1.2) of the same request, when
+  /// SAE capture was on. See `sae_capture.dart`.
+  final Uint8List? resid;
+
   const TokenProbeRecord({
     required this.probeId,
     required this.requestId,
@@ -472,6 +476,7 @@ final class TokenProbeRecord {
     required this.capturedAtMs,
     required this.meta,
     required this.blob,
+    this.resid,
   });
 
   TokenProbeCapture get capture => TokenProbeCapture.parse(blob);

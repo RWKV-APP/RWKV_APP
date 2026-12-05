@@ -4,6 +4,7 @@ import 'dart:typed_data';
 // Project imports:
 import 'package:zone/db/session_db.dart';
 import 'package:zone/func/journal/journal_ids.dart';
+import 'package:zone/func/session/sae_capture.dart';
 import 'package:zone/func/session/token_probe.dart';
 import 'package:zone/model/session.dart';
 
@@ -145,8 +146,10 @@ class SessionService {
     required Uint8List blob,
     required Map<String, Object?> meta,
     required int nowMs,
+    Uint8List? resid,
   }) async {
     TokenProbeCapture.parse(blob);
+    if (resid != null) ResidCapture.parse(resid);
     final TokenProbeRecord p = TokenProbeRecord(
       probeId: newId(),
       requestId: request.requestId,
@@ -156,6 +159,7 @@ class SessionService {
       capturedAtMs: nowMs,
       meta: meta,
       blob: blob,
+      resid: resid,
     );
     await db.insertTokenProbe(p);
     return p;
