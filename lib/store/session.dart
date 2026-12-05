@@ -466,7 +466,7 @@ extension $Session on _Session {
       context: context,
       useSafeArea: true,
       isScrollControlled: true,
-      backgroundColor: TokenProbePalette.sheet,
+      backgroundColor: TokenProbeColors.of(context).sheet,
       builder: (BuildContext _) => TokenProbeSheet(messageId: msg.id),
     );
   }
