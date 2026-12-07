@@ -42,7 +42,13 @@ GiartVerdict classifyGiart(GiartInfo a, GgufIdentity? model) {
   if (a.model.tokenizerSha256 != model.tokenizerSha256) {
     return const GiartVerdict(GiartMatch.refused, "The loaded model uses a different tokenizer than the one this artifact was fit with.");
   }
-  if (a.model.archFingerprint != model.archFingerprint) {
+  // The full fingerprint also covers per-tensor quantization types and every
+  // header hyperparameter, so the same checkpoint converted by another tool
+  // (or quantized differently) differs here. When the width and layer count
+  // can still be checked, treat that as other weights (transferable, opt-in,
+  // with the reconstruction drift shown) rather than refusing outright.
+  final bool sameLayout = a.model.archFingerprint == model.archFingerprint;
+  if (!sameLayout && (model.nEmbd == null || model.nLayer == null)) {
     return const GiartVerdict(
       GiartMatch.refused,
       "The loaded model's architecture (layers, sizes or tensor layout) differs from the one this artifact was fit on.",
@@ -56,8 +62,16 @@ GiartVerdict classifyGiart(GiartInfo a, GgufIdentity? model) {
   if (model.nEmbd != null && model.nEmbd != a.dModel) {
     return GiartVerdict(GiartMatch.refused, "The artifact expects ${a.dModel}-wide residuals; the loaded model's are ${model.nEmbd}.");
   }
-  if (a.model.weightsSha256 == model.weightsSha256) {
+  if (sameLayout && a.model.weightsSha256 == model.weightsSha256) {
     return const GiartVerdict(GiartMatch.exact, "Exact match: fit on this model's weights.");
+  }
+  if (!sameLayout) {
+    return const GiartVerdict(
+      GiartMatch.transferable,
+      "Same tokenizer, width and layer, but this model file was converted or quantized differently from the one the "
+      "artifact was fit on (for example the same checkpoint converted separately, or a fine-tune). Refused by default. "
+      "You can try it anyway as \"transferred\"; the app then measures how well it reconstructs this model's residuals.",
+    );
   }
   return const GiartVerdict(
     GiartMatch.transferable,

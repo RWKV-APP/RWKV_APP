@@ -61,10 +61,19 @@ void main() {
       expect(giartUsable(v, optedIn: true), isTrue);
     });
 
-    test("a different tokenizer, architecture fingerprint or arch is refused even with opt-in", () {
+    test("a separately converted file (other layout fingerprint, same width and layers) is transferred, never exact", () {
+      for (final GgufIdentity m in [tweak(model, fp: "2" * 64), tweak(model, weights: "0" * 64, fp: "2" * 64)]) {
+        final GiartVerdict v = classifyGiart(info, m);
+        expect(v.match, GiartMatch.transferable);
+        expect(v.message, contains("Refused by default"));
+        expect(giartUsable(v, optedIn: false), isFalse);
+        expect(giartUsable(v, optedIn: true), isTrue);
+      }
+    });
+
+    test("a different tokenizer, arch, layer or width is refused even with opt-in", () {
       for (final (String why, GgufIdentity m) in [
         ("tokenizer", tweak(model, weights: "0" * 64, tok: "1" * 64)),
-        ("architecture", tweak(model, weights: "0" * 64, fp: "2" * 64)),
         ("arch", tweak(model, arch: "llama")),
         ("layer out of range", tweak(model, nLayer: 4)),
         ("width", tweak(model, nEmbd: 768)),
