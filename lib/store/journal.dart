@@ -503,22 +503,35 @@ extension $Journal on _Journal {
     }
   }
 
-  /// Long-press menu on a Logi reply.
-  Future<void> showMessageMenu(BuildContext context, Message msg) async {
-    if (_service == null) return;
+  /// Long-press menu on a Logi reply: Regenerate and Edit, then the journal
+  /// actions. Rewarding lives on the star in the reply's footer.
+  Future<void> showMessageMenu(
+    BuildContext context,
+    Message msg, {
+    required int index,
+    bool canEdit = true,
+    bool journal = true,
+  }) async {
     final S s = S.of(context);
+    final bool withJournal = journal && _service != null;
     final List<RewardAnnotation> current = rewards.q[msg.id] ?? const <RewardAnnotation>[];
-    final bool rewarded = current.isNotEmpty;
     final bool saved = savedTargets.q.contains(msg.id);
-    final List<SheetAction<String>> actions = [
-      SheetAction(label: rewarded ? s.journal_remove_reward : s.journal_reward, key: "star"),
-      if (current.isNotEmpty) SheetAction(label: s.journal_edit_reward, key: "edit"),
-      SheetAction(label: saved ? s.journal_already_saved : s.journal_save_to_journal, key: "save"),
-      SheetAction(label: s.journal_open_journal, key: "open"),
-    ];
-    final String? picked = await showModalActionSheet<String>(context: context, cancelLabel: s.journal_cancel, actions: actions);
+    final String? picked = await showIterumSheet<String>(
+      context: context,
+      items: [
+        IterumSheetItem<String>(value: "regenerate", label: s.regenerate),
+        if (canEdit) IterumSheetItem<String>(value: "edit_reply", label: s.edit),
+        if (withJournal) ...[
+          const IterumSheetItem<String>.divider(),
+          IterumSheetItem<String>(value: "save", label: saved ? s.journal_already_saved : s.journal_save_to_journal),
+          IterumSheetItem<String>(value: "open", label: s.journal_open_journal),
+          if (current.isNotEmpty) IterumSheetItem<String>(value: "edit", label: s.journal_edit_reward),
+        ],
+      ],
+    );
     if (picked == null) return;
-    if (picked == "star") return onMessageStarTapped(msg);
+    if (picked == "regenerate") return P.chat.onRegeneratePressed(index: index, preferredDemoType: .chat);
+    if (picked == "edit_reply") return P.chat.onTapEditInBotMessageBubble(index: index);
     if (picked == "save") return saveToJournal(msg);
     if (picked == "open") return openJournal();
     if (!context.mounted) return;

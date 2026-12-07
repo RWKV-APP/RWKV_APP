@@ -63,7 +63,7 @@
   "think_button_mode_en": "추론{footer}-영어",
   "think_button_mode_en_short": "추론{footer}-영어 짧게",
   "think_button_mode_en_long": "추론{footer}-영어 길게",
-  "thinking_mode_button_off": "바보",
+  "thinking_mode_button_off": "none",
   "thinking_mode_button_auto": "자동",
   "thinking_mode_button_high": "높음",
   "thinking_mode_button_fast": "빠름",

@@ -258,13 +258,15 @@ class _EmptyV2 extends ConsumerWidget {
         child: Column(
           crossAxisAlignment: centered ? .center : .start,
           children: [
-            Icon(Icons.auto_awesome_outlined, size: 22, color: colors.primary),
-            const SizedBox(height: 8),
-            Text(
-              s.hello_ask_me_anything.replaceAll(RegExp(r'\s+'), ' '),
-              style: theme.textTheme.headlineSmall,
-              textAlign: centered ? .center : .start,
-            ),
+            if (!style.isGlitter) ...[
+              Icon(Icons.auto_awesome_outlined, size: 22, color: colors.primary),
+              const SizedBox(height: 8),
+              Text(
+                s.hello_ask_me_anything.replaceAll(RegExp(r'\s+'), ' '),
+                style: theme.textTheme.headlineSmall,
+                textAlign: centered ? .center : .start,
+              ),
+            ],
             if (prompts.isNotEmpty) ...[
               Wrap(
                 crossAxisAlignment: .center,

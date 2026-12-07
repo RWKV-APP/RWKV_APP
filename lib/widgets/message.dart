@@ -23,9 +23,7 @@ import 'package:zone/widgets/bot_message_bottom.dart';
 import 'package:zone/widgets/chat/batch_message_content.dart';
 import 'package:zone/widgets/chat/reference_info.dart';
 import 'package:zone/widgets/chat_layout_metrics.dart';
-import 'package:zone/widgets/journal/message_journal_strip.dart';
 import 'package:zone/widgets/interp/sae_feature_sheet.dart';
-import 'package:zone/widgets/session/token_probe_sheet.dart';
 import 'package:zone/widgets/markdown_render.dart';
 import 'package:zone/widgets/see/photo_viewer_overlay.dart';
 import 'package:zone/widgets/talk/bot_tts_content.dart';
@@ -156,6 +154,8 @@ class _MessageState extends ConsumerState<Message> {
     );
     final thisMessageIsReceiving = receiveId == msg.id && receiving;
     final showJournal = !isMine && demoType == .chat && !inSee && !selectMode && !sharingMode && !batchData.isBatch && !msg.changing;
+    // Long-press on a reply: Regenerate and Edit, plus the journal actions when they apply.
+    final showBotMenu = !isMine && demoType == .chat && !inSee && !selectMode && !sharingMode && !msg.changing;
     final rawFontSize = theme.textTheme.bodyMedium?.fontSize ?? 14.0;
     final userMessageStyle = TextStyle(
       fontSize: rawFontSize * Config.msgFontScale,
@@ -190,6 +190,8 @@ class _MessageState extends ConsumerState<Message> {
               preferredDemoType: preferredDemoType,
               finalContent: finalContent,
               botMsgBg: appTheme.botMsgBg,
+              // Iterum: bot replies sit straight on the gradient.
+              transparentBubble: appStyle.isGlitter,
               qb: qb,
               bubbleStyleData: bubbleStyleData,
               thinkingData: thinkingData,
@@ -240,10 +242,16 @@ class _MessageState extends ConsumerState<Message> {
                                 msg: msg,
                               );
                             }
-                          : showJournal
+                          : showBotMenu
                           ? (_) {
                               P.app.hapticLight();
-                              P.journal.showMessageMenu(context, msg);
+                              P.journal.showMessageMenu(
+                                context,
+                                msg,
+                                index: index,
+                                canEdit: worldType == null && !batchData.isBatch && !msg.isSensitive,
+                                journal: showJournal,
+                              );
                             }
                           : null,
                       child: isMine && !isMobile
@@ -254,8 +262,6 @@ class _MessageState extends ConsumerState<Message> {
                             )
                           : bubbleContent,
                     ),
-                    if (showJournal) MessageJournalStrip(msg: msg),
-                    if (showJournal) MessageTokenProbeChip(msg: msg),
                     if (showJournal) MessageSaeFeatureChip(msg: msg),
                     if (showTTSBottomOutsideBubble)
                       ConstrainedBox(
@@ -407,6 +413,7 @@ class _BotMessageBubble extends ConsumerWidget {
   final DemoType? preferredDemoType;
   final String finalContent;
   final Color botMsgBg;
+  final bool transparentBubble;
   final Color qb;
   final _BubbleStyleData bubbleStyleData;
   final _ThinkingData thinkingData;
@@ -426,6 +433,7 @@ class _BotMessageBubble extends ConsumerWidget {
     required this.preferredDemoType,
     required this.finalContent,
     required this.botMsgBg,
+    this.transparentBubble = false,
     required this.qb,
     required this.bubbleStyleData,
     required this.thinkingData,
@@ -478,7 +486,7 @@ class _BotMessageBubble extends ConsumerWidget {
     final Widget bubble = Container(
       padding: bubbleStyleData.padding,
       decoration: BoxDecoration(
-        color: botMsgBg,
+        color: transparentBubble ? null : botMsgBg,
         border: bubbleStyleData.border,
         borderRadius: bubbleStyleData.borderRadius,
       ),

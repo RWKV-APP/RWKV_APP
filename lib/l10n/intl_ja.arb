@@ -63,7 +63,7 @@
   "think_button_mode_en": "推論{footer}-英語",
   "think_button_mode_en_short": "推論{footer}-英語 短",
   "think_button_mode_en_long": "推論{footer}-英語 長",
-  "thinking_mode_button_off": "おバカ",
+  "thinking_mode_button_off": "none",
   "thinking_mode_button_auto": "自動",
   "thinking_mode_button_high": "高",
   "thinking_mode_button_fast": "速い",

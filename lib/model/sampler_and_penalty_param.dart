@@ -2,7 +2,6 @@
 import 'package:equatable/equatable.dart';
 
 // Project imports:
-import 'package:zone/gen/l10n.dart';
 import 'package:zone/model/decode_param_type.dart';
 
 extension SamplerAndPenaltyParamWithString on List<SamplerAndPenaltyParam> {
@@ -98,22 +97,7 @@ class SamplerAndPenaltyParam extends Equatable {
         (penaltyDecay - other.penaltyDecay).abs() < 0.01;
   }
 
-  String get displayName {
-    switch (decodeParamType) {
-      case DecodeParamType.defaults:
-        return S.current.decode_param_default_;
-      case DecodeParamType.creative:
-        return S.current.decode_param_creative;
-      case DecodeParamType.conservative:
-        return S.current.decode_param_conservative;
-      case DecodeParamType.fixed:
-        return S.current.decode_param_fixed;
-      case DecodeParamType.comprehensive:
-        return S.current.decode_param_comprehensive;
-      case DecodeParamType.custom:
-        return S.current.decode_param_custom;
-    }
-  }
+  String get displayName => decodeParamType.label;
 
   bool get isCustom => decodeParamType == DecodeParamType.custom;
 

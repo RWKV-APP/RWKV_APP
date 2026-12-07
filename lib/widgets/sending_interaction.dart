@@ -1,5 +1,4 @@
 // Flutter imports:
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 // Package imports:
@@ -7,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 // Project imports:
 import 'package:zone/model/demo_type.dart';
+import 'package:zone/model/iterum_palette.dart';
 import 'package:zone/store/p.dart';
 
 class SendingInteraction extends ConsumerWidget {
@@ -54,22 +54,34 @@ class _Send extends ConsumerWidget {
         ? (!hasText ? sendingButtonDisabledOpacity : (readyForSee ? 1.0 : .38))
         : (hasText ? 1.0 : sendingButtonDisabledOpacity);
 
-    final icon = editingBotMessage ? Icons.edit_outlined : CupertinoIcons.arrow_up_circle_fill;
+    final style = ref.watch(P.preference.appStyle);
+    final iterum = style.isGlitter ? IterumPalette.forTheme(appTheme) : null;
+    final fill = iterum?.chipOn ?? sendingButtonColor;
+    final ink = iterum?.chipOnInk ?? Theme.of(context).colorScheme.onPrimary;
+    // A plain filled circle with a separate arrow: the old filled-circle glyph
+    // showed rim artifacts at some sizes.
+    final double diameter = iterum != null ? 44 : sendingButtonVisualSize.width;
+    final icon = editingBotMessage ? Icons.edit_outlined : Icons.arrow_upward_rounded;
 
     return AnimatedOpacity(
       opacity: opacity,
       duration: const Duration(milliseconds: 250),
       child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
         onTap: () => P.chat.onSendButtonPressed(preferredDemoType: preferredDemoType),
         child: Container(
           constraints: BoxConstraints(
             minWidth: sendingButtonTouchMinSize.width,
             minHeight: sendingButtonTouchMinSize.height,
           ),
-          child: Icon(
-            icon,
-            color: sendingButtonColor,
-            size: editingBotMessage ? 24 : sendingButtonVisualSize.width,
+          padding: iterum != null ? const EdgeInsets.all(3) : EdgeInsets.zero,
+          alignment: Alignment.center,
+          child: Container(
+            width: diameter,
+            height: diameter,
+            decoration: BoxDecoration(color: fill, shape: BoxShape.circle),
+            alignment: Alignment.center,
+            child: Icon(icon, color: ink, size: diameter * .55),
           ),
         ),
       ),

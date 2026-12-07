@@ -22,10 +22,10 @@ abstract final class TokenProbeStrings {
   static const String topK = "Alternatives kept per token";
   static const String unavailable = "This build's native library has no token probability inspector";
   static const String chip = "Token probs";
-  static const String title = "Token probabilities";
+  static const String title = "Pᵢ";
   static const String tapHint = "Tap a token for its rank, probabilities and alternatives.";
-  static const String rawTitle = "Raw model";
-  static const String sampledTitle = "Sampled";
+  static const String rawTitle = "raw model";
+  static const String sampledTitle = "adjusted";
   static const String rawLegend = "Raw model: softmax of the model's logits, before penalties, masks and sampling.";
   static const String sampledLegend =
       "Sampled: the distribution the sampler drew from, after penalties, masks, temperature, top-k and top-p.";
@@ -223,7 +223,7 @@ class _TokenProbeSheetState extends State<TokenProbeSheet> {
     return DraggableScrollableSheet(
       expand: false,
       initialChildSize: .7,
-      maxChildSize: .95,
+      maxChildSize: .85,
       builder: (BuildContext context, ScrollController controller) {
         return FutureBuilder<(List<TokenProbeRecord>, RwkvVocab?)>(
           future: _data,
@@ -261,14 +261,9 @@ class TokenProbeCaptureList extends StatelessWidget {
     final TokenProbeColors c = TokenProbeColors.of(context);
     return ListView(
       controller: controller,
-      padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
+      padding: EdgeInsets.fromLTRB(16, 4, 16, 24 + MediaQuery.viewPaddingOf(context).bottom),
       children: [
         Text(TokenProbeStrings.title, style: _text(c, size: 18, weight: FontWeight.w700)),
-        const SizedBox(height: 6),
-        _Legend(color: c.pink, text: TokenProbeStrings.rawLegend),
-        _Legend(color: c.lilac, text: TokenProbeStrings.sampledLegend),
-        const SizedBox(height: 4),
-        Text(TokenProbeStrings.tapHint, style: _text(c, size: 12, color: c.muted)),
         const SizedBox(height: 12),
         if (captures.isEmpty) Text(TokenProbeStrings.nothing, style: _text(c, color: c.muted)),
         for (int i = 0; i < captures.length; i++)
@@ -283,42 +278,17 @@ class TokenProbeCaptureList extends StatelessWidget {
   }
 }
 
-class _Legend extends StatelessWidget {
-  final Color color;
-  final String text;
-
-  const _Legend({required this.color, required this.text});
-
-  @override
-  Widget build(BuildContext context) {
-    final TokenProbeColors c = TokenProbeColors.of(context);
-    return Padding(
-      padding: const EdgeInsets.only(top: 4),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          _Swatch(color: color, top: 3),
-          Expanded(
-            child: Text(text, style: _text(c, size: 12, color: c.muted)),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
 class _Swatch extends StatelessWidget {
   final Color color;
-  final double top;
 
-  const _Swatch({required this.color, this.top = 0});
+  const _Swatch({required this.color});
 
   @override
   Widget build(BuildContext context) {
     return Container(
       width: 10,
       height: 10,
-      margin: EdgeInsets.only(top: top, right: 8),
+      margin: const EdgeInsets.only(right: 8),
       decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(3)),
     );
   }
@@ -441,18 +411,39 @@ class TokenDetailSheet extends StatelessWidget {
     final List<(String, String)> flags = TokenProbeFlagText.of(s.flags);
     return DraggableScrollableSheet(
       expand: false,
-      initialChildSize: .75,
-      maxChildSize: .95,
+      initialChildSize: .8,
+      maxChildSize: .85,
       builder: (BuildContext context, ScrollController controller) {
         return ListView(
           controller: controller,
-          padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
+          padding: EdgeInsets.fromLTRB(16, 4, 16, 24 + MediaQuery.viewPaddingOf(context).bottom),
           children: [
-            Text("Token ${index + 1} of ${capture.steps.length}", style: _text(c, size: 12, color: c.muted)),
-            const SizedBox(height: 2),
-            Text("“${probeTokenLabel(vocab, s.token)}”  ·  id ${s.token}", style: _text(c, size: 18, weight: FontWeight.w700)),
+            // One small line: the token and where it sits in the reply.
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: AlignmentDirectional.centerStart,
+              child: Text.rich(
+                TextSpan(
+                  children: [
+                    TextSpan(
+                      text: probeTokenLabel(vocab, s.token),
+                      style: _text(c, size: 17, weight: FontWeight.w600),
+                    ),
+                    TextSpan(text: "  token ${index + 1} of ${capture.steps.length}"),
+                  ],
+                ),
+                style: _text(c, size: 12, color: c.muted),
+                maxLines: 1,
+                softWrap: false,
+              ),
+            ),
+            const SizedBox(height: 12),
+            if (!s.observed)
+              Text(TokenProbeStrings.devicePath, style: _text(c, color: c.muted))
+            else
+              _StatsTable(step: s),
             if (flags.isNotEmpty) ...[
-              const SizedBox(height: 6),
+              const SizedBox(height: 8),
               Wrap(
                 spacing: 4,
                 runSpacing: 4,
@@ -468,35 +459,11 @@ class TokenDetailSheet extends StatelessWidget {
                     ),
                 ],
               ),
-              const SizedBox(height: 4),
-              for (final (String name, String meaning) in flags)
-                Padding(
-                  padding: const EdgeInsets.only(top: 2),
-                  child: Text.rich(
-                    TextSpan(
-                      children: [
-                        TextSpan(
-                          text: "$name: ",
-                          style: _text(c, size: 11, weight: FontWeight.w700, color: c.muted),
-                        ),
-                        TextSpan(text: meaning),
-                      ],
-                    ),
-                    style: _text(c, size: 11, color: c.muted),
-                  ),
-                ),
             ],
-            const SizedBox(height: 12),
-            if (!s.observed)
-              Text(TokenProbeStrings.devicePath, style: _text(c, color: c.muted))
-            else ...[
-              _StatsTable(step: s),
-              const SizedBox(height: 4),
-              Text(TokenProbeStrings.statsNote, style: _text(c, size: 11, color: c.muted)),
+            if (s.observed) ...[
               const SizedBox(height: 16),
               _AlternativesTable(
                 title: TokenProbeStrings.rawTitle,
-                subtitle: TokenProbeStrings.rawAlternatives,
                 color: c.pink,
                 bar: c.pinkBar,
                 soft: c.pinkSoft,
@@ -508,7 +475,6 @@ class TokenDetailSheet extends StatelessWidget {
               const SizedBox(height: 16),
               _AlternativesTable(
                 title: TokenProbeStrings.sampledTitle,
-                subtitle: TokenProbeStrings.sampledAlternatives,
                 color: c.lilac,
                 bar: c.lilacBar,
                 soft: c.lilacSoft,
@@ -516,7 +482,7 @@ class TokenDetailSheet extends StatelessWidget {
                 probs: s.postProbs,
                 selected: s.token,
                 vocab: vocab,
-                footer: s.nucleusSize > capture.topK ? "${s.nucleusSize - capture.topK} more kept tokens not shown" : null,
+                footer: s.nucleusSize > capture.topK ? "+${s.nucleusSize - capture.topK} more kept" : null,
               ),
             ],
           ],
@@ -538,9 +504,9 @@ class _StatsTable extends StatelessWidget {
     final TokenProbeColors c = TokenProbeColors.of(context);
     final TokenProbeStep s = step;
     final List<(String, String, String)> rows = [
-      ("prob", formatProb(s.rawProb), formatProb(s.sampledProb)),
+      ("Pᵢ", formatProb(s.rawProb), formatProb(s.sampledProb)),
       ("rank", s.rawRank < 0 ? "—" : "#${s.rawRank}", s.postRank < 0 ? "outside" : "#${s.postRank}"),
-      ("entropy", _formatNats(s.rawEntropy), _formatNats(s.postEntropy)),
+      ("H", _formatNats(s.rawEntropy), _formatNats(s.postEntropy)),
       ("logit", _formatLogit(s.rawLogit), _formatLogit(s.postLogit)),
       ("kept", "all", "${s.nucleusSize}"),
     ];
@@ -608,7 +574,6 @@ class _StatsTable extends StatelessWidget {
 
 class _AlternativesTable extends StatelessWidget {
   final String title;
-  final String subtitle;
   final Color color;
   final Color bar;
   final Color soft;
@@ -620,7 +585,6 @@ class _AlternativesTable extends StatelessWidget {
 
   const _AlternativesTable({
     required this.title,
-    required this.subtitle,
     required this.color,
     required this.bar,
     required this.soft,
@@ -649,10 +613,6 @@ class _AlternativesTable extends StatelessWidget {
               child: _OneLine(title, style: _text(c, weight: FontWeight.w700)),
             ),
           ],
-        ),
-        Padding(
-          padding: const EdgeInsets.only(left: 18, top: 2),
-          child: Text(subtitle, style: _text(c, size: 11, color: c.muted)),
         ),
         const SizedBox(height: 6),
         for (final int i in rows)

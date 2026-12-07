@@ -207,6 +207,9 @@ final class AppTheme {
     required Color panel,
     required Color card,
     required Color bubble,
+    Color? ink,
+    Color? muted,
+    Color? onAccent,
   }) : this._(
          storageId: storageId,
          tinted: true,
@@ -221,12 +224,12 @@ final class AppTheme {
          g6: isLight ? const Color(0xFF999999) : const Color(0xFF666666),
          g7: isLight ? const Color(0xFF888888) : const Color(0xFF777777),
          qb0: isLight ? Colors.black : Colors.white,
-         qb1: isLight ? const Color(0xFF111111) : const Color(0xFFF5F5F5),
-         qb2: isLight ? const Color(0xFF222222) : const Color(0xFFE5E5E5),
-         qb3: isLight ? const Color(0xFF333333) : const Color(0xFFD5D5D5),
+         qb1: ink ?? (isLight ? const Color(0xFF111111) : const Color(0xFFF5F5F5)),
+         qb2: ink ?? (isLight ? const Color(0xFF222222) : const Color(0xFFE5E5E5)),
+         qb3: ink ?? (isLight ? const Color(0xFF333333) : const Color(0xFFD5D5D5)),
          qb4: isLight ? const Color(0xFF444444) : const Color(0xFFC5C5C5),
-         qb5: isLight ? const Color(0xFF555555) : const Color(0xFFB5B5B5),
-         qb6: isLight ? const Color(0xFF666666) : const Color(0xFFA5A5A5),
+         qb5: muted ?? (isLight ? const Color(0xFF555555) : const Color(0xFFB5B5B5)),
+         qb6: muted ?? (isLight ? const Color(0xFF666666) : const Color(0xFFA5A5A5)),
          qb7: isLight ? const Color(0xFF777777) : const Color(0xFF959595),
          qb8: isLight ? const Color(0xFF888888) : const Color(0xFF858585),
          qb9: isLight ? const Color(0xFF999999) : const Color(0xFF757575),
@@ -251,6 +254,7 @@ final class AppTheme {
          generatingIndicatorC: accent,
          botMsgBg: canvas,
          userMsgBg: bubble,
+         onAccent: onAccent,
        );
 
   const AppTheme._({
@@ -297,10 +301,15 @@ final class AppTheme {
     required this.qb144,
     required this.qb15,
     required this.inlineCodeBackgroundColor,
-  }) : _tintedColors = tinted;
+    Color? onAccent,
+  }) : _tintedColors = tinted,
+       _onAccent = onAccent;
 
   final String storageId;
   final bool _tintedColors;
+
+  /// Ink on the accent colour (buttons, selected chips); null keeps black / white.
+  final Color? _onAccent;
 
   /// 是否为浅色主题
   final bool isLight;
@@ -404,7 +413,7 @@ final class AppTheme {
     if (!_tintedColors) return seeded.copyWith(primary: themePrimary);
     return seeded.copyWith(
       primary: themePrimary,
-      onPrimary: isLight ? Colors.white : Colors.black,
+      onPrimary: _onAccent ?? (isLight ? Colors.white : Colors.black),
       surface: scaffoldBg,
       onSurface: qb1,
       onSurfaceVariant: qb5,

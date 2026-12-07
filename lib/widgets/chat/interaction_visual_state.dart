@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 // Project imports:
 import 'package:zone/model/app_theme.dart';
+import 'package:zone/model/iterum_palette.dart';
 
 enum InteractionVisualState {
   unavailable,
@@ -78,5 +79,23 @@ InteractionVisualColors interactionVisualColors({
       foreground: appTheme.g1,
       border: appTheme.qb5,
     ),
+  };
+}
+
+/// Iterum chips: on chips share the send button's colour, every other state is
+/// the soft off style (fainter while the chip can't be used).
+InteractionVisualColors iterumInteractionColors({
+  required AppTheme appTheme,
+  required InteractionVisualState state,
+}) {
+  final IterumPalette c = IterumPalette.forTheme(appTheme);
+  return switch (state) {
+    .enabled => InteractionVisualColors(background: c.chipOn, foreground: c.chipOnInk, border: c.chipOn),
+    .unavailable => InteractionVisualColors(
+      background: c.chipOff.withValues(alpha: .6),
+      foreground: c.chipOffInk.withValues(alpha: .55),
+      border: Colors.transparent,
+    ),
+    _ => InteractionVisualColors(background: c.chipOff, foreground: c.chipOffInk, border: Colors.transparent),
   };
 }

@@ -324,28 +324,22 @@ extension $RWKVParams on _RWKVParams {
     final current = thinkingMode.q;
 
     final actionPairs = <({thinking_mode.ThinkingMode key, String label})>[
-      (label: s.thinking_mode_off(""), key: .none),
-      (label: s.think_button_mode_fast(""), key: .fast),
-      (label: s.thinking_mode_high(""), key: .free),
-      (label: s.think_button_mode_en(""), key: .en),
-      (label: s.think_button_mode_en_short(""), key: .enShort),
-      (label: s.think_button_mode_en_long(""), key: .enLong),
+      (label: s.thinking_mode_button_off, key: .none),
+      (label: s.thinking_mode_button_fast, key: .fast),
+      (label: s.thinking_mode_button_high, key: .free),
+      (label: s.thinking_mode_button_en, key: .en),
+      (label: s.thinking_mode_button_en_short, key: .enShort),
+      (label: s.thinking_mode_button_en_long, key: .enLong),
     ];
 
     qqr("actionPairs: $actionPairs");
 
-    final actions = actionPairs.map((e) {
-      final isCurrent = e.key == current;
-      final label = isCurrent ? "☑ ${e.label}" : e.label;
-      final key = e.key;
-      return SheetAction(label: label, key: key);
-    }).toList();
-
-    final res = await showModalActionSheet<thinking_mode.ThinkingMode>(
+    final res = await showIterumSheet<thinking_mode.ThinkingMode>(
       context: getContext()!,
-      title: s.think_mode_selector_title,
-      message: s.think_mode_selector_message + "\n" + s.think_mode_selector_recommendation,
-      actions: actions,
+      title: "Reasoning",
+      items: [
+        for (final e in actionPairs) IterumSheetItem<thinking_mode.ThinkingMode>(value: e.key, label: e.label, selected: e.key == current),
+      ],
     );
 
     if (res == null) return;

@@ -3,10 +3,8 @@ import 'package:flutter/material.dart';
 
 // Package imports:
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_svg/svg.dart';
 
 // Project imports:
-import 'package:zone/gen/assets.gen.dart';
 import 'package:zone/gen/l10n.dart';
 import 'package:zone/model/demo_type.dart';
 import 'package:zone/store/p.dart';
@@ -29,8 +27,10 @@ class ThinkingModeButton extends ConsumerWidget {
     final albatrossCanUse = ref.watch(P.albatrossRuntime.canUse);
     final thinkingMode = ref.watch(P.rwkvParams.thinkingMode);
     final canEnable = (loaded || albatrossCanUse) && !loading && !generating;
+    final iterum = ref.watch(P.preference.appStyle).isGlitter;
     final InteractionVisualState state = switch (thinkingMode) {
       .none => canEnable ? .idleInteractive : .unavailable,
+      _ when iterum => canEnable ? .enabled : .unavailable,
       .fast || .fastWithSpacePrefix || .lighting => canEnable ? .available : .unavailable,
       _ => canEnable ? .enabled : .unavailable,
     };
@@ -54,8 +54,7 @@ class ThinkingModeButton extends ConsumerWidget {
         child: ChatInteractionButton(
           label: text,
           state: state,
-          iconBuilder: (color, size) =>
-              SvgPicture.asset(Assets.img.chat.think, colorFilter: .mode(color, BlendMode.srcIn), width: size, height: size),
+          iconBuilder: null,
           onTap: () => P.rwkvParams.onThinkModeTapped(preferredDemoType: preferredDemoType),
         ),
       ),

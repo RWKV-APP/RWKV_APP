@@ -15,6 +15,7 @@ import 'package:zone/config.dart';
 import 'package:zone/func/collection_utils.dart';
 import 'package:zone/func/extensions/num.dart';
 import 'package:zone/func/get_batch_info.dart';
+import 'package:zone/func/journal/reward_target.dart';
 import 'package:zone/gen/l10n.dart';
 import 'package:zone/model/demo_type.dart';
 import 'package:zone/model/message.dart' as model;
@@ -68,20 +69,6 @@ class BotMessageBottom extends ConsumerWidget {
     this.bottomDetailsScope,
   });
 
-  void _onSharePressed() {
-    if (disableDefaultActions) return;
-    if (P.rwkvGeneration.generating.q) {
-      P.chat.onStopButtonPressed();
-    }
-
-    final list = P.msg.list.q;
-    final index = list.indexOf(msg);
-    if (index > 0) {
-      P.chat.sharingSelectedMsgIds.q = {list[index - 1].id, msg.id};
-    }
-    P.chat.isSharing.q = true;
-  }
-
   void _onResumePressed() {
     if (onResumePressed != null) {
       onResumePressed?.call();
@@ -89,20 +76,6 @@ class BotMessageBottom extends ConsumerWidget {
     }
     if (disableDefaultActions) return;
     P.chat.resumeMessageById(id: msg.id);
-  }
-
-  void _onBotEditPressed() async {
-    if (disableDefaultActions) return;
-    await P.chat.onTapEditInBotMessageBubble(index: index);
-  }
-
-  void _onRegeneratePressed() async {
-    if (onRegeneratePressed != null) {
-      onRegeneratePressed?.call();
-      return;
-    }
-    if (disableDefaultActions) return;
-    await P.chat.onRegeneratePressed(index: index, preferredDemoType: preferredDemoType ?? .chat);
   }
 
   void _onDeleteBranchPressed() async {
@@ -136,9 +109,9 @@ class BotMessageBottom extends ConsumerWidget {
     required String text,
   }) {
     final length = text.runes.length;
-    final estimated = 18 + length * 4.8;
-    if (estimated < 52) return 52;
-    if (estimated > 90) return 90;
+    final estimated = 18 + length * 6.6;
+    if (estimated < 64) return 64;
+    if (estimated > 124) return 124;
     return estimated;
   }
 
@@ -172,33 +145,25 @@ class BotMessageBottom extends ConsumerWidget {
     final changing = msg.changing;
 
     final primaryColor = theme.colorScheme.primary;
+    final footerColor = primaryColor.withValues(alpha: .9);
 
     final worldType = ref.watch(P.rwkvContext.currentWorldType);
 
-    bool showEditButton = true;
     bool showCopyButton = true;
-    bool showBotRegenerateButton = true;
     bool showResumeButton = true;
-    bool showShareButton = false;
     final bool showMoreButton = true;
 
     switch (worldType) {
       case null:
         break;
       default:
-        showEditButton = false;
         showCopyButton = false;
     }
 
     switch (demoType) {
       case .tts:
-        showEditButton = false;
         showCopyButton = false;
-        showBotRegenerateButton = false;
         showResumeButton = false;
-        break;
-      case .chat:
-        showShareButton = true;
         break;
       default:
         break;
@@ -207,25 +172,22 @@ class BotMessageBottom extends ConsumerWidget {
     if (msg.isSensitive || selectMessageMode) {
       showResumeButton = false;
       showCopyButton = false;
-      showEditButton = false;
-      showShareButton = false;
-    }
-    if (selectMessageMode) {
-      showBotRegenerateButton = false;
     }
 
     final isBatch = getIsBatch(finalContent ?? msg.content);
 
-    if (isBatch) {
-      showEditButton = false;
-    }
-
     if (changing) {
       showCopyButton = false;
-      showBotRegenerateButton = false;
-      showEditButton = false;
-      showShareButton = false;
     }
+
+    // Star (reward) and Pᵢ (token probabilities) sit in the same row as copy.
+    final footerActionsAllowed = !disableDefaultActions && demoType == .chat && !isBatch && !changing && !selectMessageMode;
+    final journalReady = ref.watch(P.journal.ready);
+    final showStar = footerActionsAllowed && journalReady && rewardableMiss(msg) == null;
+    final hasReward = ref.watch(P.journal.rewards.select((value) => value[msg.id]?.isNotEmpty ?? false));
+    final rewarded = showStar && hasReward;
+    final hasProbe = ref.watch(P.session.probeMessages.select((Set<int> ids) => ids.contains(msg.id)));
+    final showProbe = footerActionsAllowed && hasProbe;
 
     final detailsScope = bottomDetailsScope ?? (disableDefaultActions ? "preview_bot_message_bottom" : "chat_bot_message_bottom");
     final detailsStateKey = "$detailsScope::${msg.id}";
@@ -245,7 +207,6 @@ class BotMessageBottom extends ConsumerWidget {
     const Curve actionAnimCurve = Curves.easeOutCubic;
     final resumeMatched = disableDefaultActions ? true : receiveId == msg.id;
     final showResumeAction = showResumeButton && paused && resumeMatched;
-    final showEditAction = showEditButton && !changing;
     ref.watch(P.msg.msgNode);
 
     final adapterMessageTokenCount = ref.watch(
@@ -323,16 +284,12 @@ class BotMessageBottom extends ConsumerWidget {
         ? .0
         : _estimateInlineTokenWidth(text: inlineConversationTokenText) * tokenTextScale;
     final showCopyInMain = showCopyButton;
-    final showShareInMain = showShareButton;
-    final showRegenerateInMain = showBotRegenerateButton;
-    final showEditInMain = showEditAction;
     final shouldUseWrapRatherThanRow = ref.watch(P.ui.shouldUseWrapRatherThanRow);
     final messageListLayoutKeys = ref.watch(P.ui.messageListLayoutKeys);
     final layoutItemVisibility = {
       "copy": showCopyInMain,
-      "share": showShareInMain,
-      "regenerate": showRegenerateInMain,
-      "edit": showEditInMain,
+      "star": showStar,
+      "probe": showProbe,
       "changing": changing,
       "branch_switcher": showBranchSwitcher,
       "t": true,
@@ -383,79 +340,59 @@ class BotMessageBottom extends ConsumerWidget {
             child: Tooltip(
               message: s.copy_text,
               child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
                 onTap: _onCopyPressed,
-                child: Container(
-                  decoration: const BoxDecoration(color: Colors.transparent),
+                child: Padding(
+                  padding: .only(left: 0, top: 4 + verticalPaddingAdditions, right: 7, bottom: 4 + verticalPaddingAdditions),
+                  child: Icon(
+                    Symbols.content_copy,
+                    color: footerColor,
+                    size: 20,
+                    weight: 400,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        if (showStar)
+          KeyedSubtree(
+            key: const ValueKey<String>("star"),
+            child: Tooltip(
+              message: rewarded ? s.journal_remove_reward : s.journal_reward,
+              child: Semantics(
+                button: true,
+                toggled: rewarded,
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () => P.journal.onMessageStarTapped(msg),
                   child: Padding(
-                    padding: .only(left: 4, top: 4 + verticalPaddingAdditions, right: 4, bottom: 4 + verticalPaddingAdditions),
+                    padding: .only(left: 7, top: 4 + verticalPaddingAdditions, right: 7, bottom: 4 + verticalPaddingAdditions),
                     child: Icon(
-                      Symbols.content_copy,
-                      color: primaryColor.withValues(alpha: .8),
-                      size: 20,
+                      Symbols.star,
+                      color: footerColor,
+                      size: 21,
+                      weight: 400,
+                      fill: rewarded ? 1.0 : 0.0,
                     ),
                   ),
                 ),
               ),
             ),
           ),
-        if (showShareInMain)
+        if (showProbe)
           KeyedSubtree(
-            key: const ValueKey<String>("share"),
+            key: const ValueKey<String>("probe"),
             child: Tooltip(
-              message: s.share,
-              child: GestureDetector(
-                onTap: _onSharePressed,
-                child: Container(
-                  decoration: const BoxDecoration(color: Colors.transparent),
+              message: "Token probabilities",
+              child: Semantics(
+                button: true,
+                label: "Token probabilities",
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () => P.session.showTokenProbeSheet(context, msg),
                   child: Padding(
-                    padding: .only(left: 4, top: 4 + verticalPaddingAdditions, right: 4, bottom: 4 + verticalPaddingAdditions),
-                    child: Icon(
-                      Symbols.share_rounded,
-                      color: primaryColor.withValues(alpha: .8),
-                      size: 20,
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ),
-        if (showRegenerateInMain)
-          KeyedSubtree(
-            key: const ValueKey<String>("regenerate"),
-            child: Tooltip(
-              message: s.regenerate,
-              child: GestureDetector(
-                onTap: _onRegeneratePressed,
-                child: Container(
-                  decoration: const BoxDecoration(color: Colors.transparent),
-                  child: Padding(
-                    padding: .only(left: 4, top: 4 + verticalPaddingAdditions, right: 4, bottom: 4 + verticalPaddingAdditions),
-                    child: Icon(
-                      Symbols.refresh,
-                      color: primaryColor.withValues(alpha: .8),
-                      size: 20,
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ),
-        if (showEditInMain)
-          KeyedSubtree(
-            key: const ValueKey<String>("edit"),
-            child: Tooltip(
-              message: s.edit,
-              child: GestureDetector(
-                onTap: _onBotEditPressed,
-                child: Container(
-                  decoration: const BoxDecoration(color: Colors.transparent),
-                  child: Padding(
-                    padding: .only(left: 4, top: 4 + verticalPaddingAdditions, right: 4, bottom: 4 + verticalPaddingAdditions),
-                    child: Icon(
-                      Icons.edit_outlined,
-                      color: primaryColor.withValues(alpha: .8),
-                      size: 20,
-                    ),
+                    padding: .only(left: 7, top: 2 + verticalPaddingAdditions, right: 7, bottom: 2 + verticalPaddingAdditions),
+                    child: ExcludeSemantics(child: _ProbeGlyph(color: footerColor)),
                   ),
                 ),
               ),
@@ -522,7 +459,7 @@ class BotMessageBottom extends ConsumerWidget {
         KeyedSubtree(
           key: const ValueKey<String>("t"),
           child: Padding(
-            padding: const .symmetric(horizontal: 0),
+            padding: const .only(left: 7, right: 4),
             child: ConstrainedBox(
               constraints: BoxConstraints(
                 maxWidth: inlineConversationTokenEstimatedWidth,
@@ -533,9 +470,9 @@ class BotMessageBottom extends ConsumerWidget {
                 overflow: .ellipsis,
                 softWrap: false,
                 style: TextStyle(
-                  color: primaryColor.withValues(alpha: .76),
-                  fontSize: 10,
-                  fontWeight: .w600,
+                  color: footerColor,
+                  fontSize: 13,
+                  fontWeight: .w500,
                 ),
                 textAlign: .left,
               ),
@@ -884,6 +821,35 @@ class _AnimatedBottomDetailsSection extends StatelessWidget {
           ),
         );
       },
+    );
+  }
+}
+
+/// "Pᵢ": a P with a subscript i, drawn rather than relying on the font having
+/// a subscript glyph.
+class _ProbeGlyph extends StatelessWidget {
+  final Color color;
+
+  const _ProbeGlyph({required this.color});
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisSize: .min,
+      crossAxisAlignment: .end,
+      children: [
+        Text(
+          "P",
+          style: TextStyle(color: color, fontSize: 17, fontWeight: .w600, height: 1.1),
+        ),
+        Transform.translate(
+          offset: const Offset(1, 3),
+          child: Text(
+            "i",
+            style: TextStyle(color: color, fontSize: 10, fontWeight: .w600, height: 1),
+          ),
+        ),
+      ],
     );
   }
 }

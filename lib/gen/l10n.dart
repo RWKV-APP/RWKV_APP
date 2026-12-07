@@ -574,10 +574,10 @@ class S {
     );
   }
 
-  /// `傻`
+  /// `none`
   String get thinking_mode_button_off {
     return Intl.message(
-      '傻',
+      'none',
       name: 'thinking_mode_button_off',
       desc: '',
       args: [],

@@ -1730,7 +1730,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "thinking_mode_button_en_short": MessageLookupByLibrary.simpleMessage("英短"),
     "thinking_mode_button_fast": MessageLookupByLibrary.simpleMessage("快"),
     "thinking_mode_button_high": MessageLookupByLibrary.simpleMessage("高"),
-    "thinking_mode_button_off": MessageLookupByLibrary.simpleMessage("傻"),
+    "thinking_mode_button_off": MessageLookupByLibrary.simpleMessage("none"),
     "thinking_mode_high": m68,
     "thinking_mode_off": m69,
     "thinking_mode_template": MessageLookupByLibrary.simpleMessage("思考模式模板"),

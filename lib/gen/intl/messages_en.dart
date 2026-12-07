@@ -179,7 +179,7 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m68(footer) => "Reasoning${footer}-High";
 
-  static String m69(footer) => "Reasoning${footer}-Silly";
+  static String m69(footer) => "Reasoning${footer}-none";
 
   static String m70(value) => "Top P: ${value}";
 
@@ -2156,7 +2156,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "thinking_mode_button_fast": MessageLookupByLibrary.simpleMessage("Fast"),
     "thinking_mode_button_high": MessageLookupByLibrary.simpleMessage("High"),
-    "thinking_mode_button_off": MessageLookupByLibrary.simpleMessage("Silly"),
+    "thinking_mode_button_off": MessageLookupByLibrary.simpleMessage("none"),
     "thinking_mode_high": m68,
     "thinking_mode_off": m69,
     "thinking_mode_template": MessageLookupByLibrary.simpleMessage(

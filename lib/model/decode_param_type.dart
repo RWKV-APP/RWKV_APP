@@ -1,6 +1,3 @@
-// Project imports:
-import 'package:zone/gen/l10n.dart';
-
 /// LLM 解码参数类型枚举
 ///
 /// 定义了不同的文本生成参数预设，用于控制大语言模型的输出行为。
@@ -134,14 +131,29 @@ enum DecodeParamType {
   /// - 典型范围：0.99 - 0.999
   final double penaltyDecay;
 
-  String get displayNameShort => switch (this) {
-    defaults => S.current.decode_param_default_short,
-    creative => S.current.decode_param_creative_short,
-    conservative => S.current.decode_param_conservative_short,
-    fixed => S.current.decode_param_fixed_short,
-    comprehensive => S.current.decode_param_comprehensive_short,
-    custom => S.current.decode_param_custom_short,
+  /// Short visible name. English in every locale.
+  String get displayNameShort => label;
+
+  /// Visible preset name, by position in the picker (top to bottom:
+  /// custom, default, risky, vivid, lite, strict).
+  String get label => switch (this) {
+    custom => "custom",
+    defaults => "default",
+    creative => "risky",
+    comprehensive => "vivid",
+    conservative => "lite",
+    fixed => "strict",
   };
+
+  /// Small temperature / top-p hint shown beside the name in the picker.
+  String get hint {
+    if (this == custom) return "your own";
+    final String p = topP == 0 ? "0" : topP.toStringAsFixed(1);
+    return "T ${temperature.toStringAsFixed(1)} · p $p";
+  }
+
+  /// Picker order, top to bottom.
+  static const List<DecodeParamType> pickerOrder = [custom, defaults, creative, comprehensive, conservative, fixed];
 
   /// 创建解码参数类型实例
   const DecodeParamType({

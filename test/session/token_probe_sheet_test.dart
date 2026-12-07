@@ -126,11 +126,29 @@ void main() {
           tall: true,
         );
         expect(tester.takeException(), isNull);
-        for (final String label in ["prob", "rank", "entropy", "logit", "kept", "Raw model", "Sampled", "mask applied", "in reply"]) {
+        for (final String label in ["Pᵢ", "rank", "H", "logit", "kept", "raw model", "adjusted", "mask applied", "in reply"]) {
           expectSingleLine(tester, label);
         }
         for (final String value in ["1.2e-5", "12.3%", "#65535", "outside", "10.123", "9.877", "-12345.678", "-98765.432", "65536"]) {
           expectSingleLine(tester, value);
+        }
+      });
+
+      testWidgets("detail sheet keeps only the token line above the table, $tag", (WidgetTester tester) async {
+        final TokenProbeCapture c = withSteps(g, [wideStep(), ...g.steps]);
+        await pumpAt(
+          tester,
+          TokenDetailSheet(capture: c, index: 0, vocab: null),
+          brightness: brightness,
+          scale: scale,
+          tall: true,
+        );
+        expect(find.textContaining("token 1 of ${c.steps.length}", findRichText: true), findsOneWidget);
+        for (final String gone in [TokenProbeStrings.statsNote, TokenProbeStrings.rawAlternatives, TokenProbeStrings.sampledAlternatives]) {
+          expect(find.text(gone), findsNothing, reason: gone);
+        }
+        for (final String old in ["prob", "entropy", "Raw model", "Sampled"]) {
+          expect(find.text(old), findsNothing, reason: old);
         }
       });
 

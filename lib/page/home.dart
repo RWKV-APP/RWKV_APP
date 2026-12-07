@@ -13,6 +13,7 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 // Project imports:
 import 'package:zone/gen/l10n.dart';
 import 'package:zone/model/app_presentation.dart';
+import 'package:zone/model/iterum_palette.dart';
 import 'package:zone/page/layout/themed_launcher.dart';
 import 'package:zone/router/method.dart';
 import 'package:zone/store/p.dart';
@@ -182,6 +183,9 @@ class _HomeCard extends ConsumerWidget {
     final appTheme = ref.watch(P.app.theme);
     final style = ref.watch(P.preference.appStyle);
     final arrangement = AppPresentation.forStyle(style)?.launcher;
+    if (style.isGlitter) {
+      return _IterumHomeCard(primary: heightsKey == 'chat', onTap: onTap, title: title, description: description);
+    }
     if (arrangement != null) {
       final primary = heightsKey == 'chat';
       final row = switch (arrangement) {
@@ -336,6 +340,73 @@ class _HomeCard extends ConsumerWidget {
             ),
             const SizedBox(height: 6),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Iterum home card: the Chat card is a soft gradient with an arrow; every
+/// other card is a translucent outlined card with title and subtitle, no icon.
+class _IterumHomeCard extends ConsumerWidget {
+  final bool primary;
+  final VoidCallback onTap;
+  final String title;
+  final String description;
+
+  const _IterumHomeCard({required this.primary, required this.onTap, required this.title, required this.description});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final theme = Theme.of(context);
+    final c = IterumPalette.forTheme(ref.watch(P.app.theme));
+    final corners = BorderRadius.circular(primary ? 26 : 22);
+    final ink = primary ? c.chatCardInk : c.ink;
+    final sub = primary ? c.chatCardInk.withValues(alpha: .82) : c.muted;
+    final label = Column(
+      crossAxisAlignment: .start,
+      mainAxisSize: .min,
+      children: [
+        Text(
+          title,
+          style: (primary ? theme.textTheme.headlineSmall : theme.textTheme.titleLarge)?.copyWith(
+            color: ink,
+            fontWeight: FontWeight.w600,
+            letterSpacing: .2,
+          ),
+        ),
+        if (description.isNotEmpty) ...[
+          const SizedBox(height: 4),
+          Text(description, style: theme.textTheme.bodyMedium?.copyWith(color: sub)),
+        ],
+      ],
+    );
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: corners,
+        gradient: primary
+            ? LinearGradient(begin: Alignment.centerLeft, end: Alignment.centerRight, colors: c.chatCard)
+            : null,
+        color: primary ? null : c.card,
+        border: primary ? null : Border.all(color: c.cardBorder),
+      ),
+      child: Material(
+        type: .transparency,
+        child: InkWell(
+          borderRadius: corners,
+          onTap: onTap,
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: 22, vertical: primary ? 22 : 16),
+            child: Row(
+              children: [
+                Expanded(child: label),
+                if (primary) ...[
+                  const SizedBox(width: 8),
+                  Icon(Icons.arrow_forward_rounded, size: 22, color: ink),
+                ],
+              ],
+            ),
+          ),
         ),
       ),
     );

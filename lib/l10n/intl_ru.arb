@@ -63,7 +63,7 @@
   "think_button_mode_en": "Мышление{footer}-Англ",
   "think_button_mode_en_short": "Мышление{footer}-Англ Коротко",
   "think_button_mode_en_long": "Мышление{footer}-Англ Длинно",
-  "thinking_mode_button_off": "Глупо",
+  "thinking_mode_button_off": "none",
   "thinking_mode_button_auto": "Авто",
   "thinking_mode_button_high": "Вкл",
   "thinking_mode_button_fast": "Быстро",

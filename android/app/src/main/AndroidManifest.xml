@@ -13,7 +13,7 @@
         android:dataExtractionRules="@xml/search_data_extraction_rules"
         android:enableOnBackInvokedCallback="true"
         android:icon="@mipmap/ic_launcher"
-        android:label="RWKV Glitter"
+        android:label="Iterum"
         android:requestLegacyExternalStorage="true">
 
         <provider

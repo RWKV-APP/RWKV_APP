@@ -9,6 +9,7 @@ import 'package:zone/config.dart';
 import 'package:zone/gen/l10n.dart';
 import 'package:zone/model/app_presentation.dart';
 import 'package:zone/model/app_style.dart';
+import 'package:zone/model/iterum_palette.dart';
 import 'package:zone/store/p.dart';
 
 class ThemedLauncher extends ConsumerWidget {
@@ -93,6 +94,30 @@ class ThemedLauncher extends ConsumerWidget {
         ),
       },
     );
+
+    if (style.isGlitter) {
+      final IterumPalette iterum = IterumPalette.forTheme(palette);
+      final Widget wordmark = _IterumWordmark(palette: iterum);
+      final Widget list = _LauncherStack(
+        gap: 26,
+        children: [
+          wordmark,
+          chat,
+          _LauncherGroup(title: s.workspace_create, items: features, columns: 1, gap: 12, panel: false, style: style),
+          _LauncherGroup(title: s.workspace_tools, items: utilities, columns: 1, gap: 12, panel: false, style: style),
+        ],
+      );
+      return Scaffold(
+        backgroundColor: Colors.transparent,
+        body: SingleChildScrollView(
+          controller: P.ui.homeController,
+          padding: .fromLTRB(22, 18, 22, 24 + MediaQuery.viewPaddingOf(context).bottom),
+          child: Center(
+            child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 760), child: list),
+          ),
+        ),
+      );
+    }
 
     Widget group(String title, List<Widget> children, {required int columns, bool panel = false}) {
       return _LauncherGroup(title: title, items: children, columns: columns, gap: style.gap, panel: panel, style: style);
@@ -241,7 +266,15 @@ class _LauncherGroup extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: .stretch,
         children: [
-          Semantics(header: true, child: Text(title, style: theme.textTheme.titleMedium)),
+          Semantics(
+            header: true,
+            child: Text(
+              title,
+              style: style.isGlitter
+                  ? theme.textTheme.titleMedium?.copyWith(color: palette.qb6, fontWeight: FontWeight.w400)
+                  : theme.textTheme.titleMedium,
+            ),
+          ),
           const SizedBox(height: 10),
           LayoutBuilder(
             builder: (context, constraints) {
@@ -278,6 +311,57 @@ class _LauncherGroup extends ConsumerWidget {
             },
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// "ITERUM" in wide-spaced Comfortaa with a pink to lilac gradient, and a small
+/// muted "RWKV Chat" under it.
+class _IterumWordmark extends StatelessWidget {
+  const _IterumWordmark({required this.palette});
+
+  final IterumPalette palette;
+
+  @override
+  Widget build(BuildContext context) {
+    const double size = 36;
+    final Widget word = ShaderMask(
+      blendMode: BlendMode.srcIn,
+      shaderCallback: (Rect bounds) => LinearGradient(colors: palette.wordmark).createShader(bounds),
+      child: const Text(
+        "ITERUM",
+        maxLines: 1,
+        softWrap: false,
+        style: TextStyle(
+          fontFamily: "Comfortaa",
+          fontSize: size,
+          fontWeight: FontWeight.w400,
+          letterSpacing: size * .42,
+          height: 1.1,
+          color: Colors.white,
+        ),
+      ),
+    );
+    return Semantics(
+      header: true,
+      label: "Iterum, RWKV Chat",
+      child: ExcludeSemantics(
+        child: Padding(
+          padding: const .only(top: 18),
+          child: Column(
+            crossAxisAlignment: .start,
+            mainAxisSize: .min,
+            children: [
+              FittedBox(fit: BoxFit.scaleDown, alignment: AlignmentDirectional.centerStart, child: word),
+              const SizedBox(height: 8),
+              Text(
+                Config.appTitle,
+                style: TextStyle(fontFamily: "Comfortaa", fontSize: 14, color: palette.muted),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

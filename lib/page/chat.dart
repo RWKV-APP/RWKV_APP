@@ -7,6 +7,7 @@ import 'package:local_web_search/local_web_search.dart';
 
 // Project imports:
 import 'package:zone/model/app_presentation.dart';
+import 'package:zone/model/iterum_palette.dart';
 import 'package:zone/model/message.dart' as model;
 import 'package:zone/model/message_type.dart' as model;
 import 'package:zone/model/world_type.dart';
@@ -105,7 +106,9 @@ class _ChatPane extends ConsumerWidget {
     final style = ref.watch(P.preference.appStyle);
     final presentation = AppPresentation.forStyle(style);
     if (presentation != null && !selectMessageMode && ref.watch(P.app.demoType) == .chat) {
-      return _ThemedChatPane(presentation: presentation, frameRadius: style.radius);
+      final pane = _ThemedChatPane(presentation: presentation, frameRadius: style.radius);
+      if (!style.isGlitter) return pane;
+      return IterumBackdrop(palette: IterumPalette.forTheme(ref.watch(P.app.theme)), child: pane);
     }
 
     return Stack(

@@ -9,6 +9,7 @@ import 'package:zone/config.dart';
 import 'package:zone/gen/l10n.dart';
 import 'package:zone/model/app_presentation.dart';
 import 'package:zone/model/app_style.dart';
+import 'package:zone/model/iterum_palette.dart';
 import 'package:zone/store/p.dart';
 
 class ThemedAppShell extends ConsumerWidget {
@@ -30,7 +31,7 @@ class ThemedAppShell extends ConsumerWidget {
       (label: s.settings, icon: Icons.settings_outlined, active: Icons.settings),
     ];
 
-    return SafeArea(
+    final shell = SafeArea(
       child: LayoutBuilder(
         builder: (context, constraints) {
           final wide = constraints.maxWidth >= 760;
@@ -133,8 +134,11 @@ class ThemedAppShell extends ConsumerWidget {
               ),
             ),
           );
+          final iterum = style.isGlitter;
           final navigation = DecoratedBox(
-            decoration: BoxDecoration(
+            decoration: iterum
+                ? const BoxDecoration()
+                : BoxDecoration(
               color: palette.settingBg,
               border: floating
                   ? null
@@ -142,7 +146,7 @@ class ThemedAppShell extends ConsumerWidget {
                       bottom: top ? BorderSide(color: palette.qb12) : BorderSide.none,
                       top: top ? BorderSide.none : BorderSide(color: palette.qb12),
                     ),
-            ),
+                  ),
             child: strip,
           );
           return Column(
@@ -155,5 +159,7 @@ class ThemedAppShell extends ConsumerWidget {
         },
       ),
     );
+    if (!style.isGlitter) return shell;
+    return IterumBackdrop(palette: IterumPalette.forTheme(palette), child: shell);
   }
 }

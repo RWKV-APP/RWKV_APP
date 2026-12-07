@@ -7,14 +7,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 // Project imports:
 import 'package:zone/model/demo_type.dart';
 import 'package:zone/store/p.dart';
-import 'package:zone/widgets/chat/ask_question_button.dart';
 import 'package:zone/widgets/chat/batch_button.dart';
 import 'package:zone/widgets/chat/chat_interaction_button.dart';
 import 'package:zone/widgets/chat/decode_param_button.dart';
 import 'package:zone/widgets/chat/response_style_button.dart';
 import 'package:zone/widgets/chat/secondary_options_button.dart';
 import 'package:zone/widgets/chat/thinking_mode_button.dart';
-import 'package:zone/widgets/chat/web_search_mode_button.dart';
 
 class InputInteractions extends ConsumerWidget {
   final DemoType preferredDemoType;
@@ -56,8 +54,7 @@ class _ItemList extends ConsumerWidget {
       if (preferredDemoType == .chat) ThinkingModeButton(preferredDemoType: preferredDemoType),
       if (preferredDemoType == .chat) const BatchButton(),
       if (preferredDemoType == .chat && currentLangIsZh) const ResponseStyleButton(),
-      if (preferredDemoType == .chat) const WebSearchModeButton(),
-      if (preferredDemoType == .chat) const AskQuestionButton(),
+      // Web search and "ask" stay in the code but are no longer offered in the composer.
     ];
 
     final appTheme = ref.watch(P.app.theme);
@@ -68,7 +65,7 @@ class _ItemList extends ConsumerWidget {
     if (!ref.watch(P.preference.appStyle).isClassic) {
       return Padding(
         padding: .symmetric(horizontal: inputBarHorizontalPadding),
-        child: Wrap(spacing: 4, runSpacing: 4, children: children),
+        child: Wrap(spacing: 8, runSpacing: 6, children: children),
       );
     }
 

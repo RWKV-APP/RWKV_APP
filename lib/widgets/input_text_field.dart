@@ -15,6 +15,7 @@ import 'package:zone/func/debug_trace.dart';
 import 'package:zone/func/extensions/num.dart';
 import 'package:zone/gen/l10n.dart';
 import 'package:zone/model/demo_type.dart';
+import 'package:zone/model/iterum_palette.dart';
 import 'package:zone/store/p.dart';
 import 'package:zone/widgets/journal/reward_star_toggle.dart';
 import 'package:zone/widgets/sending_interaction.dart';
@@ -56,7 +57,7 @@ class InputTextField extends ConsumerWidget {
     String hintText;
     switch (demoType) {
       case .chat:
-        hintText = s.ask_me_anything;
+        hintText = "";
       case .fifthteenPuzzle:
       case .othello:
       case .sudoku:
@@ -105,7 +106,13 @@ class InputTextField extends ConsumerWidget {
       child: GestureDetector(
         onTap: textFieldEnabled ? null : _onTapTextFieldWhenItsDisabled,
         child: Container(
-          decoration: style.isClassic
+          decoration: style.isGlitter
+              ? BoxDecoration(
+                  color: IterumPalette.forTheme(appTheme).composer,
+                  borderRadius: corners,
+                  border: Border.all(color: IterumPalette.forTheme(appTheme).composerBorder),
+                )
+              : style.isClassic
               ? BoxDecoration(
                   color: inputBarBgColor,
                   borderRadius: corners,

@@ -1872,7 +1872,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "thinking_mode_button_fast": MessageLookupByLibrary.simpleMessage("빠름"),
     "thinking_mode_button_high": MessageLookupByLibrary.simpleMessage("높음"),
-    "thinking_mode_button_off": MessageLookupByLibrary.simpleMessage("바보"),
+    "thinking_mode_button_off": MessageLookupByLibrary.simpleMessage("none"),
     "thinking_mode_high": m68,
     "thinking_mode_off": m69,
     "thinking_mode_template": MessageLookupByLibrary.simpleMessage("사고 모드 템플릿"),

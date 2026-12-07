@@ -9,7 +9,8 @@ class ChatInteractionButton extends ConsumerWidget {
   final String? label;
   final String? tooltip;
   final InteractionVisualState state;
-  final Widget Function(Color color, double size) iconBuilder;
+  /// Null for a text-only chip.
+  final Widget Function(Color color, double size)? iconBuilder;
   final VoidCallback? onTap;
 
   const ChatInteractionButton({super.key, this.label, this.tooltip, required this.state, required this.iconBuilder, required this.onTap});
@@ -21,18 +22,21 @@ class ChatInteractionButton extends ConsumerWidget {
     final theme = Theme.of(context);
     final appTheme = ref.watch(P.app.theme);
     final style = ref.watch(P.preference.appStyle);
-    final colors = interactionVisualColors(appTheme: appTheme, state: state, themed: !style.isClassic);
+    final iterum = style.isGlitter;
+    final colors = iterum
+        ? iterumInteractionColors(appTheme: appTheme, state: state)
+        : interactionVisualColors(appTheme: appTheme, state: state, themed: !style.isClassic);
     final useBackdropFilter = style.isClassic && ref.watch(P.ui.useBackdropFilterForInputOptions);
     final alpha = ref.watch(P.ui.backdropFilterBgAlphaForInputOptions);
     final darkModifier = ref.watch(P.ui.backdropFilterBgAlphaForInputOptionsDarkModifier);
     final sigma = ref.watch(P.ui.sigmaForBackdropFilterForInputOptions).toDouble();
     final fontSize = theme.textTheme.bodyMedium?.fontSize ?? 14;
-    final corners = BorderRadius.circular(style.isClassic ? 60 : style.radius);
+    final corners = BorderRadius.circular(style.isClassic || iterum ? 60 : style.radius);
     final text = Text(
       label ?? '',
       maxLines: style.isClassic ? null : 1,
       overflow: style.isClassic ? null : .ellipsis,
-      style: TextStyle(color: colors.foreground, fontSize: fontSize, height: 1, fontWeight: .w500),
+      style: TextStyle(color: colors.foreground, fontSize: iterum ? fontSize + 1 : fontSize, height: 1, fontWeight: .w500),
       strutStyle: StrutStyle(
         fontSize: fontSize,
         height: 1,
@@ -65,14 +69,14 @@ class ChatInteractionButton extends ConsumerWidget {
                   child: SizedBox(
                     height: calculateHeight(context),
                     child: Padding(
-                      padding: .symmetric(horizontal: style.isClassic ? 8 : 6),
+                      padding: .symmetric(horizontal: iterum ? (label == null ? 10 : 16) : (style.isClassic ? 8 : 6)),
                       child: Row(
                         mainAxisSize: .min,
                         mainAxisAlignment: .center,
                         children: [
-                          iconBuilder(colors.foreground, appTheme.inputBarInteractionsIconSize),
+                          if (iconBuilder != null) iconBuilder!(colors.foreground, appTheme.inputBarInteractionsIconSize),
                           if (label != null) ...[
-                            const SizedBox(width: 4),
+                            if (iconBuilder != null) const SizedBox(width: 4),
                             if (style.isClassic) text else Flexible(child: text),
                           ],
                         ],

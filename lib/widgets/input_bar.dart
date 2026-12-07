@@ -44,7 +44,9 @@ class InputBar extends ConsumerWidget {
     final body = MeasureSize(
       onChange: _onChangeSize,
       child: Container(
-        decoration: inFlow
+        decoration: inFlow && ref.watch(P.preference.appStyle).isGlitter
+            ? const BoxDecoration()
+            : inFlow
             ? BoxDecoration(
                 color: appTheme.settingBg,
                 border: Border.symmetric(horizontal: BorderSide(color: theme.colorScheme.outlineVariant)),

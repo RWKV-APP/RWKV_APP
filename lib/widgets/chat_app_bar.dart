@@ -143,7 +143,9 @@ class _ChatAppBar extends ConsumerWidget {
         AppBar(
           toolbarHeight: inFlow ? ChatAppBar.themedToolbarHeight(context) : theme.appBarTheme.toolbarHeight,
           centerTitle: !inFlow,
-          backgroundColor: backgroundColor.withValues(alpha: listAtTop ? 1 : 0.5),
+          backgroundColor: inFlow && ref.watch(P.preference.appStyle).isGlitter
+              ? Colors.transparent
+              : backgroundColor.withValues(alpha: listAtTop ? 1 : 0.5),
           systemOverlayStyle: qt.isLight ? P.app.systemOverlayStyleLight : P.app.systemOverlayStyleDark,
           title: inFlow
               ? LayoutBuilder(

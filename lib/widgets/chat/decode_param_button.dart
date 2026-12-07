@@ -2,15 +2,14 @@
 import 'package:flutter/material.dart';
 
 // Package imports:
-import 'package:adaptive_dialog/adaptive_dialog.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:material_symbols_icons/symbols.dart';
 
 // Project imports:
 import 'package:zone/func/check_model_selection.dart';
 import 'package:zone/func/debug_trace.dart';
 import 'package:zone/gen/l10n.dart';
 import 'package:zone/model/decode_param_type.dart';
+import 'package:zone/model/iterum_palette.dart';
 import 'package:zone/router/router.dart';
 import 'package:zone/store/p.dart';
 import 'package:zone/widgets/alert.dart';
@@ -31,34 +30,17 @@ class DecodeParamButton extends ConsumerWidget {
 
     P.app.hapticLight();
 
-    final s = S.current;
-
     final current = P.rwkvParams.decodeParamType.q;
-    final selectedMark = P.preference.appStyle.q.isClassic ? '☑' : '✓';
 
     qqr(current);
 
-    final actionPairs = <({String label, DecodeParamType key})>[
-      (label: s.decode_param_custom, key: .custom),
-      (label: s.decode_param_default_, key: .defaults),
-      (label: s.decode_param_creative, key: .creative),
-      (label: s.decode_param_comprehensive, key: .comprehensive),
-      (label: s.decode_param_conservative, key: .conservative),
-      (label: s.decode_param_fixed, key: .fixed),
-    ];
-
-    final actions = actionPairs.map((e) {
-      final isCurrent = e.key == current;
-      final label = isCurrent ? '$selectedMark ${e.label}' : e.label;
-      final key = e.key;
-      return SheetAction(label: label, key: key);
-    }).toList();
-
-    final res = await showModalActionSheet<DecodeParamType>(
+    final res = await showIterumSheet<DecodeParamType>(
       context: getContext()!,
-      title: s.decode_param_select_title,
-      message: s.decode_param_select_message,
-      actions: actions,
+      title: "Decode parameters",
+      items: [
+        for (final DecodeParamType type in DecodeParamType.pickerOrder)
+          IterumSheetItem<DecodeParamType>(value: type, label: type.label, hint: type.hint, selected: type == current),
+      ],
     );
 
     if (res == null) {
@@ -91,8 +73,8 @@ class DecodeParamButton extends ConsumerWidget {
     return ChatInteractionButton(
       label: decodeParamType.displayNameShort,
       tooltip: S.of(context).decode_param,
-      state: canEnable ? .available : .unavailable,
-      iconBuilder: (color, size) => Icon(Symbols.auto_awesome, color: color, size: size),
+      state: canEnable ? (ref.watch(P.preference.appStyle).isGlitter ? .enabled : .available) : .unavailable,
+      iconBuilder: null,
       onTap: _onTap,
     );
   }
