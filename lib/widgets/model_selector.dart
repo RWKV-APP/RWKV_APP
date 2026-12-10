@@ -1,8 +1,8 @@
 // Dart imports:
+import 'dart:async';
 import 'dart:io';
 
 // Flutter imports:
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 // Package imports:
@@ -15,11 +15,13 @@ import 'package:rwkv_mobile_flutter/rwkv.dart';
 // Project imports:
 import 'package:zone/func/format_bytes.dart';
 import 'package:zone/func/local_chat_model_filter.dart';
+import 'package:zone/func/model_picker.dart';
 import 'package:zone/gen/l10n.dart';
 import 'package:zone/model/demo_type.dart';
 import 'package:zone/model/file_download_source.dart';
 import 'package:zone/model/file_info.dart';
 import 'package:zone/model/folder.dart';
+import 'package:zone/model/model_picker_style.dart';
 import 'package:zone/model/model_weight_sort.dart';
 import 'package:zone/router/method.dart';
 import 'package:zone/router/router.dart';
@@ -27,6 +29,7 @@ import 'package:zone/store/p.dart';
 import 'package:zone/widgets/loading_progress_button_content.dart';
 import 'package:zone/widgets/model_item.dart';
 import 'package:zone/widgets/model_name.dart';
+import 'package:zone/widgets/model_picker_catalog.dart';
 import 'package:zone/widgets/model_tag.dart';
 import 'package:zone/widgets/role_play_item.dart';
 import 'package:zone/widgets/tts_group_item.dart';
@@ -42,6 +45,7 @@ class ModelSelector extends ConsumerStatefulWidget {
 
   final bool _rolePlayOnly;
   final bool _showNeko;
+  final ModelPickerStyle _style;
   final ScrollController _scrollController;
 
   static double get _listPadding => P.app.isMobile.q ? 8 : 12;
@@ -51,6 +55,7 @@ class ModelSelector extends ConsumerStatefulWidget {
     bool showNeko = false,
     DemoType? preferredDemoType,
   }) async {
+    final style = P.preference.modelPickerStyle.q;
     final beforeShow = () async {
       if (showNeko) preferredDemoType = .chat;
 
@@ -62,6 +67,8 @@ class ModelSelector extends ConsumerStatefulWidget {
         P.remote.modelSelectorShown.q = false;
         return;
       }
+
+      unawaited(P.remote.prepareDownloadSources());
 
       // Fire and forget model updates
       (() async {
@@ -90,10 +97,13 @@ class ModelSelector extends ConsumerStatefulWidget {
       key: panelKey,
       beforeShow: beforeShow,
       afterHide: afterHide,
+      constraints: style == .original || P.app.isMobile.q ? null : BoxConstraints(maxWidth: style == .search ? 740 : 940),
+      resizeForKeyboard: style == .search,
       builder: (scrollController) => ModelSelector._(
         scrollController: scrollController,
         showNeko: showNeko,
         rolePlayOnly: rolePlayOnly,
+        style: style,
       ),
     );
   }
@@ -102,6 +112,7 @@ class ModelSelector extends ConsumerStatefulWidget {
     required this._scrollController,
     required this._showNeko,
     required this._rolePlayOnly,
+    required this._style,
   });
 
   @override
@@ -119,7 +130,8 @@ class _ModelSelectorState extends ConsumerState<ModelSelector> {
     final pageKey = ref.watch(P.app.pageKey);
     final canUsePth = pageKey == .chat || pageKey == .completion;
     final classic = ref.watch(P.preference.appStyle).isClassic;
-    final grouped = !isMobile && canUsePth && !classic;
+    final alternate = widget._style != .original;
+    final grouped = canUsePth && (alternate || (!isMobile && !classic));
     final s = S.of(context);
     final controller = widget._scrollController;
 
@@ -128,12 +140,15 @@ class _ModelSelectorState extends ConsumerState<ModelSelector> {
       if (!isMobile && canUsePth) const _LocalPthDropZone(),
     ];
     final catalog = [
-      if (!isMobile && canUsePth) ...[
-        const SizedBox(height: 4),
-        const _ModelsInConfigHeader(),
+      if (alternate) const SizedBox(height: 8),
+      if (!alternate) ...[
+        if (!isMobile && canUsePth) ...[
+          const SizedBox(height: 4),
+          const _ModelsInConfigHeader(),
+        ],
+        const _ModelsInConfigDownloadSource(),
       ],
-      const _ModelsInConfigDownloadSource(),
-      _ModelsInConfigFile(showNeko: widget._showNeko, rolePlayOnly: widget._rolePlayOnly),
+      _ModelsInConfigFile(showNeko: widget._showNeko, rolePlayOnly: widget._rolePlayOnly, style: widget._style),
     ];
 
     return ClipRRect(
@@ -143,7 +158,10 @@ class _ModelSelectorState extends ConsumerState<ModelSelector> {
       ),
       child: Column(
         children: [
-          _PanelBar(scrollController: controller),
+          _PanelBar(
+            scrollController: controller,
+            action: alternate && (!grouped || !_showLocal) ? _DownloadSourceMenu(canOpenFolder: !isMobile && canUsePth) : null,
+          ),
           if (grouped)
             Padding(
               padding: const .fromLTRB(12, 0, 12, 10),
@@ -177,7 +195,7 @@ class _ModelSelectorState extends ConsumerState<ModelSelector> {
               child: Column(
                 crossAxisAlignment: .stretch,
                 children: [
-                  if (classic || canUsePth) const _SelectionHint(),
+                  if (!alternate && (classic || canUsePth)) const _SelectionHint(),
                   if (!grouped || _showLocal) ...local,
                   if (!grouped || !_showLocal) ...catalog,
                   SizedBox(height: 16 + paddingBottom),
@@ -193,7 +211,8 @@ class _ModelSelectorState extends ConsumerState<ModelSelector> {
 
 class _PanelBar extends ConsumerStatefulWidget {
   final ScrollController scrollController;
-  const _PanelBar({required this.scrollController});
+  final Widget? action;
+  const _PanelBar({required this.scrollController, this.action});
 
   @override
   ConsumerState<_PanelBar> createState() => _PanelBarState();
@@ -252,6 +271,7 @@ class _PanelBarState extends ConsumerState<_PanelBar> {
               style: const TextStyle(fontSize: 18, fontWeight: .w600),
             ),
           ),
+          ?widget.action,
           const IconButton(
             onPressed: pop,
             icon: Icon(Icons.close),
@@ -284,11 +304,14 @@ class _SelectionHint extends ConsumerWidget {
 class _ModelsInConfigFile extends ConsumerWidget {
   final bool showNeko;
   final bool rolePlayOnly;
+  final ModelPickerStyle style;
 
-  const _ModelsInConfigFile({required this.showNeko, required this.rolePlayOnly});
+  const _ModelsInConfigFile({required this.showNeko, required this.rolePlayOnly, required this.style});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final theme = Theme.of(context);
+    final s = S.of(context);
     final demoType = ref.watch(P.app.demoType);
     final preferredDemoType = ModelSelector._preferredDemoType ?? demoType;
 
@@ -304,10 +327,18 @@ class _ModelsInConfigFile extends ConsumerWidget {
     final ttsCores = ref.watch(P.remote.ttsCores);
     final userType = ref.watch(P.preference.userType);
     final pageKey = ref.watch(P.app.pageKey);
+    final mobile = theme.platform == .android || theme.platform == .iOS;
 
     if (rolePlayOnly && pageKey == .rolePlaying) {
       availableModels = availableModels.where((e) => e.state.isNotEmpty).toSet();
       availableModels.addAll(P.remote.roleplayWeights.q);
+      if (style != .original) {
+        return ModelPickerCatalog(
+          style: style,
+          mobile: mobile,
+          entries: [for (final file in availableModels) (file: file, row: RolePlayItem(file: file))],
+        );
+      }
       return Column(
         crossAxisAlignment: .stretch,
         children: availableModels.map((e) => RolePlayItem(file: e)).toList(),
@@ -334,16 +365,52 @@ class _ModelsInConfigFile extends ConsumerWidget {
         Platform.isAndroid && !inTranslator && !inBenchmark && !rolePlayOnly && !hasNpuModel && availableModels.isNotEmpty;
 
     final displayModels = availableModels.where((e) => showNeko == e.isNeko).sorted(compareModelWeights);
+    final worldSelections = preferredDemoType == .see
+        ? sortedWorldModelSelections(availableModels: availableModels, socName: P.rwkvBackend.socName.q)
+        : const <WorldModelSelection>[];
+    final showTags = userType.isGreaterThan(.user);
+
+    if (style != .original) {
+      final worldFiles = {for (final file in availableModels) file.fileName: file};
+      final List<ModelPickerEntry> entries = switch (preferredDemoType) {
+        .see => [
+          for (final selection in worldSelections)
+            if (worldFiles[selection.socPair.$2] case final file?)
+              (file: file, row: WorldGroupItem(selection.worldType, key: ValueKey(file), socPair: selection.socPair)),
+        ],
+        .tts => [
+          for (final file in ttsCores.sorted(compareModelWeights)) (file: file, row: TTSGroupItem(file, key: ValueKey(file))),
+        ],
+        .chat || .sudoku => [
+          for (final file in displayModels)
+            (
+              file: file,
+              row: ModelItem(
+                file,
+                showTags,
+                key: ValueKey(file),
+                loadButtonTextShowLoad: inBenchmark,
+                pickerSummary: modelPickerSummary(file, s),
+              ),
+            ),
+        ],
+        .fifthteenPuzzle || .othello => [],
+      };
+      return Column(
+        crossAxisAlignment: .stretch,
+        children: [
+          if (shouldShowNpuHint) const _NpuNotSupportedHint(),
+          ModelPickerCatalog(style: style, mobile: mobile, entries: entries),
+        ],
+      );
+    }
 
     final items = switch (preferredDemoType) {
-      .see => sortedWorldModelSelections(
-        availableModels: availableModels,
-        socName: P.rwkvBackend.socName.q,
-      ).map((selection) => WorldGroupItem(selection.worldType, socPair: selection.socPair)).toList(),
+      .see => worldSelections.map((selection) => WorldGroupItem(selection.worldType, socPair: selection.socPair)).toList(),
       .tts => ttsCores.sorted(compareModelWeights).map((fileInfo) => TTSGroupItem(fileInfo)).toList(),
       .chat => _modelItemsWithNpuRecommendationDivider(
         displayModels: displayModels,
-        showTags: userType.isGreaterThan(.user),
+        showTags: showTags,
         loadButtonTextShowLoad: pageKey == .benchmark,
         showDivider: _shouldShowNpuRecommendationDivider(
           inTranslator: inTranslator,
@@ -607,62 +674,118 @@ class _NpuNotSupportedHintState extends ConsumerState<_NpuNotSupportedHint> {
   }
 }
 
+String _downloadSourceOption(FileDownloadSource source, FileDownloadSource regionalDefault, S s) {
+  if (source == regionalDefault) return '${source.displayName} · ${s.model_picker_region_default}';
+  return source.displayName;
+}
+
+class _DownloadSourceMenu extends ConsumerWidget {
+  final bool canOpenFolder;
+
+  const _DownloadSourceMenu({required this.canOpenFolder});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final theme = Theme.of(context);
+    final s = S.of(context);
+    final currentSource = ref.watch(P.remote.downloadSource);
+    final sources = ref.watch(P.remote.downloadSources);
+    final currentLabel = '${s.download_source} · ${currentSource.displayName}';
+    final showCurrent = MediaQuery.sizeOf(context).width >= 640;
+
+    return PopupMenuButton<FileDownloadSource>(
+      tooltip: currentLabel,
+      position: .under,
+      borderRadius: .circular(8),
+      onSelected: P.remote.chooseDownloadSource,
+      itemBuilder: (context) => [
+        for (final source in sources)
+          CheckedPopupMenuItem(
+            value: source,
+            checked: source == currentSource,
+            child: Text(_downloadSourceOption(source, sources.first, s)),
+          ),
+        if (canOpenFolder) ...[
+          const PopupMenuDivider(),
+          PopupMenuItem(
+            onTap: P.remote.openModelDirectory,
+            child: Text(s.open_folder),
+          ),
+        ],
+      ],
+      child: ConstrainedBox(
+        constraints: BoxConstraints(maxWidth: showCurrent ? 232 : 128),
+        child: Padding(
+          padding: const .symmetric(horizontal: 8, vertical: 12),
+          child: Row(
+            mainAxisSize: .min,
+            children: [
+              Flexible(
+                child: Text(
+                  showCurrent ? currentLabel : s.download_source,
+                  style: theme.textTheme.labelLarge,
+                  maxLines: 1,
+                  overflow: .ellipsis,
+                ),
+              ),
+              const Icon(Icons.arrow_drop_down, size: 18),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class _ModelsInConfigDownloadSource extends ConsumerWidget {
   const _ModelsInConfigDownloadSource();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final s = S.of(context);
     final currentSource = ref.watch(P.remote.downloadSource);
     final appTheme = ref.watch(P.app.theme);
     final primary = appTheme.primary;
     final qb = ref.watch(P.app.qb);
     final qw = ref.watch(P.app.qw);
-    final currentLangIsZh = ref.watch(P.preference.currentLangIsZh);
+    final sources = ref.watch(P.remote.downloadSources);
     return Column(
       crossAxisAlignment: .stretch,
       children: [
         const SizedBox(height: 4),
         Text(
-          S.current.download_server_,
+          s.download_server_,
           style: TextStyle(color: qb.withValues(alpha: .7), fontSize: 12, fontWeight: .w600),
         ),
         const SizedBox(height: 4),
         Wrap(
           runSpacing: 4,
           spacing: 4,
-          children:
-              (FileDownloadSource.values.where((e) {
-                return (kDebugMode || !e.isDebug) && !e.hidden;
-              }).toList()..sort((a, b) => a.displayOrder.compareTo(b.displayOrder))).map((e) {
-                String downloadSourceName = e.name;
-                if (currentLangIsZh) {
-                  downloadSourceName += (e == FileDownloadSource.huggingface ? S.current.overseas : "");
-                }
-                return GestureDetector(
-                  onTap: () {
-                    P.remote.downloadSource.q = e;
-                  },
-                  child: Container(
-                    decoration: BoxDecoration(
-                      color: e == currentSource ? primary : Colors.transparent,
-                      borderRadius: .circular(4),
-                      border: .all(
-                        color: primary,
-                      ),
+          children: [
+            for (final e in sources)
+              GestureDetector(
+                onTap: () => P.remote.chooseDownloadSource(e),
+                child: Container(
+                  decoration: BoxDecoration(
+                    color: e == currentSource ? primary : Colors.transparent,
+                    borderRadius: .circular(4),
+                    border: .all(
+                      color: primary,
                     ),
-                    constraints: const BoxConstraints(minHeight: 30),
-                    padding: const .symmetric(horizontal: 6, vertical: 2),
-                    child: IntrinsicWidth(
-                      child: Center(
-                        child: Text(
-                          downloadSourceName,
-                          style: TextStyle(color: e == currentSource ? qw : qb.withValues(alpha: .7), fontSize: 14),
-                        ),
+                  ),
+                  constraints: const BoxConstraints(minHeight: 30),
+                  padding: const .symmetric(horizontal: 6, vertical: 2),
+                  child: IntrinsicWidth(
+                    child: Center(
+                      child: Text(
+                        _downloadSourceOption(e, sources.first, s),
+                        style: TextStyle(color: e == currentSource ? qw : qb.withValues(alpha: .7), fontSize: 14),
                       ),
                     ),
                   ),
-                );
-              }).toList(),
+                ),
+              ),
+          ],
         ),
       ],
     );

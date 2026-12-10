@@ -12,6 +12,7 @@ const String _renderThinkingTagAsPreviewPreferenceKey = "halo_state.renderThinki
 const String _thinkingModePreferenceKey = "halo_state.thinkingMode";
 const String _appearancePreferenceKey = "halo_state.appearance";
 const String _appStylePreferenceKey = "halo_state.themeStyle";
+const String _modelPickerStylePreferenceKey = "halo_state.modelPickerStyle";
 const String _respondToMobileOrientationChangesPreferenceKey = "halo_state.respondToMobileOrientationChanges";
 const String _pausedReplyGuidanceEnabledPreferenceKey = "halo_state.experimental.pausedReplyGuidanceEnabled";
 const Set<String> _preservedPreferenceCacheKeys = <String>{
@@ -101,6 +102,7 @@ class _Preference {
   /// 偏好的主题模式设置，跟随系统、深色模式、浅色模式
   late final themeMode = qs<ThemeMode>(ThemeMode.system);
   late final appStyle = qs<AppStyle>(.classic);
+  late final modelPickerStyle = qs<ModelPickerStyle>(.original);
 
   late final preferredLightCustomTheme = qs<app_theme.AppTheme>(.light);
 
@@ -231,6 +233,7 @@ extension _$Preference on _Preference {
     preferredLightCustomTheme.q = lightTheme != null && lightTheme.isLight ? lightTheme : .light;
     preferredDarkCustomTheme.q = darkTheme != null && !darkTheme.isLight ? darkTheme : .lightsOut;
     appStyle.q = AppStyle.fromId(sp.get(_appStylePreferenceKey));
+    modelPickerStyle.q = ModelPickerStyle.fromId(sp.get(_modelPickerStylePreferenceKey));
 
     renderMarkdownAndLatexEnabled.q = true;
     renderThinkingTagAsPreview = sp.getBool(_renderThinkingTagAsPreviewPreferenceKey) ?? true;
@@ -434,6 +437,7 @@ extension _$Preference on _Preference {
     preferredLightCustomTheme.q = .light;
     preferredDarkCustomTheme.q = .lightsOut;
     appStyle.q = .classic;
+    modelPickerStyle.q = .original;
     lastWorldModel.q = null;
     lastChatModel.q = null;
     latestRuntimeAddress.q = 0;
@@ -543,6 +547,23 @@ extension $Preference on _Preference {
     if (context == null) return;
     if (!context.mounted) return;
     await ThemeSelector.show(styles: styles);
+  }
+
+  Future<void> showModelPickerStyleDialog() async {
+    final context = getContext();
+    if (context == null || !context.mounted) return;
+    final s = S.of(context);
+    final selected = await showConfirmationDialog<ModelPickerStyle>(
+      context: context,
+      title: s.model_picker_style,
+      initialSelectedActionKey: modelPickerStyle.q,
+      actions: [
+        for (final style in ModelPickerStyle.values) AlertDialogAction(key: style, label: style.displayName(s)),
+      ],
+    );
+    if (selected == null || selected == modelPickerStyle.q) return;
+    modelPickerStyle.q = selected;
+    await _saveAppearance((sp) => sp.setString(_modelPickerStylePreferenceKey, selected.name));
   }
 
   Future<void> tryShowBatteryOptimizationDialog(BuildContext context) async {

@@ -1635,7 +1635,7 @@ packages:
   rwkv_mobile_flutter:
     dependency: "direct main"
     description:
-      path: "../rwkv_mobile_flutter"
+      path: "../rwkv_mobile_flutter-app-dev"
       relative: true
     source: path
     version: "1.0.0"

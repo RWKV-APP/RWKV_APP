@@ -1433,11 +1433,44 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "model_loading": MessageLookupByLibrary.simpleMessage("Загрузка модели..."),
     "model_output": m43,
+    "model_picker_backend": MessageLookupByLibrary.simpleMessage(
+      "Движок запуска",
+    ),
+    "model_picker_cpu": MessageLookupByLibrary.simpleMessage("процессор"),
+    "model_picker_empty": MessageLookupByLibrary.simpleMessage(
+      "Подходящих моделей нет",
+    ),
+    "model_picker_gpu": MessageLookupByLibrary.simpleMessage("видеокарта"),
+    "model_picker_hardware": MessageLookupByLibrary.simpleMessage(
+      "Оборудование",
+    ),
     "model_picker_local": MessageLookupByLibrary.simpleMessage(
       "Локальные модели",
     ),
+    "model_picker_npu": MessageLookupByLibrary.simpleMessage("нейропроцессор"),
+    "model_picker_parameters": MessageLookupByLibrary.simpleMessage(
+      "Число параметров",
+    ),
     "model_picker_prebuilt": MessageLookupByLibrary.simpleMessage(
       "Квантованные модели",
+    ),
+    "model_picker_region_default": MessageLookupByLibrary.simpleMessage(
+      "По умолчанию для региона",
+    ),
+    "model_picker_style": MessageLookupByLibrary.simpleMessage(
+      "Вид выбора модели",
+    ),
+    "model_picker_style_filters": MessageLookupByLibrary.simpleMessage(
+      "Список с фильтрами",
+    ),
+    "model_picker_style_grouped": MessageLookupByLibrary.simpleMessage(
+      "Группы моделей",
+    ),
+    "model_picker_style_original": MessageLookupByLibrary.simpleMessage(
+      "Исходный",
+    ),
+    "model_picker_style_search": MessageLookupByLibrary.simpleMessage(
+      "Быстрый поиск",
     ),
     "model_settings": MessageLookupByLibrary.simpleMessage("Настройки модели"),
     "model_size_increased_please_open_a_new_conversation":

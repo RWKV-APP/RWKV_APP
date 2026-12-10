@@ -767,6 +767,8 @@ extension $UI on _UI {
     double maxChildSize = .905,
     bool expand = false,
     bool snap = false,
+    BoxConstraints? constraints,
+    bool resizeForKeyboard = false,
   }) async {
     if (showingPanels.q[key] == true) {
       qqw("$key is already showing, skipping");
@@ -789,13 +791,21 @@ extension $UI on _UI {
       isDismissible: isDismissible,
       isScrollControlled: isScrollControlled,
       shape: const RoundedSuperellipseBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(16))),
-      builder: (context) => DraggableScrollableSheet(
-        initialChildSize: initialChildSize,
-        maxChildSize: maxChildSize,
-        expand: expand,
-        snap: snap,
-        builder: (context, scrollController) => builder(scrollController),
-      ),
+      constraints: constraints,
+      builder: (context) {
+        final sheet = DraggableScrollableSheet(
+          initialChildSize: initialChildSize,
+          maxChildSize: maxChildSize,
+          expand: expand,
+          snap: snap,
+          builder: (context, scrollController) => builder(scrollController),
+        );
+        if (!resizeForKeyboard) return sheet;
+        return Padding(
+          padding: .only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+          child: sheet,
+        );
+      },
     );
 
     await afterHide?.call(res);

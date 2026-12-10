@@ -57,6 +57,19 @@ metadata.
 
 ### G1k Release And Equivalent Consumer Replacement
 
+The active G-series release is G1m. All served build catalogs, the default
+catalog and bundled fallbacks use one primary generation for all G-series
+models. Only G1d at exactly 0.4B may accompany another primary generation,
+including after a future generation change. Check each display name, declared size and download filename,
+including specialized G-series rows. The roleplay and TTS catalogs also admit
+only their enumerated MiSS-Roleplay G1c and ReSpark speech-core artifacts,
+respectively. Match the provider path, name, model size, byte length and any
+supplied filename or digest. These packages are never eligible for Chat. An unavailable compatible package
+leaves that consumer slot empty. Preserve independent model families in
+their own sections. Publish and rollback use the same admission rule.
+Verify the unfiltered response at every published build boundary. Coverage
+parity is measured separately by size, backend, platform, SoC and variant.
+
 Build 762 initially bundles the two formally verified G1k 1.5B Android NPU
 artifacts for Snapdragon 8 Gen 3 and Dimensity 9500. Its fallback catalog and
 build-specific snapshot carry `configBuild: 762`. Additional completed G1k

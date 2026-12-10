@@ -27,6 +27,7 @@ import 'package:zone/widgets/model_tag.dart';
 class ModelItem extends ConsumerWidget {
   final FileInfo fileInfo;
   final String? dimInfo;
+  final String? pickerSummary;
 
   final VoidCallback? onLoadModelTap;
   final bool isCurrentModel;
@@ -45,6 +46,7 @@ class ModelItem extends ConsumerWidget {
     this.isCurrentModel = false,
     this.loadButtonTextShowLoad = false,
     this.dimInfo,
+    this.pickerSummary,
   });
 
   void _onStartTap() async {
@@ -194,7 +196,7 @@ class ModelItem extends ConsumerWidget {
             child: Row(
               children: [
                 Expanded(
-                  child: _FileKeyItem(fileInfo, showTags: showTags),
+                  child: _FileKeyItem(fileInfo, showTags: showTags, summary: pickerSummary),
                 ),
                 const SizedBox(width: 8),
                 DownloadActions(file: fileInfo, state: localFile.state),
@@ -376,8 +378,9 @@ class _Delete extends ConsumerWidget {
 class _FileKeyItem extends ConsumerWidget {
   final FileInfo fileInfo;
   final bool showTags;
+  final String? summary;
 
-  const _FileKeyItem(this.fileInfo, {this.showTags = true});
+  const _FileKeyItem(this.fileInfo, {this.showTags = true, this.summary});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -417,6 +420,11 @@ class _FileKeyItem extends ConsumerWidget {
             ),
           ],
         ),
+        if (summary case final summary? when summary.isNotEmpty)
+          Padding(
+            padding: const .only(top: 4),
+            child: Text(summary, style: TextStyle(color: qb.withValues(alpha: .75), fontSize: 12)),
+          ),
         if (showTags) const SizedBox(height: 4),
         if (showTags) _Tags(fileInfo: fileInfo),
         if (downloading) const SizedBox(height: 8),

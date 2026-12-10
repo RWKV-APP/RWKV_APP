@@ -351,6 +351,35 @@ and text scaling. Names without a G1 generation suffix retain their existing
 appearance. This is a display rule; model metadata, filenames, ordering and
 selection behavior remain unchanged.
 
+## SPEC-RWKV-MODEL-PICKER-STYLE — Model Selector Styles
+
+Settings offers Original, Filtered list, Group by model, and Quick search for
+the model selector. The preference is saved locally. Original is the default
+for new and existing users and can be selected again at any time.
+
+Each selector uses the model catalog of the current entry point. The
+alternate views expose runtime backend and parameter count as filters.
+Quick search matches model names. Model summaries use catalog metadata such
+as reasoning support, batch inference, and the runtime backend. Parameter
+count and the size of each download describe separate properties.
+
+Alternate styles place download mirrors in a header menu with the current
+mirror marked. Opening the menu keeps the filters and catalog in place.
+Desktop selectors that support local models offer folder access in that
+menu. Filter labels sit above their controls. All styles put the two official
+sources first. The website's location service supplies the network country.
+Mainland China defaults to ModelScope followed by Hugging Face. All other
+regions reverse those two. Until the country is known, use the system
+locale's region, or Hugging Face if it has none. A source chosen by the user
+takes precedence for the session. The first source is marked as the regional
+default independently of the currently selected source.
+
+Group by model shows a model list beside its variants when there is enough
+desktop space. Each group names the hardware supported by its visible options
+when the catalog identifies it. Narrow layouts let the user expand a model inline. Selecting
+a style reuses each entry point's catalog eligibility, download, local
+import and model-loading behavior.
+
 ## SPEC-RWKV-MODEL-PARAMETER-HELP — Model Settings Parameter Help
 
 Model settings display an accessible information button beside Temperature,

@@ -1187,8 +1187,29 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "model_loading": MessageLookupByLibrary.simpleMessage("モデルを読み込み中..."),
     "model_output": m43,
+    "model_picker_backend": MessageLookupByLibrary.simpleMessage("実行エンジン"),
+    "model_picker_cpu": MessageLookupByLibrary.simpleMessage("CPU"),
+    "model_picker_empty": MessageLookupByLibrary.simpleMessage("一致するモデルがありません"),
+    "model_picker_gpu": MessageLookupByLibrary.simpleMessage("GPU"),
+    "model_picker_hardware": MessageLookupByLibrary.simpleMessage("対応ハードウェア"),
     "model_picker_local": MessageLookupByLibrary.simpleMessage("ローカルモデル"),
+    "model_picker_npu": MessageLookupByLibrary.simpleMessage("NPU"),
+    "model_picker_parameters": MessageLookupByLibrary.simpleMessage("パラメータ数"),
     "model_picker_prebuilt": MessageLookupByLibrary.simpleMessage("量子化済みモデル"),
+    "model_picker_region_default": MessageLookupByLibrary.simpleMessage(
+      "地域の既定値",
+    ),
+    "model_picker_style": MessageLookupByLibrary.simpleMessage("モデル選択のスタイル"),
+    "model_picker_style_filters": MessageLookupByLibrary.simpleMessage(
+      "絞り込みリスト",
+    ),
+    "model_picker_style_grouped": MessageLookupByLibrary.simpleMessage(
+      "モデル別に表示",
+    ),
+    "model_picker_style_original": MessageLookupByLibrary.simpleMessage(
+      "従来の表示",
+    ),
+    "model_picker_style_search": MessageLookupByLibrary.simpleMessage("クイック検索"),
     "model_settings": MessageLookupByLibrary.simpleMessage("モデル設定"),
     "model_size_increased_please_open_a_new_conversation":
         MessageLookupByLibrary.simpleMessage(

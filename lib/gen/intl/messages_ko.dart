@@ -1178,8 +1178,29 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "model_loading": MessageLookupByLibrary.simpleMessage("모델 로딩 중..."),
     "model_output": m43,
+    "model_picker_backend": MessageLookupByLibrary.simpleMessage("실행 엔진"),
+    "model_picker_cpu": MessageLookupByLibrary.simpleMessage("CPU"),
+    "model_picker_empty": MessageLookupByLibrary.simpleMessage(
+      "조건에 맞는 모델이 없습니다",
+    ),
+    "model_picker_gpu": MessageLookupByLibrary.simpleMessage("GPU"),
+    "model_picker_hardware": MessageLookupByLibrary.simpleMessage("지원 하드웨어"),
     "model_picker_local": MessageLookupByLibrary.simpleMessage("로컬 모델"),
+    "model_picker_npu": MessageLookupByLibrary.simpleMessage("NPU"),
+    "model_picker_parameters": MessageLookupByLibrary.simpleMessage("매개변수 수"),
     "model_picker_prebuilt": MessageLookupByLibrary.simpleMessage("사전 양자화 모델"),
+    "model_picker_region_default": MessageLookupByLibrary.simpleMessage(
+      "지역 기본값",
+    ),
+    "model_picker_style": MessageLookupByLibrary.simpleMessage("모델 선택 화면 스타일"),
+    "model_picker_style_filters": MessageLookupByLibrary.simpleMessage("필터 목록"),
+    "model_picker_style_grouped": MessageLookupByLibrary.simpleMessage(
+      "모델별 그룹",
+    ),
+    "model_picker_style_original": MessageLookupByLibrary.simpleMessage(
+      "기본 화면",
+    ),
+    "model_picker_style_search": MessageLookupByLibrary.simpleMessage("빠른 검색"),
     "model_settings": MessageLookupByLibrary.simpleMessage("모델 설정"),
     "model_size_increased_please_open_a_new_conversation":
         MessageLookupByLibrary.simpleMessage(

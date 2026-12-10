@@ -138,7 +138,8 @@ extension $App on _App {
   Future<void> syncConfig() async {
     qq;
 
-    final (config, sp) = await _loadConfigFromLocal();
+    final (cachedConfig, sp) = await _loadConfigFromLocal();
+    final config = eligibleModelCatalog(cachedConfig);
     _config.q = config;
     await _parseConfigForDemoSpecificData(config[demoType.q.name]);
     await P.remote.syncAvailableModels();
@@ -583,7 +584,7 @@ extension _$App on _App {
         return null;
       }
       qqr("pull remote config success");
-      return config;
+      return eligibleModelCatalog(config);
     } catch (e) {
       qe;
       qqe(e);

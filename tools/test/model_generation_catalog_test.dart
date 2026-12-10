@@ -24,22 +24,63 @@ Map<String, dynamic> model(
 };
 
 void main() {
+  test('dedicated weights keep their original entry points and identity', () {
+    final dir = Directory.current;
+    final root = dir.path.endsWith('${Platform.pathSeparator}tools') ? dir.parent : dir;
+    final latest = jsonDecode(File('${root.path}/remote/latest.json').readAsStringSync());
+    final roleplay = (latest['roleplay']['model_config'] as List).cast<Map<String, dynamic>>();
+    final tts = (latest['tts']['model_config'] as List).cast<Map<String, dynamic>>();
+    expect(roleplay, hasLength(23));
+    expect(tts, hasLength(25));
+    final cores = tts.where((row) => (row['tags'] as List).contains('core')).toList();
+    expect(cores, hasLength(22));
+    for (final helper in tts.where((row) => !(row['tags'] as List).contains('core'))) {
+      expect(allowsCatalogWeight('tts', helper), isTrue);
+    }
+    for (final (section, rows) in [('roleplay', roleplay), ('tts', cores)]) {
+      for (final row in rows) {
+        expect(allowsCatalogWeight(section, row), isTrue);
+        expect(allowsCatalogWeight('chat', row), isFalse);
+        expect(allowsCatalogWeight(section == 'tts' ? 'roleplay' : 'tts', row), isFalse);
+        for (final changed in [
+          {...row, 'url': 'other/unverified.bin'},
+          {...row, 'url': 'untrusted/${row['url']}'},
+          {...row, 'name': 'RWKV7-G1c other'},
+          {...row, 'modelSize': 13.3},
+          {...row, 'fileSize': 1},
+          {...row, 'fileName': 'other.bin'},
+          {...row, 'sha256': '0' * 64},
+        ]) {
+          expect(allowsCatalogWeight(section, changed), isFalse);
+        }
+      }
+    }
+  });
+
+  test('the only legacy Chat size is 0.4B, verified from the download', () {
+    final small = {...model('d', size: 0.4), 'url': 'rwkv7-0.4b-g1d.zip'};
+    expect(allowsCatalogWeight('chat', small), isTrue);
+    expect(allowsCatalogWeight('chat', {...model('k', size: 0.4), 'url': 'rwkv7-g1k-0.4b.zip'}), isFalse);
+    expect(allowsCatalogWeight('roleplay', {...small, 'url': 'rwkv7-g1m-0.4b.zip'}), isFalse);
+    expect(allowsCatalogWeight('chat', {...model('m', size: 0.4), 'url': 'rwkv7-g1m-0.4b.zip'}), isTrue);
+    expect(allowsCatalogWeight('chat', {...small, 'url': 'rwkv7-g1d-0.1b.zip'}), isFalse);
+    expect(allowsCatalogWeight('chat', {...model('m'), 'url': 'rwkv7-g1k-2.9b.gguf'}), isFalse);
+    expect(allowsCatalogWeight('chat', {...model('h'), 'url': 'rwkv7-g1h-2.9b.gguf'}), isFalse);
+    expect(allowsCatalogWeight('roleplay', {...model('c'), 'url': 'rwkv7-g1c-2.9b.gguf'}), isFalse);
+    for (final generation in ['G1a3', 'G0a4']) {
+      expect(allowsCatalogWeight('roleplay', {'name': 'RWKV7-$generation 2.9B', 'modelSize': 2.9, 'url': 'rwkv7-$generation-2.9b.gguf'}), isFalse);
+    }
+    expect(allowsCatalogWeight('world', {'name': 'Vision Encoder', 'url': 'vision.mnn'}), isTrue);
+  });
+
   test(
     'every bundled catalog contains only the latest covered generations',
     () {
-      final root =
-          Directory.current.path.endsWith('${Platform.pathSeparator}tools')
-          ? Directory.current.parent
-          : Directory.current;
-      final files = Directory('${root.path}/remote')
-          .listSync()
-          .whereType<File>()
-          .where((file) => file.path.endsWith('.json'))
-          .toList();
+      final root = Directory.current.path.endsWith('${Platform.pathSeparator}tools') ? Directory.current.parent : Directory.current;
+      final files = Directory('${root.path}/remote').listSync().whereType<File>().where((file) => file.path.endsWith('.json')).toList();
       expect(files, isNotEmpty);
       for (final file in files) {
-        final config =
-            jsonDecode(file.readAsStringSync()) as Map<String, dynamic>;
+        final config = jsonDecode(file.readAsStringSync()) as Map<String, dynamic>;
         expect(
           normalizeModelGenerationCatalog(config),
           config,
@@ -72,8 +113,7 @@ void main() {
           'web',
         ]) {
           final rows = [
-            for (final generation in ['i', 'j', 'k'])
-              model(generation, backend: backend, platforms: [platform]),
+            for (final generation in ['i', 'j', 'k']) model(generation, backend: backend, platforms: [platform]),
           ];
           expect(normalizeModelGenerationConsumers(rows), [rows.last]);
           expect(latestModelGenerations(rows, (row) => row), [rows.last]);
@@ -158,13 +198,12 @@ void main() {
   test(
     'dated vision revisions keep component roles and model sizes separate',
     () {
-      Map<String, dynamic> vision(String date, String component, double size) =>
-          {
-            'name': 'RWKV-VL-$date ${size}B Vision $component',
-            'backends': ['mnn'],
-            'platforms': ['ios', 'macos'],
-            'tags': [component.toLowerCase()],
-          };
+      Map<String, dynamic> vision(String date, String component, double size) => {
+        'name': 'RWKV-VL-$date ${size}B Vision $component',
+        'backends': ['mnn'],
+        'platforms': ['ios', 'macos'],
+        'tags': [component.toLowerCase()],
+      };
       final old = vision('260625', 'Encoder', 1.5);
       final adapter = vision('260625', 'Adapter', 1.5);
       final tiny = vision('260625', 'Encoder', 0.4);
@@ -202,6 +241,7 @@ void main() {
   test(
     'all sections normalize independently and repeated normalization is stable',
     () {
+      final current = {...model('m'), 'url': 'repo/rwkv7-g1m-2.9b.gguf'};
       final config = <String, dynamic>{
         'configBuild': 763,
         for (final section in [
@@ -213,7 +253,7 @@ void main() {
           'sudoku',
         ])
           section: {
-            'model_config': [model('i'), model('k')],
+            'model_config': [model('i'), current],
             'other': [null, 'kept'],
           },
       };
@@ -226,7 +266,7 @@ void main() {
         'othello',
         'sudoku',
       ]) {
-        expect(normalized[section]['model_config'], [model('k')]);
+        expect(normalized[section]['model_config'], [current]);
         expect(normalized[section]['other'], [null, 'kept']);
       }
       expect(

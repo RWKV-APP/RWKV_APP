@@ -1360,9 +1360,40 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "model_loading": MessageLookupByLibrary.simpleMessage("Model Loading..."),
     "model_output": m43,
+    "model_picker_backend": MessageLookupByLibrary.simpleMessage(
+      "Runtime engine",
+    ),
+    "model_picker_cpu": MessageLookupByLibrary.simpleMessage("CPU"),
+    "model_picker_empty": MessageLookupByLibrary.simpleMessage(
+      "No matching models",
+    ),
+    "model_picker_gpu": MessageLookupByLibrary.simpleMessage("GPU"),
+    "model_picker_hardware": MessageLookupByLibrary.simpleMessage("Runs on"),
     "model_picker_local": MessageLookupByLibrary.simpleMessage("Local models"),
+    "model_picker_npu": MessageLookupByLibrary.simpleMessage("NPU"),
+    "model_picker_parameters": MessageLookupByLibrary.simpleMessage(
+      "Parameter count",
+    ),
     "model_picker_prebuilt": MessageLookupByLibrary.simpleMessage(
       "Pre-quantized models",
+    ),
+    "model_picker_region_default": MessageLookupByLibrary.simpleMessage(
+      "Regional default",
+    ),
+    "model_picker_style": MessageLookupByLibrary.simpleMessage(
+      "Model selector style",
+    ),
+    "model_picker_style_filters": MessageLookupByLibrary.simpleMessage(
+      "Filtered list",
+    ),
+    "model_picker_style_grouped": MessageLookupByLibrary.simpleMessage(
+      "Group by model",
+    ),
+    "model_picker_style_original": MessageLookupByLibrary.simpleMessage(
+      "Original",
+    ),
+    "model_picker_style_search": MessageLookupByLibrary.simpleMessage(
+      "Quick search",
     ),
     "model_settings": MessageLookupByLibrary.simpleMessage("Model Settings"),
     "model_size_increased_please_open_a_new_conversation":

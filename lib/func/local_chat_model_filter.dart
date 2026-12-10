@@ -11,7 +11,7 @@ Set<String> localChatExcludedConfigFileNamesFromConfig(
   if (config == null) return {};
 
   final result = <String>{};
-  for (final demoType in const ["chat", "tts", "world"]) {
+  for (final demoType in const ["chat", "roleplay", "tts", "world"]) {
     final demoConfig = config[demoType];
     if (demoConfig is! Map) continue;
 

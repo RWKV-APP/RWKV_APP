@@ -220,7 +220,17 @@ void main() {
         },
       };
 
+      config["roleplay"] = {
+        "model_config": [
+          {
+            "name": "MiSS-Roleplay",
+            "url": "owner/repo/resolve/main/roles/roleplay.gguf",
+            "platforms": ["macos"],
+          },
+        ],
+      };
       final fileNames = localChatExcludedConfigFileNamesFromConfig(config, currentPlatform: "macos");
+      expect(fileNames, contains("roleplay.gguf"));
 
       expect(fileNames, containsAll(<String>["chat.gguf", "chat-state.gguf", "talk.gguf", "talk-state.st", "see.gguf", "see-state.gguf"]));
     });

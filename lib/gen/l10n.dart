@@ -3278,6 +3278,126 @@ class S {
     );
   }
 
+  /// `模型选择器样式`
+  String get model_picker_style {
+    return Intl.message(
+      '模型选择器样式',
+      name: 'model_picker_style',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `原版`
+  String get model_picker_style_original {
+    return Intl.message(
+      '原版',
+      name: 'model_picker_style_original',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `筛选列表`
+  String get model_picker_style_filters {
+    return Intl.message(
+      '筛选列表',
+      name: 'model_picker_style_filters',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `按模型分组`
+  String get model_picker_style_grouped {
+    return Intl.message(
+      '按模型分组',
+      name: 'model_picker_style_grouped',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `快速查找`
+  String get model_picker_style_search {
+    return Intl.message(
+      '快速查找',
+      name: 'model_picker_style_search',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `运行引擎`
+  String get model_picker_backend {
+    return Intl.message(
+      '运行引擎',
+      name: 'model_picker_backend',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `参数量`
+  String get model_picker_parameters {
+    return Intl.message(
+      '参数量',
+      name: 'model_picker_parameters',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `可用硬件`
+  String get model_picker_hardware {
+    return Intl.message(
+      '可用硬件',
+      name: 'model_picker_hardware',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `地区默认`
+  String get model_picker_region_default {
+    return Intl.message(
+      '地区默认',
+      name: 'model_picker_region_default',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `显卡`
+  String get model_picker_gpu {
+    return Intl.message('显卡', name: 'model_picker_gpu', desc: '', args: []);
+  }
+
+  /// `处理器`
+  String get model_picker_cpu {
+    return Intl.message('处理器', name: 'model_picker_cpu', desc: '', args: []);
+  }
+
+  /// `神经网络处理器（NPU）`
+  String get model_picker_npu {
+    return Intl.message(
+      '神经网络处理器（NPU）',
+      name: 'model_picker_npu',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `未找到符合条件的模型`
+  String get model_picker_empty {
+    return Intl.message(
+      '未找到符合条件的模型',
+      name: 'model_picker_empty',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `创作与探索`
   String get workspace_create {
     return Intl.message('创作与探索', name: 'workspace_create', desc: '', args: []);

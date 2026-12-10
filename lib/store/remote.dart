@@ -21,7 +21,23 @@ class _Remote {
   // StateProvider
   // ===========================================================================
 
-  late final downloadSource = qs<FileDownloadSource>(P.preference.currentLangIsZh.q ? .modelscope : .huggingface);
+  late final downloadSources = qs(FileDownloadSource.forCountry(ui.PlatformDispatcher.instance.locale.countryCode));
+  late final _chosenDownloadSource = qs<FileDownloadSource?>(null);
+  late final downloadSource = qp((ref) => ref.watch(_chosenDownloadSource) ?? ref.watch(downloadSources).first);
+  Future<void>? _downloadRegionLookup;
+
+  void chooseDownloadSource(FileDownloadSource source) => _chosenDownloadSource.q = source;
+
+  Future<void> prepareDownloadSources() => _downloadRegionLookup ??= _loadDownloadRegion();
+
+  Future<void> _loadDownloadRegion() async {
+    final country = await fetchModelDownloadCountry(_httpClient, _buildUri('location'));
+    if (country == null) {
+      _downloadRegionLookup = null;
+      return;
+    }
+    downloadSources.q = FileDownloadSource.forCountry(country);
+  }
 
   late final modelSelectorShown = qs(false);
 
@@ -503,13 +519,14 @@ extension $Remote on _Remote {
   }
 
   Future<void> getFile({required FileInfo fileInfo}) async {
-    final url = downloadSource.q.resolveUrl(fileInfo.raw);
     final path = _paths(fileInfo).q;
     if (path.isEmpty) {
       Alert.error(_modelsDirNotReadyMessage);
       return;
     }
 
+    if (_chosenDownloadSource.q == null) await prepareDownloadSources();
+    final url = downloadSource.q.resolveUrl(fileInfo.raw);
     qqq('start download file: \n>>url:$url\n>>path:$path');
 
     final state = locals(fileInfo);

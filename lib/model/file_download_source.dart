@@ -1,3 +1,22 @@
+import 'dart:convert';
+
+import 'package:http/http.dart' as http;
+
+Future<String?> fetchModelDownloadCountry(http.Client client, Uri location) async {
+  try {
+    final response = await client.get(location).timeout(const Duration(seconds: 3));
+    if (response.statusCode != 200) return null;
+    final body = jsonDecode(response.body);
+    if (body case {'countryCode': final String code}) {
+      final country = code.trim().toUpperCase();
+      if (country != 'XX' && RegExp(r'^[A-Z]{2}$').hasMatch(country)) return country;
+    }
+  } on Exception {
+    // Offline and unknown regions use the system region until the next attempt.
+  }
+  return null;
+}
+
 enum FileDownloadSource {
   aifasthub,
   hfmirror,
@@ -24,29 +43,18 @@ enum FileDownloadSource {
     googleapis => '',
   };
 
-  bool get isDebug => switch (this) {
-    huggingface => false,
-    hfmirror => false,
-    aifasthub => false,
-    modelscope => false,
-    github => true,
-    googleapis => true,
+  String get displayName => switch (this) {
+    modelscope => 'ModelScope',
+    huggingface => 'Hugging Face',
+    aifasthub => 'AIFastHub',
+    hfmirror => 'HF Mirror',
+    github => 'GitHub',
+    googleapis => 'Google APIs',
   };
 
-  bool get hidden => switch (this) {
-    github => true,
-    googleapis => true,
-    _ => false,
-  };
-
-  int get displayOrder => switch (this) {
-    modelscope => 0,
-    aifasthub => 1,
-    hfmirror => 2,
-    huggingface => 3,
-    github => 4,
-    googleapis => 5,
-  };
+  static List<FileDownloadSource> forCountry(String? countryCode) => countryCode?.trim().toUpperCase() == 'CN'
+      ? const [modelscope, huggingface, aifasthub, hfmirror]
+      : const [huggingface, modelscope, aifasthub, hfmirror];
 
   String transformRaw(String raw) => switch (this) {
     modelscope =>

@@ -55,6 +55,7 @@ class Settings extends ConsumerWidget {
     final qb = ref.watch(P.app.qb);
     final appTheme = ref.watch(P.app.theme);
     final appStyle = ref.watch(P.preference.appStyle);
+    final modelPickerStyle = ref.watch(P.preference.modelPickerStyle);
     final presentation = AppPresentation.forStyle(appStyle);
     final centered = presentation == null || presentation.settings == .groups;
     final checkingLatestVersion = ref.watch(P.app.checkingLatestVersion);
@@ -138,6 +139,12 @@ class Settings extends ConsumerWidget {
       infoText: appTheme.displayName(s),
       onTap: P.preference.showThemeSettings,
     );
+    final modelPickerStyleItem = FormItem(
+      icon: Icon(Icons.view_list_outlined, color: qb.withValues(alpha: .667), size: 16),
+      title: s.model_picker_style,
+      infoText: modelPickerStyle.displayName(s),
+      onTap: P.preference.showModelPickerStyleDialog,
+    );
     final exportItem = FormItem(
       icon: Icon(Icons.file_download_outlined, color: qb.withValues(alpha: .667), size: 16),
       title: s.export_data,
@@ -183,6 +190,7 @@ class Settings extends ConsumerWidget {
       ),
       themeItem,
       displayItem,
+      modelPickerStyleItem,
       exportItem,
       cacheItem,
       weightsItem,
@@ -269,7 +277,7 @@ class Settings extends ConsumerWidget {
         onTap: () => _showLicensePage(context, version, buildNumber, iconWidget),
       ),
     ];
-    final appearance = [themeItem, displayItem, fontItem];
+    final appearance = [themeItem, displayItem, fontItem, modelPickerStyleItem];
     final maintenance = [exportItem, cacheItem, weightsItem];
 
     List<Widget> legacySection(String title, List<Widget> items) => [

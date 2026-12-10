@@ -5,733 +5,26 @@
     "share_chat_qrcode_en": "https://github.com/RWKV-APP/RWKV_APP",
     "model_config": [
       {
-        "name": "RWKV7-G1j 1.5B (778)",
-        "modelSize": 1.5,
-        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/1.5b/qnn/rwkv7-g1j-1.5b-20260831-ctx16384-a16w8-6490.rmpack",
-        "fileSize": 1688530944,
-        "sha256": "fedc5e27b0c2625cf0446cd4fa74a998d2857745b78e0d12c765a19506cb6371",
-        "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["reason", "npu"],
-        "socLimitations": ["778"],
-        "date": 1788889792,
-        "availableIn": ["modelscope", "huggingface"]
-      },
-      {
-        "name": "RWKV7-G1j 1.5B (888)",
-        "modelSize": 1.5,
-        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/1.5b/qnn/rwkv7-g1j-1.5b-20260831-ctx16384-a16w8-888.rmpack",
-        "fileSize": 1688248320,
-        "sha256": "065aab8250dbb3629abfe4c30cad8cf633b681dc50f8a257510a440a643130a2",
-        "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["reason", "npu"],
-        "socLimitations": ["888"],
-        "date": 1788889792,
-        "availableIn": ["modelscope", "huggingface"]
-      },
-      {
-        "name": "RWKV7-G1j 1.5B (8 Elite)",
-        "modelSize": 1.5,
-        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/1.5b/qnn/rwkv7-g1j-1.5b-20260831-ctx16384-a16w8-8elite-batch.rmpack",
-        "fileSize": 1782816768,
-        "sha256": "10db9dcb6545b3e75f3b2944b9ad74723ea835f95b65d3e56cdf147cec3f13f5",
-        "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["reason", "npu", "batch"],
-        "socLimitations": ["8 Elite"],
-        "date": 1788889792,
-        "availableIn": ["modelscope", "huggingface"]
-      },
-      {
-        "name": "RWKV7-G1j 1.5B (8 Elite Gen5)",
-        "modelSize": 1.5,
-        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/1.5b/qnn/rwkv7-g1j-1.5b-20260831-ctx16384-a16w8-8elitegen5-batch.rmpack",
-        "fileSize": 1800470528,
-        "sha256": "c4bbda79db694318ef68f8ce6bf0e19ec2823503d6a399f7ae2b44b989f33012",
-        "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["reason", "npu", "batch"],
-        "socLimitations": ["8 Elite Gen5"],
-        "date": 1788889792,
-        "availableIn": ["modelscope", "huggingface"]
-      },
-      {
-        "name": "RWKV7-G1j 1.5B (8 Gen 2)",
-        "modelSize": 1.5,
-        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/1.5b/qnn/rwkv7-g1j-1.5b-20260831-ctx16384-a16w8-8gen2-batch.rmpack",
-        "fileSize": 1738059776,
-        "sha256": "5d9fd5be0b15b764d42767fd539de032431313b337f077a3a5f574146f75da3f",
-        "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["reason", "npu", "batch"],
-        "socLimitations": ["8 Gen 2"],
-        "date": 1788889792,
-        "availableIn": ["modelscope", "huggingface"]
-      },
-      {
-        "name": "RWKV7-G1j 1.5B (8 Gen 3)",
-        "modelSize": 1.5,
-        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/1.5b/qnn/rwkv7-g1j-1.5b-20260831-ctx16384-a16w8-8gen3-batch.rmpack",
-        "fileSize": 1788432384,
-        "sha256": "f210f2e6ef3abb1e161fbc4a754a80fd479f19d39d6bb7f819f66ed28f3cdb8b",
-        "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["reason", "npu", "batch"],
-        "socLimitations": ["8 Gen 3"],
-        "date": 1788889792,
-        "availableIn": ["modelscope", "huggingface"]
-      },
-      {
-        "name": "RWKV7-G1j 1.5B (8 Gen 5)",
-        "modelSize": 1.5,
-        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/1.5b/qnn/rwkv7-g1j-1.5b-20260831-ctx16384-a16w8-8gen5-batch.rmpack",
-        "fileSize": 1782738944,
-        "sha256": "968d3ce60de0c24bef8cdf84000429254d68f5f9bfa7269b1056df73f4d516a4",
-        "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["reason", "npu", "batch"],
-        "socLimitations": ["8 Gen 5"],
-        "date": 1788889792,
-        "availableIn": ["modelscope", "huggingface"]
-      },
-      {
-        "name": "RWKV7-G1j 1.5B (8+ Gen 1)",
-        "modelSize": 1.5,
-        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/1.5b/qnn/rwkv7-g1j-1.5b-20260831-ctx16384-a16w8-8plusgen1.rmpack",
-        "fileSize": 1688092672,
-        "sha256": "8b314b506d007b71b4f2e6fe4318440ee5ee1d5f92e1d5a9fbf9a6401ba0d012",
-        "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["reason", "npu"],
-        "socLimitations": ["8+ Gen 1"],
-        "date": 1788889792,
-        "availableIn": ["modelscope", "huggingface"]
-      },
-      {
-        "name": "RWKV7-G1j 1.5B (8s Gen 3)",
-        "modelSize": 1.5,
-        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/1.5b/qnn/rwkv7-g1j-1.5b-20260831-ctx16384-a16w8-8sgen3-batch.rmpack",
-        "fileSize": 1787359232,
-        "sha256": "ae431162d3de252a02fa29885f1e45b71315cc460a73b9aed90ce5eca7eefd85",
-        "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["reason", "npu", "batch"],
-        "socLimitations": ["8s Gen 3"],
-        "date": 1788889792,
-        "availableIn": ["modelscope", "huggingface"]
-      },
-      {
-        "name": "RWKV7-G1j 1.5B (7+ Gen 3)",
-        "modelSize": 1.5,
-        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/1.5b/qnn/rwkv7-g1j-1.5b-20260831-ctx16384-a16w8-8sgen3-batch.rmpack",
-        "fileSize": 1787359232,
-        "sha256": "ae431162d3de252a02fa29885f1e45b71315cc460a73b9aed90ce5eca7eefd85",
-        "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["reason", "npu", "batch"],
-        "socLimitations": ["7+ Gen 3"],
-        "date": 1788889792,
-        "availableIn": ["modelscope", "huggingface"]
-      },
-      {
-        "name": "RWKV7-G1j 1.5B (X2 Elite)",
-        "modelSize": 1.5,
-        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/1.5b/qnn/rwkv7-g1j-1.5b-20260831-ctx16384-a16w8-x2elite-nocustomop-batch.rmpack",
-        "fileSize": 1939484672,
-        "sha256": "551a9acb2c838eadf12f44e61d5da6c30654b2fb7f12134c7c3884e750398bd7",
-        "quantization": "W8",
-        "platforms": ["windows"],
-        "backends": ["qnn"],
-        "tags": ["reason", "npu", "batch"],
-        "socLimitations": ["X2 Elite Extreme", "X2 Elite", "X2 Plus"],
-        "date": 1788889792,
-        "availableIn": ["modelscope", "huggingface"]
-      },
-      {
-        "name": "RWKV7-G1j 1.5B (X Elite)",
-        "modelSize": 1.5,
-        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/1.5b/qnn/rwkv7-g1j-1.5b-20260831-ctx16384-a16w8-xelite-nocustomop-batch.rmpack",
-        "fileSize": 1906868224,
-        "sha256": "305d2d16c529db94e2c7049a7a1390a59f2ab9eb4b5e6a6ffb2c9b9244c629d0",
-        "quantization": "W8",
-        "platforms": ["windows"],
-        "backends": ["qnn"],
-        "tags": ["reason", "npu", "batch"],
-        "socLimitations": ["X Elite", "X Plus", "X1"],
-        "date": 1788889792,
-        "availableIn": ["modelscope", "huggingface"]
-      },
-      {
-        "name": "RWKV7-G1j 1.5B (Dimensity 9300)",
-        "modelSize": 1.5,
-        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/1.5b/mtk_np7/rwkv7-g1j-1.5b-20260831-ctx16384-mt6989-np7-sdk7.0.8-ncc7.3.15-a16w8-prefill32.rmpack",
-        "fileSize": 1676341248,
-        "sha256": "d4a2cbaea265a503426d0ebb3ea5316de42a8024fe4067bbe4f452eec1ae0ca4",
-        "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["mtk_np7"],
-        "tags": ["reason", "npu"],
-        "socLimitations": ["Dimensity 9300"],
-        "date": 1788889792,
-        "availableIn": ["modelscope", "huggingface"]
-      },
-      {
-        "name": "RWKV7-G1j 1.5B (Dimensity 9500)",
-        "modelSize": 1.5,
-        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/1.5b/mtk_np9/rwkv7-g1j-1.5b-20260831-ctx16384-mt6993-np9-sdk9.0.10-a16w8-prefill16-batch.rmpack",
-        "fileSize": 1951031296,
-        "sha256": "d6fba2f02ad0519ef14ff87ce3a87baf91980e74cb1b997122472673af5cddad",
-        "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["mtk_np9"],
-        "tags": ["reason", "npu", "batch"],
-        "socLimitations": ["Dimensity 9500"],
-        "date": 1788889792,
-        "availableIn": ["modelscope", "huggingface"]
-      },
-      {
-        "name": "RWKV7-G1j 1.5B",
-        "modelSize": 1.5,
-        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/1.5b/llamacpp/rwkv7-g1j-1.5b-20260831-ctx16384-Q6_K.gguf",
-        "fileSize": 1336082496,
-        "sha256": "4d013db894fd8aafbf313a8dc1350b892dba638e866a8c8a09a0de82b585c11f",
-        "quantization": "Q6_K",
-        "platforms": ["windows", "android", "macos", "ios", "linux"],
-        "backends": ["llamacpp"],
-        "tags": ["reason", "gpu", "batch"],
-        "date": 1788889792,
-        "availableIn": ["modelscope", "huggingface"]
-      },
-      {
-        "name": "RWKV7-G1j 1.5B (WebRWKV)",
-        "modelSize": 1.5,
-        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/1.5b/webrwkv/rwkv7-g1j-1.5b-20260831-ctx16384-nf4.prefab",
-        "fileSize": 1281449945,
-        "sha256": "cbd81789b0add124e56129d08a78fe8637df1c6667f3f7084d6522ed52b0ffe5",
-        "quantization": "NF4",
-        "platforms": ["ios", "macos", "windows"],
-        "backends": ["webRwkv"],
-        "tags": ["reason", "batch"],
-        "date": 1788889792,
-        "availableIn": ["modelscope", "huggingface"]
-      },
-      {
-        "name": "RWKV7-G1j 1.5B (CoreML)",
-        "modelSize": 1.5,
-        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/1.5b/coreml/rwkv7-g1j-1.5b-20260831-ctx16384-c1-coreml-direct-int4lut6mix-attout-lut6-wkvstate.zip",
-        "fileSize": 876774188,
-        "sha256": "221232c51a716cc73cfcb1be860b9b2f6729a1cb03ad8eebd3719e52f700bda9",
-        "quantization": "W4",
-        "platforms": ["macos", "ios"],
-        "backends": ["coreml"],
-        "tags": ["reason", "coreml"],
-        "date": 1788889792,
-        "availableIn": ["modelscope", "huggingface"]
-      },
-      {
-        "name": "RWKV7-G1j 1.5B (MLX)",
-        "modelSize": 1.5,
-        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/1.5b/mlx/rwkv7-g1j-1.5b-20260831-ctx16384-mlx-int6.zip",
-        "fileSize": 1272938599,
-        "sha256": "72a49ed27c63d7b013a655b294ac41d5d78906ea4c91d0181b06b3d0a49e2325",
-        "quantization": "W6",
-        "platforms": ["macos", "ios"],
-        "backends": ["mlx"],
-        "tags": ["reason", "mlx", "gpu", "batch"],
-        "date": 1788889792,
-        "availableIn": ["modelscope", "huggingface"]
-      },
-      {
-        "name": "RWKV7-G1j 1.5B (Palm CPU, W4)",
-        "modelSize": 1.5,
-        "quantization": "W4",
-        "platforms": [
-          "android",
-          "windows",
-          "linux",
-          "macos",
-          "ios"
-        ],
-        "backends": [
-          "palm"
-        ],
-        "tags": [
-          "reason",
-          "cpu"
-        ],
-        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/1.5b/palm/rwkv7-g1j-1.5b-20260831-ctx16384-w4mixg128-bg128-r20260910-ctx256.mollm",
-        "fileSize": 1106001924,
-        "sha256": "5f5098e57ac18004d449c93b086d72559292d533e98308b86fb769308e898939",
-        "availableIn": [
-          "modelscope",
-          "huggingface"
-        ],
-        "date": 1789011501
-      },
-      {
-        "name": "RWKV7-G1j 2.9B (888)",
-        "modelSize": 2.9,
-        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/2.9b/qnn/rwkv7-g1j-2.9b-20260831-ctx16384-a16w4-lpbq-b32-888.rmpack",
-        "fileSize": 2083532800,
-        "sha256": "f4efbdfa7095bd71def04a0e2ae01f1f56665eb7e50a7b25a58950f65f957ca0",
-        "quantization": "W4",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["reason", "npu"],
-        "socLimitations": ["888"],
-        "date": 1788889792,
-        "availableIn": ["modelscope", "huggingface"]
-      },
-      {
-        "name": "RWKV7-G1j 2.9B (8 Elite)",
-        "modelSize": 2.9,
-        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/2.9b/qnn/rwkv7-g1j-2.9b-20260831-ctx16384-a16w4-lpbq-b32-8elite-batch.rmpack",
-        "fileSize": 2179141632,
-        "sha256": "a388bb60fa9a1fe9c18ed98ac1e443d87fdf2065c2b8cd1acde7f67f75a7594a",
-        "quantization": "W4",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["reason", "npu", "batch"],
-        "socLimitations": ["8 Elite"],
-        "date": 1788889792,
-        "availableIn": ["modelscope", "huggingface"]
-      },
-      {
-        "name": "RWKV7-G1j 2.9B (8 Elite Gen5)",
-        "modelSize": 2.9,
-        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/2.9b/qnn/rwkv7-g1j-2.9b-20260831-ctx16384-a16w4-lpbq-b32-8elitegen5-batch.rmpack",
-        "fileSize": 2173833216,
-        "sha256": "3bd07617794ddf856f947ab5fcc334ac5b136a6c630b67a659c68128e8d75a9f",
-        "quantization": "W4",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["reason", "npu", "batch"],
-        "socLimitations": ["8 Elite Gen5"],
-        "date": 1788889792,
-        "availableIn": ["modelscope", "huggingface"]
-      },
-      {
-        "name": "RWKV7-G1j 2.9B (8 Gen 2)",
-        "modelSize": 2.9,
-        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/2.9b/qnn/rwkv7-g1j-2.9b-20260831-ctx16384-a16w4-lpbq-b32-8gen2-batch.rmpack",
-        "fileSize": 2124263424,
-        "sha256": "b40ace3e38e53d5dfbcca17d53b520039dddf223b03249701e0c227875565b0f",
-        "quantization": "W4",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["reason", "npu", "batch"],
-        "socLimitations": ["8 Gen 2"],
-        "date": 1788889792,
-        "availableIn": ["modelscope", "huggingface"]
-      },
-      {
-        "name": "RWKV7-G1j 2.9B (8 Gen 3)",
-        "modelSize": 2.9,
-        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/2.9b/qnn/rwkv7-g1j-2.9b-20260831-ctx16384-a16w4-lpbq-b32-8gen3-batch-head-repair-candidate.rmpack",
-        "fileSize": 2175332352,
-        "sha256": "65a26f52ad7a06a22d1214f6b828fe0a4792df6a1df4835c517eed2c5796f98b",
-        "quantization": "W4",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["reason", "npu", "batch"],
-        "socLimitations": ["8 Gen 3"],
-        "date": 1788889792,
-        "availableIn": ["modelscope", "huggingface"]
-      },
-      {
-        "name": "RWKV7-G1j 2.9B (8 Gen 5)",
-        "modelSize": 2.9,
-        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/2.9b/qnn/rwkv7-g1j-2.9b-20260831-ctx16384-a16w4-lpbq-b32-8gen5-batch.rmpack",
-        "fileSize": 2179522560,
-        "sha256": "8210a422a1f340e72485112bc87c13d1c0b022c9b711ffbfa5162e827bd3f328",
-        "quantization": "W4",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["reason", "npu", "batch"],
-        "socLimitations": ["8 Gen 5"],
-        "date": 1788889792,
-        "availableIn": ["modelscope", "huggingface"]
-      },
-      {
-        "name": "RWKV7-G1j 2.9B (8+ Gen 1)",
-        "modelSize": 2.9,
-        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/2.9b/qnn/rwkv7-g1j-2.9b-20260831-ctx16384-a16w4-lpbq-b32-8plusgen1.rmpack",
-        "fileSize": 2080321536,
-        "sha256": "110da13cf7fd900d81136715b175439756c394d243eb862cb7fbf8166c9e8b53",
-        "quantization": "W4",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["reason", "npu"],
-        "socLimitations": ["8+ Gen 1"],
-        "date": 1788889792,
-        "availableIn": ["modelscope", "huggingface"]
-      },
-      {
-        "name": "RWKV7-G1j 2.9B (8s Gen 3)",
-        "modelSize": 2.9,
-        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/2.9b/qnn/rwkv7-g1j-2.9b-20260831-ctx16384-a16w4-lpbq-b32-8sgen3-batch.rmpack",
-        "fileSize": 2175193088,
-        "sha256": "90c08c561753f5af700eb80479876621fb6a9a6fd3ef28e9475a2add1ee72597",
-        "quantization": "W4",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["reason", "npu", "batch"],
-        "socLimitations": ["8s Gen 3"],
-        "date": 1788889792,
-        "availableIn": ["modelscope", "huggingface"]
-      },
-      {
-        "name": "RWKV7-G1j 2.9B (7+ Gen 3)",
-        "modelSize": 2.9,
-        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/2.9b/qnn/rwkv7-g1j-2.9b-20260831-ctx16384-a16w4-lpbq-b32-8sgen3-batch.rmpack",
-        "fileSize": 2175193088,
-        "sha256": "90c08c561753f5af700eb80479876621fb6a9a6fd3ef28e9475a2add1ee72597",
-        "quantization": "W4",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["reason", "npu", "batch"],
-        "socLimitations": ["7+ Gen 3"],
-        "date": 1788889792,
-        "availableIn": ["modelscope", "huggingface"]
-      },
-      {
-        "name": "RWKV7-G1j 2.9B (X2 Elite)",
-        "modelSize": 2.9,
-        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/2.9b/qnn/rwkv7-g1j-2.9b-20260831-ctx16384-a16w4-lpbq-b32-x2elite-nocustomop-batch.rmpack",
-        "fileSize": 2308812800,
-        "sha256": "eb16b49c7764348fa6cda9cf6620caa70625445306dc80142c72a02fd4becaab",
-        "quantization": "W4",
-        "platforms": ["windows"],
-        "backends": ["qnn"],
-        "tags": ["reason", "npu", "batch"],
-        "socLimitations": ["X2 Elite Extreme", "X2 Elite", "X2 Plus"],
-        "date": 1788889792,
-        "availableIn": ["modelscope", "huggingface"]
-      },
-      {
-        "name": "RWKV7-G1j 2.9B (X Elite)",
-        "modelSize": 2.9,
-        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/2.9b/qnn/rwkv7-g1j-2.9b-20260831-ctx16384-a16w4-lpbq-b32-xelite-nocustomop-batch.rmpack",
-        "fileSize": 2292293632,
-        "sha256": "2f47689c2c47da3bfd257b28bca89c115a0e1c8eaa8da2a3e591bdc77b62cf27",
-        "quantization": "W4",
-        "platforms": ["windows"],
-        "backends": ["qnn"],
-        "tags": ["reason", "npu", "batch"],
-        "socLimitations": ["X Elite", "X Plus", "X1"],
-        "date": 1788889792,
-        "availableIn": ["modelscope", "huggingface"]
-      },
-      {
-        "name": "RWKV7-G1j 2.9B (Dimensity 9500)",
-        "modelSize": 2.9,
-        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/2.9b/mtk_np9/rwkv7-g1j-2.9b-20260831-ctx16384-mt6993-np9-sdk9.0.10-a16w4-vsq32t8-prefill16-batch.rmpack",
-        "fileSize": 2567622656,
-        "sha256": "a72478c40c617990b50956a0a973b71e0e74eacfbadb9c84b054d1e9d9b1db7d",
-        "quantization": "W4",
-        "platforms": ["android"],
-        "backends": ["mtk_np9"],
-        "tags": ["reason", "npu", "batch"],
-        "socLimitations": ["Dimensity 9500"],
-        "date": 1788889792,
-        "availableIn": ["modelscope", "huggingface"]
-      },
-      {
-        "name": "RWKV7-G1j 2.9B",
-        "modelSize": 2.9,
-        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/2.9b/llamacpp/rwkv7-g1j-2.9b-20260831-ctx16384-Q4_K_M.gguf",
-        "fileSize": 1919047552,
-        "sha256": "59a9888822d6691caaaaf174faaf9884ca88ee56db42d18e5300ed93dc0e8e8d",
-        "quantization": "Q4_K_M",
-        "platforms": ["windows", "android", "macos", "ios", "linux"],
-        "backends": ["llamacpp"],
-        "tags": ["reason", "gpu", "batch"],
-        "date": 1788889792,
-        "availableIn": ["modelscope", "huggingface"]
-      },
-      {
-        "name": "RWKV7-G1j 2.9B (WebRWKV)",
-        "modelSize": 2.9,
-        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/2.9b/webrwkv/rwkv7-g1j-2.9b-20260831-ctx16384-nf4.prefab",
-        "fileSize": 2200282289,
-        "sha256": "e52b7d73ba2d9edae4e1c736b7da0152c406b523690cd642c49630f79b42160e",
-        "quantization": "NF4",
-        "platforms": ["ios", "macos", "windows"],
-        "backends": ["webRwkv"],
-        "tags": ["reason", "batch"],
-        "date": 1788889792,
-        "availableIn": ["modelscope", "huggingface"]
-      },
-      {
-        "name": "RWKV7-G1j 2.9B (CoreML)",
-        "modelSize": 2.9,
-        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/2.9b/coreml/rwkv7-g1j-2.9b-20260831-ctx16384-c2-coreml-direct-int4lut6mix-attout-lut6-wkvstate.zip",
-        "fileSize": 1645771418,
-        "sha256": "ca890ccc53e4bf9561dac571b9bffb62c34b26e56b0132f25cef948597e317a5",
-        "quantization": "W4",
-        "platforms": ["macos", "ios"],
-        "backends": ["coreml"],
-        "tags": ["reason", "coreml"],
-        "date": 1788889792,
-        "availableIn": ["modelscope", "huggingface"]
-      },
-      {
-        "name": "RWKV7-G1j 2.9B (MLX)",
-        "modelSize": 2.9,
-        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/2.9b/mlx/rwkv7-g1j-2.9b-20260831-ctx16384-mlx-int6.zip",
-        "fileSize": 2453883892,
-        "sha256": "c5387e36323749df17691db75e7d62323261d865f6a1bd661eeb3dabc9ac7bf7",
-        "quantization": "W6",
-        "platforms": ["macos", "ios"],
-        "backends": ["mlx"],
-        "tags": ["reason", "mlx", "gpu", "batch"],
-        "date": 1788889792,
-        "availableIn": ["modelscope", "huggingface"]
-      },
-      {
-        "name": "RWKV7-G1j 2.9B (Palm CPU, W4)",
-        "modelSize": 2.9,
-        "quantization": "W4",
-        "platforms": [
-          "android",
-          "windows",
-          "linux",
-          "macos",
-          "ios"
-        ],
-        "backends": [
-          "palm"
-        ],
-        "tags": [
-          "reason",
-          "cpu"
-        ],
-        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/2.9b/palm/rwkv7-g1j-2.9b-20260831-ctx16384-w4mixg128-bg128-r20260910-ctx256.mollm",
-        "fileSize": 1951288900,
-        "sha256": "2d6b7e07ca9339d4433581ab7cd7d12eb9c3a70c54de1219add7e15ab928ebb7",
-        "availableIn": [
-          "modelscope",
-          "huggingface"
-        ],
-        "date": 1789011718
-      },
-      {
-        "name": "RWKV7-G1j 7.2B (8 Gen 3)",
-        "modelSize": 7.2,
-        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/7.2b/qnn/rwkv7-g1j-7.2b-20260831-ctx16384-a16w4-lpbq-b32-8gen3.rmpack",
-        "fileSize": 4790767616,
-        "sha256": "206686b161b676f2875f1b9295017935193d885e1a082b41a24c3193feac491b",
-        "quantization": "W4",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["reason", "npu"],
-        "socLimitations": ["8 Gen 3"],
-        "date": 1788889792,
-        "availableIn": ["modelscope", "huggingface"]
-      },
-      {
-        "name": "RWKV7-G1j 7.2B (8s Gen 3)",
-        "modelSize": 7.2,
-        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/7.2b/qnn/rwkv7-g1j-7.2b-20260831-ctx16384-a16w4-lpbq-b32-8sgen3.rmpack",
-        "fileSize": 4792209408,
-        "sha256": "30caa4ec80105884c1a46624a5a2d329ef294f18a9d718eecefea280f8e51bd6",
-        "quantization": "W4",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["reason", "npu"],
-        "socLimitations": ["8s Gen 3"],
-        "date": 1788889792,
-        "availableIn": ["modelscope", "huggingface"]
-      },
-      {
-        "name": "RWKV7-G1j 7.2B (X2 Elite)",
-        "modelSize": 7.2,
-        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/7.2b/qnn/rwkv7-g1j-7.2b-20260831-ctx16384-a16w4-lpbq-b32-x2elite-nocustomop.rmpack",
-        "fileSize": 4887347200,
-        "sha256": "51e72e7ab1fdcee5b81b00b084878ed14fecf541e6c17c6155bfb96abf6935c9",
-        "quantization": "W4",
-        "platforms": ["windows"],
-        "backends": ["qnn"],
-        "tags": ["reason", "npu", "batch"],
-        "socLimitations": ["X2 Elite Extreme", "X2 Elite", "X2 Plus"],
-        "date": 1788889792,
-        "availableIn": ["modelscope", "huggingface"]
-      },
-      {
-        "name": "RWKV7-G1j 7.2B (X Elite)",
-        "modelSize": 7.2,
-        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/7.2b/qnn/rwkv7-g1j-7.2b-20260831-ctx16384-a16w4-lpbq-b32-xelite-nocustomop.rmpack",
-        "fileSize": 4867690496,
-        "sha256": "c0e3a4f359845915572803a5007c358353b4f8d8b170e53d2e31af44da6d286f",
-        "quantization": "W4",
-        "platforms": ["windows"],
-        "backends": ["qnn"],
-        "tags": ["reason", "npu", "batch"],
-        "socLimitations": ["X Elite", "X Plus", "X1"],
-        "date": 1788889792,
-        "availableIn": ["modelscope", "huggingface"]
-      },
-      {
-        "name": "RWKV7-G1j 7.2B",
-        "modelSize": 7.2,
-        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/7.2b/llamacpp/rwkv7-g1j-7.2b-20260831-ctx16384-Q4_K_M.gguf",
-        "fileSize": 4579571584,
-        "sha256": "93821cf16ea7b8a8bfc00326a7b1d57eace5faf30c2712db8028bab869666fa1",
-        "quantization": "Q4_K_M",
-        "platforms": ["windows", "android", "macos", "ios", "linux"],
-        "backends": ["llamacpp"],
-        "tags": ["reason", "gpu", "batch"],
-        "date": 1788889792,
-        "availableIn": ["modelscope", "huggingface"]
-      },
-      {
-        "name": "RWKV7-G1j 7.2B (WebRWKV)",
-        "modelSize": 7.2,
-        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/7.2b/webrwkv/rwkv7-g1j-7.2b-20260831-ctx16384-nf4.prefab",
-        "fileSize": 4938093745,
-        "sha256": "e5018cb541832a61c471b7d37f3956a969384c7f7a1a66d353e5c74669df1679",
-        "quantization": "NF4",
-        "platforms": ["macos", "ios", "windows"],
-        "backends": ["webRwkv"],
-        "tags": ["reason", "batch"],
-        "date": 1788889792,
-        "availableIn": ["modelscope", "huggingface"]
-      },
-      {
-        "name": "RWKV7-G1j 7.2B (CoreML)",
-        "modelSize": 7.2,
-        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/7.2b/coreml/rwkv7-g1j-7.2b-20260831-ctx16384-c2-coreml-direct-int4lut6mix-attout-lut6-wkvstate-decode-cpugpu.zip",
-        "fileSize": 3232903944,
-        "sha256": "f48184f540315d98cf468671a81c56f8c3db8acba337d3774a6eabdda319c7f8",
-        "quantization": "W4",
-        "platforms": ["macos"],
-        "backends": ["coreml"],
-        "tags": ["reason", "coreml"],
-        "date": 1788889792,
-        "availableIn": ["modelscope", "huggingface"]
-      },
-      {
-        "name": "RWKV7-G1j 7.2B (MLX)",
-        "modelSize": 7.2,
-        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/7.2b/mlx/rwkv7-g1j-7.2b-20260831-ctx16384-mlx-int6.zip",
-        "fileSize": 6018172327,
-        "sha256": "6a7cd08c8be433ec026efb4b396f3f6a4b7d57e984dde012e3149571719e2819",
-        "quantization": "W6",
-        "platforms": ["macos", "ios"],
-        "backends": ["mlx"],
-        "tags": ["reason", "mlx", "gpu", "batch"],
-        "date": 1788889792,
-        "availableIn": ["modelscope", "huggingface"]
-      },
-      {
-        "name": "RWKV7-G1j 13.3B",
-        "modelSize": 13.3,
-        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/13.3b/llamacpp/rwkv7-g1j-13.3b-20260831-ctx16384-Q4_K_M.gguf",
-        "fileSize": 8457371552,
-        "sha256": "b5dfc1a30756b506429ab3f02c2ad0138a770f6f91225e5836f23a4a5fc8d00f",
-        "quantization": "Q4_K_M",
-        "platforms": ["windows", "android", "macos", "linux"],
-        "backends": ["llamacpp"],
-        "tags": ["reason", "gpu", "batch"],
-        "date": 1788889792,
-        "availableIn": ["modelscope", "huggingface"]
-      },
-      {
-        "name": "RWKV7-G1j 13.3B (WebRWKV)",
-        "modelSize": 13.3,
-        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/13.3b/webrwkv/rwkv7-g1j-13.3b-20260831-ctx16384-nf4.prefab",
-        "fileSize": 8504144960,
-        "sha256": "b20fcec8847d928405634ba37cbae3a912ed6a80c55b22765e877fc3c503e625",
-        "quantization": "NF4",
-        "platforms": ["macos", "windows"],
-        "backends": ["webRwkv"],
-        "tags": ["reason", "batch"],
-        "date": 1788889792,
-        "availableIn": ["modelscope", "huggingface"]
-      },
-      {
-        "name": "RWKV7-G1j 13.3B (MLX)",
-        "modelSize": 13.3,
-        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/13.3b/mlx/rwkv7-g1j-13.3b-20260831-ctx16384-mlx-int6.zip",
-        "fileSize": 10911470145,
-        "sha256": "82ac3fecaa2cefd8c53ea812d46b8d1a06564323285f4b1cc34c31ba2b6a7a20",
-        "quantization": "W6",
-        "platforms": ["macos"],
-        "backends": ["mlx"],
-        "tags": ["reason", "mlx", "gpu", "batch"],
-        "date": 1788889792,
-        "availableIn": ["modelscope", "huggingface"]
-      },
-      {
-        "name": "RWKV7-G1i 13.3B (CoreML Canary)",
-        "modelSize": 13.3,
-        "url": "https://modelscope.cn/models/HaloWang1991/rwkv-weights-tmp/resolve/52153e5cadc81ffb91044e01fd4583eca55454d9/artifacts/rwkv7/chat/13.3b/coreml/rwkv7-g1i-13.3b-20260805-ctx16384-coreml-int4-wkvstate.zip",
-        "fileSize": 7444106915,
-        "sha256": "e5780cb44e3896079392132caf2ed768d106b0e6506ef893039998870ca8b2eb",
-        "quantization": "W4",
-        "platforms": ["macos"],
-        "backends": ["coreml"],
-        "tags": ["reason", "coreml"],
-        "availableIn": ["modelscope"],
-        "isDebug": true,
-        "date": 1787285805
-      },
-      {
-        "name": "RWKV7-G1d 0.1B",
-        "modelSize": 0.1,
-        "url": "mollysama/rwkv-mobile-models/resolve/main/gguf/rwkv7-g1d-0.1b-20260129-ctx8192-q8_0.gguf",
-        "fileSize": 212372928,
-        "quantization": "Q8_0",
-        "platforms": ["macos", "linux", "android", "windows"],
-        "backends": ["llamacpp"],
-        "tags": ["reason", "gpu", "batch"],
-        "date": 1769846091
-      },
-      {
         "name": "RWKV7-G1d 0.4B",
         "modelSize": 0.4,
         "url": "mollysama/rwkv-mobile-models/resolve/main/gguf/rwkv7-g1d-0.4b-20260210-ctx8192-q8_0.gguf",
         "fileSize": 501498016,
         "quantization": "Q8_0",
-        "platforms": ["macos", "linux", "android", "windows"],
-        "backends": ["llamacpp"],
-        "tags": ["reason", "gpu", "batch"],
+        "platforms": [
+          "macos",
+          "linux",
+          "android",
+          "windows"
+        ],
+        "backends": [
+          "llamacpp"
+        ],
+        "tags": [
+          "reason",
+          "gpu",
+          "batch"
+        ],
         "date": 1770699426
-      },
-      {
-        "name": "RWKV7-G1 1.5B Neko",
-        "modelSize": 1.5,
-        "url": "mollysama/rwkv-mobile-models/resolve/main/gguf/rwkv7-g1-1.5b-Lonely-Neko-Q6_K.gguf",
-        "updatedAt": "250502",
-        "fileSize": 1336081344,
-        "quantization": "Q6_K",
-        "platforms": ["macos", "linux", "android", "windows"],
-        "backends": ["llamacpp"],
-        "tags": ["reason", "gpu", "batch"],
-        "date": 1747374843
-      },
-      {
-        "name": "RWKV7-G1d 0.1B (WebRWKV)",
-        "modelSize": 0.1,
-        "url": "mollysama/rwkv-mobile-models/resolve/main/WebRWKV/rwkv7-g1d-0.1b-20260129-ctx8192.st",
-        "fileSize": 382205264,
-        "quantization": "FP16",
-        "platforms": ["ios", "macos", "web", "windows"],
-        "backends": ["webRwkv"],
-        "unsupportedSocBrand": ["snapdragon"],
-        "tags": ["reason", "batch"],
-        "date": 1769846040
       },
       {
         "name": "RWKV7-G1d 0.4B (WebRWKV)",
@@ -739,70 +32,23 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/WebRWKV/rwkv7-g1d-0.4b-20260210-ctx8192-int8.prefab",
         "fileSize": 621465077,
         "quantization": "W8",
-        "platforms": ["ios", "macos", "web", "windows"],
-        "backends": ["webRwkv"],
-        "unsupportedSocBrand": ["snapdragon"],
-        "tags": ["reason", "batch"],
+        "platforms": [
+          "ios",
+          "macos",
+          "web",
+          "windows"
+        ],
+        "backends": [
+          "webRwkv"
+        ],
+        "unsupportedSocBrand": [
+          "snapdragon"
+        ],
+        "tags": [
+          "reason",
+          "batch"
+        ],
         "date": 1770703355
-      },
-      {
-        "name": "RWKV7-G1h 1.5B (WebRWKV)",
-        "modelSize": 1.5,
-        "url": "mollysama/rwkv-mobile-models/resolve/main/WebRWKV/rwkv7-g1h-1.5b-20260710-ctx10240-nf4.prefab",
-        "fileSize": 1281449945,
-        "quantization": "NF4",
-        "platforms": ["web"],
-        "backends": ["webRwkv"],
-        "unsupportedSocBrand": ["snapdragon"],
-        "tags": ["reason", "batch"],
-        "date": 1783838153
-      },
-      {
-        "name": "RWKV7-G1h 2.9B (WebRWKV)",
-        "modelSize": 2.9,
-        "url": "mollysama/rwkv-mobile-models/resolve/main/WebRWKV/rwkv7-g1h-2.9b-20260710-ctx10240-nf4.prefab",
-        "fileSize": 2200282289,
-        "quantization": "NF4",
-        "platforms": ["web"],
-        "backends": ["webRwkv"],
-        "unsupportedSocBrand": ["snapdragon"],
-        "tags": ["reason", "batch"],
-        "date": 1783841506
-      },
-      {
-        "name": "RWKV7-G1h 7.2B (WebRWKV)",
-        "modelSize": 7.2,
-        "url": "mollysama/rwkv-mobile-models/resolve/main/WebRWKV/rwkv7-g1h-7.2b-20260710-ctx10240-nf4.prefab",
-        "fileSize": 4938093745,
-        "quantization": "NF4",
-        "platforms": ["web"],
-        "backends": ["webRwkv"],
-        "unsupportedSocBrand": ["snapdragon"],
-        "tags": ["reason", "batch"],
-        "date": 1783852524
-      },
-      {
-        "name": "RWKV7-G1h 13.3B (WebRWKV)",
-        "modelSize": 13.3,
-        "url": "mollysama/rwkv-mobile-models/resolve/main/WebRWKV/rwkv7-g1h-13.3b-20260710-ctx10240-nf4.prefab",
-        "fileSize": 8504144960,
-        "quantization": "NF4",
-        "platforms": ["web"],
-        "backends": ["webRwkv"],
-        "unsupportedSocBrand": ["snapdragon"],
-        "tags": ["reason", "batch"],
-        "date": 1783867837
-      },
-      {
-        "name": "RWKV7-G1d 0.1B (MLX)",
-        "modelSize": 0.1,
-        "url": "mollysama/rwkv-mobile-models/resolve/main/mlx/rwkv7-0.1B-g1d-20260129-ctx8192-mlx-8bit.zip",
-        "fileSize": 181405705,
-        "quantization": "W8",
-        "platforms": ["macos", "ios"],
-        "backends": ["mlx"],
-        "tags": ["reason", "mlx", "gpu", "batch"],
-        "date": 1770801719
       },
       {
         "name": "RWKV7-G1d 0.4B (MLX)",
@@ -810,21 +56,20 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/mlx/rwkv7-0.4B-g1d-20260210-ctx8192-mlx-8bit.zip",
         "fileSize": 453509054,
         "quantization": "W8",
-        "platforms": ["macos", "ios"],
-        "backends": ["mlx"],
-        "tags": ["reason", "mlx", "gpu", "batch"],
+        "platforms": [
+          "macos",
+          "ios"
+        ],
+        "backends": [
+          "mlx"
+        ],
+        "tags": [
+          "reason",
+          "mlx",
+          "gpu",
+          "batch"
+        ],
         "date": 1770801692
-      },
-      {
-        "name": "RWKV7-G1d 0.1B (CoreML)",
-        "modelSize": 0.1,
-        "url": "mollysama/rwkv-mobile-models/resolve/main/coreml/rwkv7-g1d-0.1b-20260129-ctx8192-coreml-int8-wkvstate.zip",
-        "fileSize": 243479219,
-        "quantization": "W8",
-        "platforms": ["ios", "macos"],
-        "backends": ["coreml"],
-        "tags": ["reason", "coreml"],
-        "date": 1777209436
       },
       {
         "name": "RWKV7-G1d 0.4B (CoreML)",
@@ -832,23 +77,18 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/coreml/rwkv7-g1d-0.4b-20260210-ctx8192-coreml-int8-wkvstate.zip",
         "fileSize": 522109232,
         "quantization": "W8",
-        "platforms": ["ios", "macos"],
-        "backends": ["coreml"],
-        "tags": ["reason", "coreml"],
+        "platforms": [
+          "ios",
+          "macos"
+        ],
+        "backends": [
+          "coreml"
+        ],
+        "tags": [
+          "reason",
+          "coreml"
+        ],
         "date": 1777210348
-      },
-      {
-        "name": "RWKV7-G1 1.5B Neko (WebRWKV)",
-        "modelSize": 1.5,
-        "url": "mollysama/rwkv-mobile-models/resolve/main/WebRWKV/rwkv7-g1-1.5b-Lonely-Neko-nf4.prefab",
-        "updatedAt": "250502",
-        "fileSize": 1355373866,
-        "quantization": "NF4",
-        "platforms": ["ios", "macos", "web", "windows"],
-        "backends": ["webRwkv"],
-        "unsupportedSocBrand": ["snapdragon"],
-        "tags": ["reason", "batch"],
-        "date": 1747375158
       },
       {
         "name": "RWKV7-G1d 0.4B Translate (WebRWKV)",
@@ -856,10 +96,21 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/WebRWKV/RWKV_v7_G1d_0.4B_Translate_ctx4096_20260607-int8.prefab",
         "fileSize": 609275551,
         "quantization": "W8",
-        "platforms": ["ios", "macos", "web", "windows"],
-        "backends": ["webRwkv"],
-        "unsupportedSocBrand": ["snapdragon"],
-        "tags": ["translate"],
+        "platforms": [
+          "ios",
+          "macos",
+          "web",
+          "windows"
+        ],
+        "backends": [
+          "webRwkv"
+        ],
+        "unsupportedSocBrand": [
+          "snapdragon"
+        ],
+        "tags": [
+          "translate"
+        ],
         "date": 1780896034
       },
       {
@@ -868,9 +119,21 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/gguf/RWKV_v7_G1d_0.4B_Translate_ctx4096_20260607-Q8_0.gguf",
         "fileSize": 501498208,
         "quantization": "Q8_0",
-        "platforms": ["macos", "linux", "android", "ios", "windows"],
-        "backends": ["llamacpp"],
-        "tags": ["gpu", "translate", "batch"],
+        "platforms": [
+          "macos",
+          "linux",
+          "android",
+          "ios",
+          "windows"
+        ],
+        "backends": [
+          "llamacpp"
+        ],
+        "tags": [
+          "gpu",
+          "translate",
+          "batch"
+        ],
         "date": 1780894161
       },
       {
@@ -879,10 +142,19 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/qnn/2.42-260118/RWKV_v7_G1d_0.4B_Translate_ctx4096_20260607-a16w8-8elite-batch.rmpack",
         "fileSize": 589787136,
         "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["npu", "translate"],
-        "socLimitations": ["8 Elite"],
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "npu",
+          "translate"
+        ],
+        "socLimitations": [
+          "8 Elite"
+        ],
         "date": 1780902464
       },
       {
@@ -891,10 +163,21 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/qnn/2.42-260118/RWKV_v7_G1d_0.4B_Translate_ctx4096_20260607-a16w8-xelite-nocustomop-batch.rmpack",
         "fileSize": 681480192,
         "quantization": "W8",
-        "platforms": ["windows"],
-        "backends": ["qnn"],
-        "tags": ["npu", "translate"],
-        "socLimitations": ["X Elite", "X Plus", "X1"],
+        "platforms": [
+          "windows"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "npu",
+          "translate"
+        ],
+        "socLimitations": [
+          "X Elite",
+          "X Plus",
+          "X1"
+        ],
         "date": 1780901521
       },
       {
@@ -903,10 +186,21 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/qnn/2.42-260118/RWKV_v7_G1d_0.4B_Translate_ctx4096_20260607-a16w8-x2elite-nocustomop-batch.rmpack",
         "fileSize": 695169024,
         "quantization": "W8",
-        "platforms": ["windows"],
-        "backends": ["qnn"],
-        "tags": ["npu", "translate"],
-        "socLimitations": ["X2 Elite Extreme", "X2 Elite", "X2 Plus"],
+        "platforms": [
+          "windows"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "npu",
+          "translate"
+        ],
+        "socLimitations": [
+          "X2 Elite Extreme",
+          "X2 Elite",
+          "X2 Plus"
+        ],
         "date": 1780902766
       },
       {
@@ -915,10 +209,20 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/qnn/2.42-260118/RWKV_v7_G1d_0.4B_Translate_ctx4096_20260607-a16w8-8elitegen5-batch.rmpack",
         "fileSize": 598466560,
         "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["npu", "translate", "batch"],
-        "socLimitations": ["8 Elite Gen5"],
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "npu",
+          "translate",
+          "batch"
+        ],
+        "socLimitations": [
+          "8 Elite Gen5"
+        ],
         "date": 1780903001
       },
       {
@@ -927,10 +231,20 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/qnn/2.42-260118/RWKV_v7_G1d_0.4B_Translate_ctx4096_20260607-a16w8-8gen5-batch.rmpack",
         "fileSize": 589692928,
         "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["npu", "translate", "batch"],
-        "socLimitations": ["8 Gen 5"],
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "npu",
+          "translate",
+          "batch"
+        ],
+        "socLimitations": [
+          "8 Gen 5"
+        ],
         "date": 1780902709
       },
       {
@@ -939,10 +253,20 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/qnn/2.42-260118/RWKV_v7_G1d_0.4B_Translate_ctx4096_20260607-a16w8-8gen2-batch.rmpack",
         "fileSize": 597835776,
         "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["npu", "translate", "batch"],
-        "socLimitations": ["8 Gen 2"],
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "npu",
+          "translate",
+          "batch"
+        ],
+        "socLimitations": [
+          "8 Gen 2"
+        ],
         "date": 1780902403
       },
       {
@@ -951,10 +275,20 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/qnn/2.42-260118/RWKV_v7_G1d_0.4B_Translate_ctx4096_20260607-a16w8-8gen3-batch.rmpack",
         "fileSize": 597786624,
         "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["npu", "translate", "batch"],
-        "socLimitations": ["8 Gen 3"],
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "npu",
+          "translate",
+          "batch"
+        ],
+        "socLimitations": [
+          "8 Gen 3"
+        ],
         "date": 1780902492
       },
       {
@@ -963,10 +297,21 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/qnn/2.42-260118/RWKV_v7_G1d_0.4B_Translate_ctx4096_20260607-a16w8-8sgen3-batch.rmpack",
         "fileSize": 598724608,
         "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["npu", "translate", "batch"],
-        "socLimitations": ["8s Gen 3", "7+ Gen 3"],
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "npu",
+          "translate",
+          "batch"
+        ],
+        "socLimitations": [
+          "8s Gen 3",
+          "7+ Gen 3"
+        ],
         "date": 1780902443
       },
       {
@@ -975,154 +320,21 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/mtk_np9/260621/RWKV_v7_G1d_0.4B_Translate_ctx4096_20260607-MT6993-static-asym-a16w8-sumconvtree-fusev1-splitffnv4.rmpack",
         "fileSize": 714776576,
         "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["mtk_np9"],
-        "tags": ["npu", "translate", "batch"],
-        "socLimitations": ["Dimensity 9500"],
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "mtk_np9"
+        ],
+        "tags": [
+          "npu",
+          "translate",
+          "batch"
+        ],
+        "socLimitations": [
+          "Dimensity 9500"
+        ],
         "date": 1783520194
-      },
-      {
-        "name": "RWKV7-G1c 1.5B Translate (WebRWKV)",
-        "modelSize": 1.5,
-        "url": "mollysama/rwkv-mobile-models/resolve/main/WebRWKV/RWKV_v7_G1c_1.5B_Translate_ctx4096_20260118-nf4.prefab",
-        "fileSize": 1355373863,
-        "quantization": "NF4",
-        "platforms": ["ios", "macos", "web", "windows"],
-        "backends": ["webRwkv"],
-        "unsupportedSocBrand": ["snapdragon"],
-        "tags": ["translate"],
-        "date": 1768809217
-      },
-      {
-        "name": "RWKV7-G1c 1.5B Translate",
-        "modelSize": 1.5,
-        "url": "mollysama/rwkv-mobile-models/resolve/main/gguf/RWKV_v7_G1c_1.5B_Translate_ctx4096_20260118-q4_k_m.gguf",
-        "fileSize": 990052736,
-        "quantization": "Q4_K_M",
-        "platforms": ["macos", "linux", "android", "ios", "windows"],
-        "backends": ["llamacpp"],
-        "tags": ["gpu", "translate", "batch"],
-        "date": 1768876099
-      },
-      {
-        "name": "RWKV7-G1c 1.5B Translate",
-        "modelSize": 1.5,
-        "url": "mollysama/rwkv-mobile-models/resolve/main/qnn/2.42-260118/RWKV_v7_G1c_1.5B_Translate_ctx4096_20260118-a16w8-8elite-batch.rmpack",
-        "fileSize": 1785155584,
-        "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["npu", "translate"],
-        "socLimitations": ["8 Elite"],
-        "date": 1768801333
-      },
-      {
-        "name": "RWKV7-G1c 1.5B Translate",
-        "modelSize": 1.5,
-        "url": "mollysama/rwkv-mobile-models/resolve/main/qnn/2.42-260118/RWKV_v7_G1c_1.5B_Translate_ctx4096_20260118-a16w8-nocustomop-xelite-batch.rmpack",
-        "fileSize": 1909178368,
-        "quantization": "W8",
-        "platforms": ["windows"],
-        "backends": ["qnn"],
-        "tags": ["npu", "translate"],
-        "socLimitations": ["X Elite", "X Plus", "X1"],
-        "date": 1770118629
-      },
-      {
-        "name": "RWKV7-G1c 1.5B Translate (X2 Elite)",
-        "modelSize": 1.5,
-        "url": "mollysama/rwkv-mobile-models/resolve/main/qnn/2.42-260118/RWKV_v7_G1c_1.5B_Translate_ctx4096_20260118-a16w8-nocustomop-x2elite-batch.rmpack",
-        "fileSize": 1941909504,
-        "quantization": "W8",
-        "platforms": ["windows"],
-        "backends": ["qnn"],
-        "tags": ["npu", "translate"],
-        "socLimitations": ["X2 Elite Extreme", "X2 Elite", "X2 Plus"],
-        "date": 1777766968
-      },
-      {
-        "name": "RWKV7-G1c 1.5B Translate",
-        "modelSize": 1.5,
-        "url": "mollysama/rwkv-mobile-models/resolve/main/qnn/2.42-260118/RWKV_v7_G1c_1.5B_Translate_ctx4096_20260118-a16w8-8elitegen5-batch.rmpack",
-        "fileSize": 1802899456,
-        "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["npu", "translate", "batch"],
-        "socLimitations": ["8 Elite Gen5"],
-        "date": 1768801358
-      },
-      {
-        "name": "RWKV7-G1c 1.5B Translate",
-        "modelSize": 1.5,
-        "url": "mollysama/rwkv-mobile-models/resolve/main/qnn/2.42-260118/RWKV_v7_G1c_1.5B_Translate_ctx4096_20260118-a16w8-8gen5-batch.rmpack",
-        "fileSize": 1781542912,
-        "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["npu", "translate", "batch"],
-        "socLimitations": ["8 Gen 5"],
-        "date": 1774395729
-      },
-      {
-        "name": "RWKV7-G1c 1.5B Translate",
-        "modelSize": 1.5,
-        "url": "mollysama/rwkv-mobile-models/resolve/main/qnn/2.42-260118/RWKV_v7_G1c_1.5B_Translate_ctx4096_20260118-a16w8-8gen2-batch.rmpack",
-        "fileSize": 1740505088,
-        "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["npu", "translate", "batch"],
-        "socLimitations": ["8 Gen 2"],
-        "date": 1768801305
-      },
-      {
-        "name": "RWKV7-G1c 1.5B Translate",
-        "modelSize": 1.5,
-        "url": "mollysama/rwkv-mobile-models/resolve/main/qnn/2.42-260118/RWKV_v7_G1c_1.5B_Translate_ctx4096_20260118-a16w8-8gen3-batch.rmpack",
-        "fileSize": 1790980096,
-        "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["npu", "translate", "batch"],
-        "socLimitations": ["8 Gen 3"],
-        "date": 1768802880
-      },
-      {
-        "name": "RWKV7-G1c 1.5B Translate",
-        "modelSize": 1.5,
-        "url": "mollysama/rwkv-mobile-models/resolve/main/qnn/2.42-260118/RWKV_v7_G1c_1.5B_Translate_ctx4096_20260118-a16w8-8sgen3-batch.rmpack",
-        "fileSize": 1789800448,
-        "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["npu", "translate", "batch"],
-        "socLimitations": ["8s Gen 3", "7+ Gen 3"],
-        "date": 1768802715
-      },
-      {
-        "name": "RWKV7-G1c 1.5B Translate",
-        "modelSize": 1.5,
-        "url": "mollysama/rwkv-mobile-models/resolve/main/mtk_np9/260621/RWKV_v7_G1c_1.5B_Translate_ctx4096_20260118-MT6993-static-asym-a16w8-sumconvtree-fusev1-splitffnv4.rmpack",
-        "fileSize": 1950085120,
-        "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["mtk_np9"],
-        "tags": ["npu", "translate", "batch"],
-        "socLimitations": ["Dimensity 9500"],
-        "date": 1783519972
-      },
-      {
-        "name": "RWKV7-G1d 0.1B (Dimensity 9300)",
-        "modelSize": 0.1,
-        "url": "mollysama/rwkv-mobile-models/resolve/main/mtk_np7/251218/rwkv7-g1d-0.1b-20260129-ctx8192-MT6989.rmpack",
-        "fileSize": 247525376,
-        "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["mtk_np7"],
-        "tags": ["reason", "npu"],
-        "socLimitations": ["Dimensity 9300"],
-        "date": 1770008580
       },
       {
         "name": "RWKV7-G1d 0.4B (Dimensity 9300)",
@@ -1130,23 +342,20 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/mtk_np7/251218/rwkv7-g1d-0.4b-20260210-ctx8192-MT6989.rmpack",
         "fileSize": 530042880,
         "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["mtk_np7"],
-        "tags": ["reason", "npu"],
-        "socLimitations": ["Dimensity 9300"],
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "mtk_np7"
+        ],
+        "tags": [
+          "reason",
+          "npu"
+        ],
+        "socLimitations": [
+          "Dimensity 9300"
+        ],
         "date": 1770707306
-      },
-      {
-        "name": "RWKV7-G1d 0.1B (Dimensity 9500)",
-        "modelSize": 0.1,
-        "url": "mollysama/rwkv-mobile-models/resolve/main/mtk_np9/260621/rwkv7-g1d-0.1b-20260129-ctx8192-MT6993-static-asym-a16w8-sumconvtree-fusev1-splitffnv4.rmpack",
-        "fileSize": 324059136,
-        "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["mtk_np9"],
-        "tags": ["reason", "npu", "batch"],
-        "socLimitations": ["Dimensity 9500"],
-        "date": 1783531411
       },
       {
         "name": "RWKV7-G1d 0.4B (Dimensity 9500)",
@@ -1154,253 +363,21 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/mtk_np9/260621/rwkv7-g1d-0.4b-20260210-ctx8192-MT6993-static-asym-a16w8-sumconvtree-fusev1-splitffnv4.rmpack",
         "fileSize": 714780672,
         "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["mtk_np9"],
-        "tags": ["reason", "npu", "batch"],
-        "socLimitations": ["Dimensity 9500"],
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "mtk_np9"
+        ],
+        "tags": [
+          "reason",
+          "npu",
+          "batch"
+        ],
+        "socLimitations": [
+          "Dimensity 9500"
+        ],
         "date": 1783531621
-      },
-      {
-        "name": "RWKV7-G1d 0.1B (8 Elite)",
-        "modelSize": 0.1,
-        "url": "mollysama/rwkv-mobile-models/resolve/main/qnn/2.42-260118/rwkv7-g1d-0.1b-20260129-ctx8192-a16w8-8elite-batch.rmpack",
-        "fileSize": 278597632,
-        "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["reason", "npu", "batch"],
-        "socLimitations": ["8 Elite"],
-        "date": 1770109220
-      },
-      {
-        "name": "RWKV7-G1d 0.1B (X Elite)",
-        "modelSize": 0.1,
-        "url": "mollysama/rwkv-mobile-models/resolve/main/qnn/2.42-260118/rwkv7-g1d-0.1b-20260129-ctx8192-a16w8-nocustomop-xelite-batch.rmpack",
-        "fileSize": 311980032,
-        "quantization": "W8",
-        "platforms": ["windows"],
-        "backends": ["qnn"],
-        "tags": ["reason", "npu", "batch"],
-        "socLimitations": ["X Elite", "X Plus", "X1"],
-        "date": 1770109346
-      },
-      {
-        "name": "RWKV7-G1d 0.1B (X2 Elite)",
-        "modelSize": 0.1,
-        "url": "mollysama/rwkv-mobile-models/resolve/main/qnn/2.42-260118/rwkv7-g1d-0.1b-20260129-ctx8192-a16w8-nocustomop-x2elite-batch.rmpack",
-        "fileSize": 317399040,
-        "quantization": "W8",
-        "platforms": ["windows"],
-        "backends": ["qnn"],
-        "tags": ["reason", "npu", "batch"],
-        "socLimitations": ["X2 Elite Extreme", "X2 Elite", "X2 Plus"],
-        "date": 1777766596
-      },
-      {
-        "name": "RWKV7-G1d 0.1B (8 Elite Gen5)",
-        "modelSize": 0.1,
-        "url": "mollysama/rwkv-mobile-models/resolve/main/qnn/2.42-260118/rwkv7-g1d-0.1b-20260129-ctx8192-a16w8-8elitegen5-batch.rmpack",
-        "fileSize": 280195072,
-        "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["reason", "npu", "batch"],
-        "socLimitations": ["8 Elite Gen5"],
-        "date": 1770109296
-      },
-      {
-        "name": "RWKV7-G1d 0.1B (8 Gen 5)",
-        "modelSize": 0.1,
-        "url": "mollysama/rwkv-mobile-models/resolve/main/qnn/2.42-260118/rwkv7-g1d-0.1b-20260129-ctx8192-a16w8-8gen5-batch.rmpack",
-        "fileSize": 278589440,
-        "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["reason", "npu", "batch"],
-        "socLimitations": ["8 Gen 5"],
-        "date": 1774395767
-      },
-      {
-        "name": "RWKV7-G1d 0.1B (8 Gen 3)",
-        "modelSize": 0.1,
-        "url": "mollysama/rwkv-mobile-models/resolve/main/qnn/2.42-260118/rwkv7-g1d-0.1b-20260129-ctx8192-a16w8-8gen3-batch.rmpack",
-        "fileSize": 279707648,
-        "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["reason", "npu", "batch"],
-        "socLimitations": ["8 Gen 3"],
-        "date": 1770109259
-      },
-      {
-        "name": "RWKV7-G1d 0.1B (8s Gen 3)",
-        "modelSize": 0.1,
-        "url": "mollysama/rwkv-mobile-models/resolve/main/qnn/2.42-260118/rwkv7-g1d-0.1b-20260129-ctx8192-a16w8-8sgen3-batch.rmpack",
-        "fileSize": 280432640,
-        "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["reason", "npu", "batch"],
-        "socLimitations": ["8s Gen 3"],
-        "date": 1770109360
-      },
-      {
-        "name": "RWKV7-G1d 0.1B (7+ Gen 3)",
-        "modelSize": 0.1,
-        "url": "mollysama/rwkv-mobile-models/resolve/main/qnn/2.42-260118/rwkv7-g1d-0.1b-20260129-ctx8192-a16w8-8sgen3-batch.rmpack",
-        "fileSize": 280432640,
-        "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["reason", "npu", "batch"],
-        "socLimitations": ["7+ Gen 3"],
-        "date": 1770109360
-      },
-      {
-        "name": "RWKV7-G1d 0.1B (8 Gen 2)",
-        "modelSize": 0.1,
-        "url": "mollysama/rwkv-mobile-models/resolve/main/qnn/2.42-260118/rwkv7-g1d-0.1b-20260129-ctx8192-a16w8-8gen2-batch.rmpack",
-        "fileSize": 279715840,
-        "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["reason", "npu", "batch"],
-        "socLimitations": ["8 Gen 2"],
-        "date": 1770109190
-      },
-      {
-        "name": "RWKV7-G1d 0.1B (8+ Gen 1)",
-        "modelSize": 0.1,
-        "url": "mollysama/rwkv-mobile-models/resolve/main/qnn/2.42-260118/rwkv7-g1d-0.1b-20260129-ctx8192-a16w8-8plusgen1.rmpack",
-        "fileSize": 248635392,
-        "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["reason", "npu"],
-        "socLimitations": ["8+ Gen 1"],
-        "date": 1769753798
-      },
-      {
-        "name": "RWKV7-G1d 0.1B (888)",
-        "modelSize": 0.1,
-        "url": "mollysama/rwkv-mobile-models/resolve/main/qnn/2.42-260118/rwkv7-g1d-0.1b-20260129-ctx8192-a16w8-888.rmpack",
-        "fileSize": 248684544,
-        "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["reason", "npu"],
-        "socLimitations": ["888"],
-        "date": 1770214977,
-        "isDebug": true
-      },
-      {
-        "name": "RWKV7a-G1d 0.1B (8 Elite)",
-        "modelSize": 0.1,
-        "url": "mollysama/rwkv-mobile-models/resolve/main/qnn/2.42-260118/rwkv7a-g1d-0.1b-20260212-ctx8192-a16w8-8elite.rmpack",
-        "fileSize": 1057779712,
-        "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["reason", "npu", "DeepEmbedding"],
-        "socLimitations": ["8 Elite"],
-        "date": 1771041241
-      },
-      {
-        "name": "RWKV7a-G1d 0.1B (8 Elite Gen5)",
-        "modelSize": 0.1,
-        "url": "mollysama/rwkv-mobile-models/resolve/main/qnn/2.42-260118/rwkv7a-g1d-0.1b-20260212-ctx8192-a16w8-8elitegen5.rmpack",
-        "fileSize": 1058029568,
-        "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["reason", "npu", "DeepEmbedding"],
-        "socLimitations": ["8 Elite Gen5"],
-        "date": 1771041354
-      },
-      {
-        "name": "RWKV7a-G1d 0.1B (8 Gen 5)",
-        "modelSize": 0.1,
-        "url": "mollysama/rwkv-mobile-models/resolve/main/qnn/2.42-260118/rwkv7a-g1d-0.1b-20260212-ctx8192-a16w8-8gen5.rmpack",
-        "fileSize": 1057775616,
-        "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["reason", "npu", "DeepEmbedding"],
-        "socLimitations": ["8 Gen 5"],
-        "date": 1774395954
-      },
-      {
-        "name": "RWKV7a-G1d 0.1B (8 Gen 3)",
-        "modelSize": 0.1,
-        "url": "mollysama/rwkv-mobile-models/resolve/main/qnn/2.42-260118/rwkv7a-g1d-0.1b-20260212-ctx8192-a16w8-8gen3.rmpack",
-        "fileSize": 1058488320,
-        "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["reason", "npu", "DeepEmbedding"],
-        "socLimitations": ["8 Gen 3"],
-        "date": 1771041340
-      },
-      {
-        "name": "RWKV7a-G1d 0.1B (8s Gen 3)",
-        "modelSize": 0.1,
-        "url": "mollysama/rwkv-mobile-models/resolve/main/qnn/2.42-260118/rwkv7a-g1d-0.1b-20260212-ctx8192-a16w8-8sgen3.rmpack",
-        "fileSize": 1058672640,
-        "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["reason", "npu", "DeepEmbedding"],
-        "socLimitations": ["8s Gen 3"],
-        "date": 1771041248
-      },
-      {
-        "name": "RWKV7a-G1d 0.1B (7+ Gen 3)",
-        "modelSize": 0.1,
-        "url": "mollysama/rwkv-mobile-models/resolve/main/qnn/2.42-260118/rwkv7a-g1d-0.1b-20260212-ctx8192-a16w8-8sgen3.rmpack",
-        "fileSize": 1058672640,
-        "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["reason", "npu", "DeepEmbedding"],
-        "socLimitations": ["7+ Gen 3"],
-        "date": 1771041248
-      },
-      {
-        "name": "RWKV7a-G1d 0.1B (8 Gen 2)",
-        "modelSize": 0.1,
-        "url": "mollysama/rwkv-mobile-models/resolve/main/qnn/2.42-260118/rwkv7a-g1d-0.1b-20260212-ctx8192-a16w8-8gen2.rmpack",
-        "fileSize": 1058488320,
-        "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["reason", "npu", "DeepEmbedding"],
-        "socLimitations": ["8 Gen 2"],
-        "date": 1771041255
-      },
-      {
-        "name": "RWKV7a-G1d 0.1B (8+ Gen 1)",
-        "modelSize": 0.1,
-        "url": "mollysama/rwkv-mobile-models/resolve/main/qnn/2.42-260118/rwkv7a-g1d-0.1b-20260212-ctx8192-a16w8-8plusgen1.rmpack",
-        "fileSize": 1055883264,
-        "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["reason", "npu", "DeepEmbedding"],
-        "socLimitations": ["8+ Gen 1"],
-        "date": 1771041332
-      },
-      {
-        "name": "RWKV7a-G1d 0.1B (888)",
-        "modelSize": 0.1,
-        "url": "mollysama/rwkv-mobile-models/resolve/main/qnn/2.42-260118/rwkv7a-g1d-0.1b-20260212-ctx8192-a16w8-888.rmpack",
-        "fileSize": 1055907840,
-        "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["reason", "npu", "DeepEmbedding"],
-        "socLimitations": ["888"],
-        "date": 1771041163,
-        "isDebug": true
       },
       {
         "name": "RWKV7-G1d 0.4B (8 Elite Gen5)",
@@ -1408,10 +385,20 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/qnn/2.42-260118/rwkv7-g1d-0.4b-20260210-ctx8192-a16w8-8elitegen5-batch.rmpack",
         "fileSize": 599212032,
         "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["reason", "npu", "batch"],
-        "socLimitations": ["8 Elite Gen5"],
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "reason",
+          "npu",
+          "batch"
+        ],
+        "socLimitations": [
+          "8 Elite Gen5"
+        ],
         "date": 1770702916
       },
       {
@@ -1420,10 +407,20 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/qnn/2.42-260118/rwkv7-g1d-0.4b-20260210-ctx8192-a16w8-8gen5-batch.rmpack",
         "fileSize": 590422016,
         "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["reason", "npu", "batch"],
-        "socLimitations": ["8 Gen 5"],
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "reason",
+          "npu",
+          "batch"
+        ],
+        "socLimitations": [
+          "8 Gen 5"
+        ],
         "date": 1774395288
       },
       {
@@ -1432,10 +429,20 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/qnn/2.42-260118/rwkv7-g1d-0.4b-20260210-ctx8192-a16w8-8elite-batch.rmpack",
         "fileSize": 590508032,
         "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["reason", "npu", "batch"],
-        "socLimitations": ["8 Elite"],
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "reason",
+          "npu",
+          "batch"
+        ],
+        "socLimitations": [
+          "8 Elite"
+        ],
         "date": 1770702868
       },
       {
@@ -1444,10 +451,22 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/qnn/2.42-260118/rwkv7-g1d-0.4b-20260210-ctx8192-a16w8-nocustomop-xelite-batch.rmpack",
         "fileSize": 682209280,
         "quantization": "W8",
-        "platforms": ["windows"],
-        "backends": ["qnn"],
-        "tags": ["reason", "npu", "batch"],
-        "socLimitations": ["X Elite", "X Plus", "X1"],
+        "platforms": [
+          "windows"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "reason",
+          "npu",
+          "batch"
+        ],
+        "socLimitations": [
+          "X Elite",
+          "X Plus",
+          "X1"
+        ],
         "date": 1770702846
       },
       {
@@ -1456,10 +475,22 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/qnn/2.42-260118/rwkv7-g1d-0.4b-20260210-ctx8192-a16w8-nocustomop-x2elite-batch.rmpack",
         "fileSize": 695963648,
         "quantization": "W8",
-        "platforms": ["windows"],
-        "backends": ["qnn"],
-        "tags": ["reason", "npu", "batch"],
-        "socLimitations": ["X2 Elite Extreme", "X2 Elite", "X2 Plus"],
+        "platforms": [
+          "windows"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "reason",
+          "npu",
+          "batch"
+        ],
+        "socLimitations": [
+          "X2 Elite Extreme",
+          "X2 Elite",
+          "X2 Plus"
+        ],
         "date": 1777766545
       },
       {
@@ -1468,10 +499,20 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/qnn/2.42-260118/rwkv7-g1d-0.4b-20260210-ctx8192-a16w8-8gen3-batch.rmpack",
         "fileSize": 598511616,
         "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["reason", "npu", "batch"],
-        "socLimitations": ["8 Gen 3"],
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "reason",
+          "npu",
+          "batch"
+        ],
+        "socLimitations": [
+          "8 Gen 3"
+        ],
         "date": 1770702797
       },
       {
@@ -1480,10 +521,20 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/qnn/2.42-260118/rwkv7-g1d-0.4b-20260210-ctx8192-a16w8-8sgen3-batch.rmpack",
         "fileSize": 599515136,
         "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["reason", "npu", "batch"],
-        "socLimitations": ["8s Gen 3"],
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "reason",
+          "npu",
+          "batch"
+        ],
+        "socLimitations": [
+          "8s Gen 3"
+        ],
         "date": 1770702740
       },
       {
@@ -1492,10 +543,20 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/qnn/2.42-260118/rwkv7-g1d-0.4b-20260210-ctx8192-a16w8-8sgen3-batch.rmpack",
         "fileSize": 599515136,
         "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["reason", "npu", "batch"],
-        "socLimitations": ["7+ Gen 3"],
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "reason",
+          "npu",
+          "batch"
+        ],
+        "socLimitations": [
+          "7+ Gen 3"
+        ],
         "date": 1770702740
       },
       {
@@ -1504,10 +565,20 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/qnn/2.42-260118/rwkv7-g1d-0.4b-20260210-ctx8192-a16w8-8gen2-batch.rmpack",
         "fileSize": 598581248,
         "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["reason", "npu", "batch"],
-        "socLimitations": ["8 Gen 2"],
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "reason",
+          "npu",
+          "batch"
+        ],
+        "socLimitations": [
+          "8 Gen 2"
+        ],
         "date": 1770703095
       },
       {
@@ -1516,10 +587,19 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/qnn/2.42-260118/rwkv7-g1d-0.4b-20260210-ctx8192-a16w8-8plusgen1.rmpack",
         "fileSize": 533581824,
         "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["reason", "npu"],
-        "socLimitations": ["8+ Gen 1"],
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "reason",
+          "npu"
+        ],
+        "socLimitations": [
+          "8+ Gen 1"
+        ],
         "date": 1770703084
       },
       {
@@ -1528,166 +608,1818 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/qnn/2.42-260118/rwkv7-g1d-0.4b-20260210-ctx8192-a16w8-888.rmpack",
         "fileSize": 533561344,
         "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["reason", "npu"],
-        "socLimitations": ["888"],
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "reason",
+          "npu"
+        ],
+        "socLimitations": [
+          "888"
+        ],
         "date": 1770703102,
         "isDebug": true
       },
       {
-        "name": "RWKV7-G1g 7.2B (8 Elite Gen5)",
+        "name": "RWKV7-G1m 1.5B (7+ Gen 3)",
+        "modelSize": 1.5,
+        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/1.5b/qnn/rwkv7-g1m-1.5b-20261130-ctx65536-a16w8-sm8635-decode-prefill.rmpack",
+        "fileSize": 1698529280,
+        "sha256": "3003dcbf28b979ba7b504b70f82d77f7c8eb40eb6cdc21862df70a20e4ca6bbd",
+        "quantization": "W8",
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "reason",
+          "npu"
+        ],
+        "socLimitations": [
+          "7+ Gen 3"
+        ],
+        "date": 1796547230,
+        "availableIn": [
+          "modelscope",
+          "huggingface"
+        ]
+      },
+      {
+        "name": "RWKV7-G1m 1.5B (778)",
+        "modelSize": 1.5,
+        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/1.5b/qnn/rwkv7-g1m-1.5b-20261130-ctx65536-a16w8-sm7325-decode-prefill.rmpack",
+        "fileSize": 1688928256,
+        "sha256": "0d6563d4ff3f3f831a7f260d1dc75f844311f388575e3596a5bee14473157a39",
+        "quantization": "W8",
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "reason",
+          "npu"
+        ],
+        "socLimitations": [
+          "778"
+        ],
+        "date": 1796547593,
+        "availableIn": [
+          "modelscope",
+          "huggingface"
+        ]
+      },
+      {
+        "name": "RWKV7-G1m 1.5B (8 Elite)",
+        "modelSize": 1.5,
+        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/1.5b/qnn/rwkv7-g1m-1.5b-20261130-ctx65536-a16w8-sm8750-decode-prefill.rmpack",
+        "fileSize": 1696374784,
+        "sha256": "6a0952009672f05f1ddf7bcd49305b73b79bbe8f15b43711a2ed4aebd1ac8b12",
+        "quantization": "W8",
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "reason",
+          "npu"
+        ],
+        "socLimitations": [
+          "8 Elite"
+        ],
+        "date": 1796549670,
+        "availableIn": [
+          "modelscope",
+          "huggingface"
+        ]
+      },
+      {
+        "name": "RWKV7-G1m 1.5B (8 Elite Gen5)",
+        "modelSize": 1.5,
+        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/1.5b/qnn/rwkv7-g1m-1.5b-20261130-ctx65536-a16w8-sm8850-decode-prefill.rmpack",
+        "fileSize": 1701728256,
+        "sha256": "c0517ae52196fab65c24752effded8914b8e46b9d195cc1edf621af4632f7954",
+        "quantization": "W8",
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "reason",
+          "npu"
+        ],
+        "socLimitations": [
+          "8 Elite Gen5"
+        ],
+        "date": 1796550289,
+        "availableIn": [
+          "modelscope",
+          "huggingface"
+        ]
+      },
+      {
+        "name": "RWKV7-G1m 1.5B (8 Gen 2)",
+        "modelSize": 1.5,
+        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/1.5b/qnn/rwkv7-g1m-1.5b-20261130-ctx65536-a16w8-sm8550-decode-prefill.rmpack",
+        "fileSize": 1698504704,
+        "sha256": "9e21acb3622700546b9a26e077fa8d17e24249ff6e45252154f2498839f09327",
+        "quantization": "W8",
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "reason",
+          "npu"
+        ],
+        "socLimitations": [
+          "8 Gen 2"
+        ],
+        "date": 1796549377,
+        "availableIn": [
+          "modelscope",
+          "huggingface"
+        ]
+      },
+      {
+        "name": "RWKV7-G1m 1.5B (8 Gen 3)",
+        "modelSize": 1.5,
+        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/1.5b/qnn/rwkv7-g1m-1.5b-20261130-ctx65536-a16w8-sm8650-decode-prefill.rmpack",
+        "fileSize": 1698529280,
+        "sha256": "1d0b450405451a539da9d06b6a4c9f617c591a5146db61143d1c6ef2b5eba6ef",
+        "quantization": "W8",
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "reason",
+          "npu"
+        ],
+        "socLimitations": [
+          "8 Gen 3"
+        ],
+        "date": 1796545867,
+        "availableIn": [
+          "modelscope",
+          "huggingface"
+        ]
+      },
+      {
+        "name": "RWKV7-G1m 1.5B (8 Gen 5)",
+        "modelSize": 1.5,
+        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/1.5b/qnn/rwkv7-g1m-1.5b-20261130-ctx65536-a16w8-sm8845-decode-prefill.rmpack",
+        "fileSize": 1696358400,
+        "sha256": "f5f3d303f13450b368ca077a5588325ca29ce6b6ce279a2e0fbdb098a52730ea",
+        "quantization": "W8",
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "reason",
+          "npu"
+        ],
+        "socLimitations": [
+          "8 Gen 5"
+        ],
+        "date": 1796549995,
+        "availableIn": [
+          "modelscope",
+          "huggingface"
+        ]
+      },
+      {
+        "name": "RWKV7-G1m 1.5B (8+ Gen 1)",
+        "modelSize": 1.5,
+        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/1.5b/qnn/rwkv7-g1m-1.5b-20261130-ctx65536-a16w8-sm8475-decode-prefill.rmpack",
+        "fileSize": 1688502272,
+        "sha256": "de159e3507ea93f7cb3870115fb5f960686dc01cf55f5a307df8f40517bb20b2",
+        "quantization": "W8",
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "reason",
+          "npu"
+        ],
+        "socLimitations": [
+          "8+ Gen 1"
+        ],
+        "date": 1796548305,
+        "availableIn": [
+          "modelscope",
+          "huggingface"
+        ]
+      },
+      {
+        "name": "RWKV7-G1m 1.5B (888)",
+        "modelSize": 1.5,
+        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/1.5b/qnn/rwkv7-g1m-1.5b-20261130-ctx65536-a16w8-sm8350-decode-prefill.rmpack",
+        "fileSize": 1688629248,
+        "sha256": "698cdcf782bedb442aaaa2341159e21576a5ce5ea06c348e51f458df528fefa6",
+        "quantization": "W8",
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "reason",
+          "npu"
+        ],
+        "socLimitations": [
+          "888"
+        ],
+        "date": 1796547926,
+        "availableIn": [
+          "modelscope",
+          "huggingface"
+        ]
+      },
+      {
+        "name": "RWKV7-G1m 1.5B (8s Gen 3)",
+        "modelSize": 1.5,
+        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/1.5b/qnn/rwkv7-g1m-1.5b-20261130-ctx65536-a16w8-sm8635-decode-prefill.rmpack",
+        "fileSize": 1698529280,
+        "sha256": "3003dcbf28b979ba7b504b70f82d77f7c8eb40eb6cdc21862df70a20e4ca6bbd",
+        "quantization": "W8",
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "reason",
+          "npu"
+        ],
+        "socLimitations": [
+          "8s Gen 3"
+        ],
+        "date": 1796547230,
+        "availableIn": [
+          "modelscope",
+          "huggingface"
+        ]
+      },
+      {
+        "name": "RWKV7-G1m 7.2B (7+ Gen 3)",
         "modelSize": 7.2,
-        "url": "mollysama/rwkv-mobile-models/resolve/main/qnn/2.42-260118/rwkv7-g1g-7.2b-20260523-ctx8192-a16w4-lpbq-8elitegen5.rmpack",
-        "fileSize": 4706418688,
+        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/7.2b/qnn/rwkv7-g1m-7.2b-20261130-ctx65536-a16w4-sm8635-decode-prefill.rmpack",
+        "fileSize": 4792848384,
+        "sha256": "216da524d05d880c527e4fa34c5594e286db11b97f86b9ad1d3ad38cb7d2f24f",
         "quantization": "W4",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["reason", "npu"],
-        "socLimitations": ["8 Elite Gen5"],
-        "date": 1779767067
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "reason",
+          "npu"
+        ],
+        "socLimitations": [
+          "7+ Gen 3"
+        ],
+        "date": 1796573639,
+        "availableIn": [
+          "modelscope",
+          "huggingface"
+        ]
       },
       {
-        "name": "RWKV7-G1g 7.2B (8 Elite)",
+        "name": "RWKV7-G1m 7.2B (8 Elite)",
         "modelSize": 7.2,
-        "url": "mollysama/rwkv-mobile-models/resolve/main/qnn/2.42-260118/rwkv7-g1g-7.2b-20260523-ctx8192-a16w4-lpbq-8elite.rmpack",
-        "fileSize": 4700135424,
+        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/7.2b/qnn/rwkv7-g1m-7.2b-20261130-ctx65536-a16w4-sm8750-decode-prefill.rmpack",
+        "fileSize": 4792930304,
+        "sha256": "b56bc3d4e287c66205a63b9f558d442bd495ea52a45e72121e5c3205404f0969",
         "quantization": "W4",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["reason", "npu"],
-        "socLimitations": ["8 Elite"],
-        "date": 1779767014
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "reason",
+          "npu"
+        ],
+        "socLimitations": [
+          "8 Elite"
+        ],
+        "date": 1796572785,
+        "availableIn": [
+          "modelscope",
+          "huggingface"
+        ]
       },
       {
-        "name": "RWKV7-G1 1.5B Neko (8 Elite)",
-        "modelSize": 1.5,
-        "url": "mollysama/rwkv-mobile-models/resolve/main/qnn/2.42-260118/rwkv7-g1-1.5b-Lonely-Neko-a16w8-8elite.rmpack",
-        "updatedAt": "250502",
-        "fileSize": 1697800192,
-        "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["reason", "npu"],
-        "socLimitations": ["8 Elite"],
-        "date": 1768750647
+        "name": "RWKV7-G1m 7.2B (8 Elite Gen5)",
+        "modelSize": 7.2,
+        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/7.2b/qnn/rwkv7-g1m-7.2b-20261130-ctx65536-a16w4-sm8850-decode-prefill.rmpack",
+        "fileSize": 4799086592,
+        "sha256": "8cd626113db766154060efede282ccd75271b2ff9ca775b7e4d77f3e12f20590",
+        "quantization": "W4",
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "reason",
+          "npu"
+        ],
+        "socLimitations": [
+          "8 Elite Gen5"
+        ],
+        "date": 1796573983,
+        "availableIn": [
+          "modelscope",
+          "huggingface"
+        ]
       },
       {
-        "name": "RWKV7-G1 1.5B Neko (X Elite)",
-        "modelSize": 1.5,
-        "url": "mollysama/rwkv-mobile-models/resolve/main/qnn/2.42-260118/rwkv7-g1-1.5b-Lonely-Neko-a16w8-nocustomop-xelite.rmpack",
-        "updatedAt": "250502",
-        "fileSize": 1712578560,
-        "quantization": "W8",
-        "platforms": ["windows"],
-        "backends": ["qnn"],
-        "tags": ["reason", "npu"],
-        "socLimitations": ["X Elite", "X Plus", "X1"],
-        "date": 1770113047
+        "name": "RWKV7-G1m 7.2B (8 Gen 3)",
+        "modelSize": 7.2,
+        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/7.2b/qnn/rwkv7-g1m-7.2b-20261130-ctx65536-a16w4-sm8650-decode-prefill.rmpack",
+        "fileSize": 4791140352,
+        "sha256": "0f92ae141f683ba2440b7b79cbc7b45124947924828fa1c3c77617d7eceb1046",
+        "quantization": "W4",
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "reason",
+          "npu"
+        ],
+        "socLimitations": [
+          "8 Gen 3"
+        ],
+        "date": 1796570805,
+        "availableIn": [
+          "modelscope",
+          "huggingface"
+        ]
       },
       {
-        "name": "RWKV7-G1 1.5B Neko (X2 Elite)",
-        "modelSize": 1.5,
-        "url": "mollysama/rwkv-mobile-models/resolve/main/qnn/2.42-260118/rwkv7-g1-1.5b-Lonely-Neko-a16w8-nocustomop-x2elite.rmpack",
-        "updatedAt": "250502",
-        "fileSize": 1718747136,
-        "quantization": "W8",
-        "platforms": ["windows"],
-        "backends": ["qnn"],
-        "tags": ["reason", "npu"],
-        "socLimitations": ["X2 Elite Extreme", "X2 Elite", "X2 Plus"],
-        "date": 1777766223
+        "name": "RWKV7-G1m 7.2B (8s Gen 3)",
+        "modelSize": 7.2,
+        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/7.2b/qnn/rwkv7-g1m-7.2b-20261130-ctx65536-a16w4-sm8635-decode-prefill.rmpack",
+        "fileSize": 4792848384,
+        "sha256": "216da524d05d880c527e4fa34c5594e286db11b97f86b9ad1d3ad38cb7d2f24f",
+        "quantization": "W4",
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "reason",
+          "npu"
+        ],
+        "socLimitations": [
+          "8s Gen 3"
+        ],
+        "date": 1796573639,
+        "availableIn": [
+          "modelscope",
+          "huggingface"
+        ]
       },
       {
-        "name": "RWKV7-G1 1.5B Neko (8 Elite Gen5)",
+        "name": "RWKV7-G1m 1.5B (Dimensity 9300)",
         "modelSize": 1.5,
-        "url": "mollysama/rwkv-mobile-models/resolve/main/qnn/2.42-260118/rwkv7-g1-1.5b-Lonely-Neko-a16w8-8elitegen5.rmpack",
-        "updatedAt": "250502",
-        "fileSize": 1703157760,
+        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/1.5b/mtk_np7/rwkv7-g1m-1.5b-20261130-ctx65536-np7-mt6989-a16w8.rmpack",
+        "fileSize": 1673351168,
+        "sha256": "b02e52f8c62b3845773ab30ab5ee2cab88adf34ef13f035c1deca4a4cab8953b",
         "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["reason", "npu"],
-        "socLimitations": ["8 Elite Gen5"],
-        "date": 1768750980
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "mtk_np7"
+        ],
+        "tags": [
+          "reason",
+          "npu"
+        ],
+        "socLimitations": [
+          "Dimensity 9300"
+        ],
+        "date": 1796559837,
+        "availableIn": [
+          "modelscope",
+          "huggingface"
+        ]
       },
       {
-        "name": "RWKV7-G1 1.5B Neko (8 Gen 5)",
+        "name": "RWKV7-G1m 1.5B (Dimensity 9500)",
         "modelSize": 1.5,
-        "url": "mollysama/rwkv-mobile-models/resolve/main/qnn/2.42-260118/rwkv7-g1-1.5b-Lonely-Neko-a16w8-8gen5.rmpack",
-        "updatedAt": "250502",
-        "fileSize": 1694347264,
+        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/1.5b/mtk_np9/rwkv7-g1m-1.5b-20261130-ctx65536-np9-mt6993-a16w8.rmpack",
+        "fileSize": 1765085184,
+        "sha256": "0de71a03b4a4799d87e69cb5b68a910f666947b100a883faeeae94658d03c5ea",
         "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["reason", "npu"],
-        "socLimitations": ["8 Gen 5"],
-        "date": 1774395388
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "mtk_np9"
+        ],
+        "tags": [
+          "reason",
+          "npu"
+        ],
+        "socLimitations": [
+          "Dimensity 9500"
+        ],
+        "date": 1796531942,
+        "availableIn": [
+          "modelscope",
+          "huggingface"
+        ]
       },
       {
-        "name": "RWKV7-G1 1.5B Neko (8 Gen 3)",
+        "name": "RWKV7-G1m 1.5B",
         "modelSize": 1.5,
-        "url": "mollysama/rwkv-mobile-models/resolve/main/qnn/2.42-260118/rwkv7-g1-1.5b-Lonely-Neko-a16w8-8gen3.rmpack",
-        "updatedAt": "250502",
-        "fileSize": 1700003840,
-        "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["reason", "npu"],
-        "socLimitations": ["8 Gen 3"],
-        "date": 1768752810
+        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/1.5b/llamacpp/rwkv7-g1m-1.5b-20261130-ctx65536-Q6_K.gguf",
+        "fileSize": 1418133952,
+        "sha256": "d6df119859045ae3a59eedac74df180819c9bb1d028a59b6c2dd04d4673d94fa",
+        "quantization": "Q6_K",
+        "platforms": [
+          "windows",
+          "linux"
+        ],
+        "backends": [
+          "llamacpp"
+        ],
+        "tags": [
+          "reason",
+          "gpu",
+          "batch"
+        ],
+        "date": 1796496680,
+        "availableIn": [
+          "modelscope",
+          "huggingface"
+        ]
       },
       {
-        "name": "RWKV7-G1 1.5B Neko (8s Gen 3)",
+        "name": "RWKV7-G1m 1.5B",
         "modelSize": 1.5,
-        "url": "mollysama/rwkv-mobile-models/resolve/main/qnn/2.42-260118/rwkv7-g1-1.5b-Lonely-Neko-a16w8-8sgen3.rmpack",
-        "updatedAt": "250502",
-        "fileSize": 1700016128,
-        "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["reason", "npu"],
-        "socLimitations": ["8s Gen 3"],
-        "date": 1768750721
+        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/1.5b/llamacpp/rwkv7-g1m-1.5b-20261130-ctx65536-Q6_K-alic.gguf",
+        "fileSize": 1289605696,
+        "sha256": "813cc37baa0894df0c31be7d00c1504eeecea308f985ba7c048c8862b0efafce",
+        "quantization": "Q6_K",
+        "platforms": [
+          "android",
+          "macos",
+          "ios"
+        ],
+        "backends": [
+          "llamacpp"
+        ],
+        "tags": [
+          "reason",
+          "gpu",
+          "batch"
+        ],
+        "date": 1796511240,
+        "availableIn": [
+          "modelscope",
+          "huggingface"
+        ]
       },
       {
-        "name": "RWKV7-G1 1.5B Neko (7+ Gen 3)",
+        "name": "RWKV7-G1m 1.5B (WebRWKV)",
         "modelSize": 1.5,
-        "url": "mollysama/rwkv-mobile-models/resolve/main/qnn/2.42-260118/rwkv7-g1-1.5b-Lonely-Neko-a16w8-8sgen3.rmpack",
-        "updatedAt": "250502",
-        "fileSize": 1700016128,
-        "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["reason", "npu"],
-        "socLimitations": ["7+ Gen 3"],
-        "date": 1768750721
+        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/1.5b/webrwkv/rwkv7-g1m-1.5b-20261130-ctx65536-nf4.prefab",
+        "fileSize": 1281449945,
+        "sha256": "658906e691a4849e2923056ef587419910608d47d12ba179208ad3a7098bd147",
+        "quantization": "NF4",
+        "platforms": [
+          "windows"
+        ],
+        "backends": [
+          "webRwkv"
+        ],
+        "tags": [
+          "reason",
+          "batch"
+        ],
+        "date": 1796494062,
+        "availableIn": [
+          "modelscope",
+          "huggingface"
+        ]
       },
       {
-        "name": "RWKV7-G1 1.5B Neko (8 Gen 2)",
+        "name": "RWKV7-G1m 1.5B (WebRWKV)",
         "modelSize": 1.5,
-        "url": "mollysama/rwkv-mobile-models/resolve/main/qnn/2.42-260118/rwkv7-g1-1.5b-Lonely-Neko-a16w8-8gen2.rmpack",
-        "updatedAt": "250502",
-        "fileSize": 1699926016,
-        "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["reason", "npu"],
-        "socLimitations": ["8 Gen 2"],
-        "date": 1768750659
+        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/1.5b/webrwkv/rwkv7-g1m-1.5b-20261130-ctx65536-nf4.prefab",
+        "fileSize": 1281449945,
+        "sha256": "658906e691a4849e2923056ef587419910608d47d12ba179208ad3a7098bd147",
+        "quantization": "NF4",
+        "platforms": [
+          "ios",
+          "macos"
+        ],
+        "backends": [
+          "webRwkv"
+        ],
+        "tags": [
+          "reason",
+          "batch"
+        ],
+        "date": 1796494062,
+        "availableIn": [
+          "modelscope",
+          "huggingface"
+        ]
       },
       {
-        "name": "RWKV7-G1 1.5B Neko (Dimension 9500)",
+        "name": "RWKV7-G1m 1.5B (CoreML)",
         "modelSize": 1.5,
-        "url": "mollysama/rwkv-mobile-models/resolve/main/mtk_np9/260621/rwkv7-g1-1.5b-Lonely-Neko-MT6993-static-asym-a16w8-sumconvtree-fusev1-splitffnv4.rmpack",
-        "updatedAt": "250502",
-        "fileSize": 1950089216,
+        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/1.5b/coreml/rwkv7-g1m-1.5b-20261130-ctx65536-coreml-direct-int4lut6mix-attout-lut6-tensorstate-compiled.zip",
+        "fileSize": 744795701,
+        "sha256": "3cc4c6a2044737910bc2f4d2dac68e8d71d5d45ec700f28a9267056cb39a3365",
+        "quantization": "W4",
+        "platforms": [
+          "macos",
+          "ios"
+        ],
+        "backends": [
+          "coreml"
+        ],
+        "tags": [
+          "reason",
+          "coreml"
+        ],
+        "date": 1796528882,
+        "availableIn": [
+          "modelscope",
+          "huggingface"
+        ]
+      },
+      {
+        "name": "RWKV7-G1m 1.5B (MLX)",
+        "modelSize": 1.5,
+        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/1.5b/mlx/rwkv7-g1m-1.5b-20261130-ctx65536-mlx-int6.zip",
+        "fileSize": 1247900657,
+        "sha256": "c4a1f210e5d2a6027339d8d1649995c7c0ac620ac8cf4d6ac1f1f69f17a9b235",
+        "quantization": "W6",
+        "platforms": [
+          "macos",
+          "ios"
+        ],
+        "backends": [
+          "mlx"
+        ],
+        "tags": [
+          "reason",
+          "mlx",
+          "gpu",
+          "batch"
+        ],
+        "date": 1796513136,
+        "availableIn": [
+          "modelscope",
+          "huggingface"
+        ]
+      },
+      {
+        "name": "RWKV7-G1m 1.5B (Palm CPU, W4)",
+        "modelSize": 1.5,
+        "quantization": "W4",
+        "platforms": [
+          "windows",
+          "linux"
+        ],
+        "backends": [
+          "palm"
+        ],
+        "tags": [
+          "reason",
+          "cpu"
+        ],
+        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/1.5b/palm/rwkv7-g1m-1.5b-20261130-ctx65536-palm-w4mixg128-bg128-calibrated-ctx256.mollm",
+        "fileSize": 1105936388,
+        "sha256": "6f0d3f78cf86a886a6b67a60db3a1e11edaa724e10597bbacfd9fb6036f42c2f",
+        "availableIn": [
+          "modelscope",
+          "huggingface"
+        ],
+        "date": 1796499000
+      },
+      {
+        "name": "RWKV7-G1m 1.5B (Palm CPU, W4)",
+        "modelSize": 1.5,
+        "quantization": "W4",
+        "platforms": [
+          "android",
+          "macos",
+          "ios"
+        ],
+        "backends": [
+          "palm"
+        ],
+        "tags": [
+          "reason",
+          "cpu"
+        ],
+        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/1.5b/palm/rwkv7-g1m-1.5b-20261130-ctx65536-palm-w4mixg128-bg128-calibrated-ctx256.mollm",
+        "fileSize": 1105936388,
+        "sha256": "6f0d3f78cf86a886a6b67a60db3a1e11edaa724e10597bbacfd9fb6036f42c2f",
+        "availableIn": [
+          "modelscope",
+          "huggingface"
+        ],
+        "date": 1796499000
+      },
+      {
+        "name": "RWKV7-G1m 2.9B (888)",
+        "modelSize": 2.9,
+        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/2.9b/qnn/rwkv7-g1m-2.9b-20261130-ctx65536-a16w4-sm8350-decode-prefill.rmpack",
+        "fileSize": 2072649728,
+        "sha256": "9acff7c8c89c092b4106b3f3631c922f053308985307a5d2278876706d168a1e",
+        "quantization": "W4",
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "reason",
+          "npu"
+        ],
+        "socLimitations": [
+          "888"
+        ],
+        "date": 1796565290,
+        "availableIn": [
+          "modelscope",
+          "huggingface"
+        ]
+      },
+      {
+        "name": "RWKV7-G1m 2.9B (8 Elite)",
+        "modelSize": 2.9,
+        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/2.9b/qnn/rwkv7-g1m-2.9b-20261130-ctx65536-a16w4-sm8750-decode-prefill.rmpack",
+        "fileSize": 2093715456,
+        "sha256": "0584156d6abb52a3aff44de0bb407a9afbd6154051eff939ac622afb21691aaa",
+        "quantization": "W4",
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "reason",
+          "npu"
+        ],
+        "socLimitations": [
+          "8 Elite"
+        ],
+        "date": 1796554069,
+        "availableIn": [
+          "modelscope",
+          "huggingface"
+        ]
+      },
+      {
+        "name": "RWKV7-G1m 2.9B (8 Elite Gen5)",
+        "modelSize": 2.9,
+        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/2.9b/qnn/rwkv7-g1m-2.9b-20261130-ctx65536-a16w4-sm8850-decode-prefill.rmpack",
+        "fileSize": 2091257856,
+        "sha256": "2a2d8d94d0715c55a107941aeb9b48821a06d050c4832f75751d659500f66490",
+        "quantization": "W4",
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "reason",
+          "npu"
+        ],
+        "socLimitations": [
+          "8 Elite Gen5"
+        ],
+        "date": 1796554576,
+        "availableIn": [
+          "modelscope",
+          "huggingface"
+        ]
+      },
+      {
+        "name": "RWKV7-G1m 2.9B (8 Gen 2)",
+        "modelSize": 2.9,
+        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/2.9b/qnn/rwkv7-g1m-2.9b-20261130-ctx65536-a16w4-sm8550-decode-prefill.rmpack",
+        "fileSize": 2091655168,
+        "sha256": "12e4339c7fb9c2f1ea2c704a3c60424149b6b3927ca397684d3b325affd24920",
+        "quantization": "W4",
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "reason",
+          "npu"
+        ],
+        "socLimitations": [
+          "8 Gen 2"
+        ],
+        "date": 1796560751,
+        "availableIn": [
+          "modelscope",
+          "huggingface"
+        ]
+      },
+      {
+        "name": "RWKV7-G1m 2.9B (8 Gen 3)",
+        "modelSize": 2.9,
+        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/2.9b/qnn/rwkv7-g1m-2.9b-20261130-ctx65536-a16w4-sm8650-decode-prefill.rmpack",
+        "fileSize": 2091814912,
+        "sha256": "a559c6e3593eb5e9d8ed87d91ce350976cb4a8c8873370424479d0d6fb9f6a84",
+        "quantization": "W4",
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "reason",
+          "npu"
+        ],
+        "socLimitations": [
+          "8 Gen 3"
+        ],
+        "date": 1796553702,
+        "availableIn": [
+          "modelscope",
+          "huggingface"
+        ]
+      },
+      {
+        "name": "RWKV7-G1m 2.9B (8 Gen 5)",
+        "modelSize": 2.9,
+        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/2.9b/qnn/rwkv7-g1m-2.9b-20261130-ctx65536-a16w4-sm8845-decode-prefill.rmpack",
+        "fileSize": 2093633536,
+        "sha256": "8e9919fcc9351b50c749db58945c943a4808ba4a1bc392d8e4f9f4c14a05171e",
+        "quantization": "W4",
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "reason",
+          "npu"
+        ],
+        "socLimitations": [
+          "8 Gen 5"
+        ],
+        "date": 1796559116,
+        "availableIn": [
+          "modelscope",
+          "huggingface"
+        ]
+      },
+      {
+        "name": "RWKV7-G1m 2.9B (8+ Gen 1)",
+        "modelSize": 2.9,
+        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/2.9b/qnn/rwkv7-g1m-2.9b-20261130-ctx65536-a16w4-sm8475-decode-prefill.rmpack",
+        "fileSize": 2069762048,
+        "sha256": "d2d09839be5a90404ace210f00552d40c01bce73088bcc947cf588d325807a53",
+        "quantization": "W4",
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "reason",
+          "npu"
+        ],
+        "socLimitations": [
+          "8+ Gen 1"
+        ],
+        "date": 1796565906,
+        "availableIn": [
+          "modelscope",
+          "huggingface"
+        ]
+      },
+      {
+        "name": "RWKV7-G1m 2.9B (8s Gen 3)",
+        "modelSize": 2.9,
+        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/2.9b/qnn/rwkv7-g1m-2.9b-20261130-ctx65536-a16w4-sm8635-decode-prefill.rmpack",
+        "fileSize": 2094047232,
+        "sha256": "d517e6d8fa856f5c611d8fafff1c1afb50bf0b4eefd19dbf9d95e5b1fc29116c",
+        "quantization": "W4",
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "reason",
+          "npu"
+        ],
+        "socLimitations": [
+          "8s Gen 3"
+        ],
+        "date": 1796561933,
+        "availableIn": [
+          "modelscope",
+          "huggingface"
+        ]
+      },
+      {
+        "name": "RWKV7-G1m 2.9B (7+ Gen 3)",
+        "modelSize": 2.9,
+        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/2.9b/qnn/rwkv7-g1m-2.9b-20261130-ctx65536-a16w4-sm8635-decode-prefill.rmpack",
+        "fileSize": 2094047232,
+        "sha256": "d517e6d8fa856f5c611d8fafff1c1afb50bf0b4eefd19dbf9d95e5b1fc29116c",
+        "quantization": "W4",
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "reason",
+          "npu"
+        ],
+        "socLimitations": [
+          "7+ Gen 3"
+        ],
+        "date": 1796561933,
+        "availableIn": [
+          "modelscope",
+          "huggingface"
+        ]
+      },
+      {
+        "name": "RWKV7-G1m 2.9B (Dimensity 9500)",
+        "modelSize": 2.9,
+        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/2.9b/mtk_np9/rwkv7-g1m-2.9b-20261130-ctx65536-np9-mt6993-a16w4.rmpack",
+        "fileSize": 3190628352,
+        "sha256": "4f23ee2d34ea772af8bea85c52071dd3d832810b4864bc14f49cd52aa45c1c21",
+        "quantization": "W4",
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "mtk_np9"
+        ],
+        "tags": [
+          "reason",
+          "npu"
+        ],
+        "socLimitations": [
+          "Dimensity 9500"
+        ],
+        "date": 1796527824,
+        "availableIn": [
+          "modelscope",
+          "huggingface"
+        ],
+        "isDebug": false
+      },
+      {
+        "name": "RWKV7-G1m 2.9B",
+        "modelSize": 2.9,
+        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/2.9b/llamacpp/rwkv7-g1m-2.9b-20261130-ctx65536-Q4_K_M-alic-adaptive-embedding.gguf",
+        "fileSize": 1917378432,
+        "sha256": "aec81a6cd3b00d3de9980143dfaa17e9e6ceac2884cec7525e92cd9925a84314",
+        "quantization": "Q4_K_M",
+        "platforms": [
+          "windows",
+          "linux"
+        ],
+        "backends": [
+          "llamacpp"
+        ],
+        "tags": [
+          "reason",
+          "gpu",
+          "batch"
+        ],
+        "date": 1796524754,
+        "availableIn": [
+          "modelscope",
+          "huggingface"
+        ]
+      },
+      {
+        "name": "RWKV7-G1m 2.9B",
+        "modelSize": 2.9,
+        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/2.9b/llamacpp/rwkv7-g1m-2.9b-20261130-ctx65536-Q4_K_M-alic-adaptive-embedding.gguf",
+        "fileSize": 1917378432,
+        "sha256": "aec81a6cd3b00d3de9980143dfaa17e9e6ceac2884cec7525e92cd9925a84314",
+        "quantization": "Q4_K_M",
+        "platforms": [
+          "android",
+          "macos",
+          "ios"
+        ],
+        "backends": [
+          "llamacpp"
+        ],
+        "tags": [
+          "reason",
+          "gpu",
+          "batch"
+        ],
+        "date": 1796524754,
+        "availableIn": [
+          "modelscope",
+          "huggingface"
+        ]
+      },
+      {
+        "name": "RWKV7-G1m 2.9B (WebRWKV)",
+        "modelSize": 2.9,
+        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/2.9b/webrwkv/rwkv7-g1m-2.9b-20261130-ctx65536-nf4.prefab",
+        "fileSize": 2200282289,
+        "sha256": "f827890b8556720d205f3b310172e1c07c034780609be0609458ae697cdba56f",
+        "quantization": "NF4",
+        "platforms": [
+          "windows"
+        ],
+        "backends": [
+          "webRwkv"
+        ],
+        "tags": [
+          "reason",
+          "batch"
+        ],
+        "date": 1796494409,
+        "availableIn": [
+          "modelscope",
+          "huggingface"
+        ]
+      },
+      {
+        "name": "RWKV7-G1m 2.9B (WebRWKV)",
+        "modelSize": 2.9,
+        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/2.9b/webrwkv/rwkv7-g1m-2.9b-20261130-ctx65536-nf4.prefab",
+        "fileSize": 2200282289,
+        "sha256": "f827890b8556720d205f3b310172e1c07c034780609be0609458ae697cdba56f",
+        "quantization": "NF4",
+        "platforms": [
+          "ios",
+          "macos"
+        ],
+        "backends": [
+          "webRwkv"
+        ],
+        "tags": [
+          "reason",
+          "batch"
+        ],
+        "date": 1796494409,
+        "availableIn": [
+          "modelscope",
+          "huggingface"
+        ]
+      },
+      {
+        "name": "RWKV7-G1m 2.9B (CoreML)",
+        "modelSize": 2.9,
+        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/2.9b/coreml/rwkv7-g1m-2.9b-20261130-ctx65536-coreml-direct-int4lut6mix-attout-lut6-tensorstate-compiled.zip",
+        "fileSize": 1369088678,
+        "sha256": "8c095773551b177e3a5134061ed3bcfe23c181fc9fe7ab4189cf1dc4bbb2976f",
+        "quantization": "W4",
+        "platforms": [
+          "macos",
+          "ios"
+        ],
+        "backends": [
+          "coreml"
+        ],
+        "tags": [
+          "reason",
+          "coreml"
+        ],
+        "date": 1796529375,
+        "availableIn": [
+          "modelscope",
+          "huggingface"
+        ]
+      },
+      {
+        "name": "RWKV7-G1m 2.9B (MLX)",
+        "modelSize": 2.9,
+        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/2.9b/mlx/rwkv7-g1m-2.9b-20261130-ctx65536-mlx-int6.zip",
+        "fileSize": 2385399695,
+        "sha256": "87023967276fc4a1321b310247ea65d5cd101d0c312fe1397176346d251a9b61",
+        "quantization": "W6",
+        "platforms": [
+          "macos",
+          "ios"
+        ],
+        "backends": [
+          "mlx"
+        ],
+        "tags": [
+          "reason",
+          "mlx",
+          "gpu",
+          "batch"
+        ],
+        "date": 1796513545,
+        "availableIn": [
+          "modelscope",
+          "huggingface"
+        ]
+      },
+      {
+        "name": "RWKV7-G1m 2.9B (Palm CPU, W4)",
+        "modelSize": 2.9,
+        "quantization": "W4",
+        "platforms": [
+          "windows",
+          "linux"
+        ],
+        "backends": [
+          "palm"
+        ],
+        "tags": [
+          "reason",
+          "cpu"
+        ],
+        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/2.9b/palm/rwkv7-g1m-2.9b-20261130-ctx65536-palm-w4mixg128-bg128-calibrated-ctx256.mollm",
+        "fileSize": 1951223364,
+        "sha256": "faa96b43902d81bde60577e27b34df3343c58c9afba5aedf88752c113be5f350",
+        "availableIn": [
+          "modelscope",
+          "huggingface"
+        ],
+        "date": 1796499351
+      },
+      {
+        "name": "RWKV7-G1m 2.9B (Palm CPU, W4)",
+        "modelSize": 2.9,
+        "quantization": "W4",
+        "platforms": [
+          "android",
+          "macos",
+          "ios"
+        ],
+        "backends": [
+          "palm"
+        ],
+        "tags": [
+          "reason",
+          "cpu"
+        ],
+        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/2.9b/palm/rwkv7-g1m-2.9b-20261130-ctx65536-palm-w4mixg128-bg128-calibrated-ctx256.mollm",
+        "fileSize": 1951223364,
+        "sha256": "faa96b43902d81bde60577e27b34df3343c58c9afba5aedf88752c113be5f350",
+        "availableIn": [
+          "modelscope",
+          "huggingface"
+        ],
+        "date": 1796499351
+      },
+      {
+        "name": "RWKV7-G1m 7.2B (Palm CPU, W4)",
+        "modelSize": 7.2,
+        "quantization": "W4",
+        "platforms": [
+          "windows",
+          "linux"
+        ],
+        "backends": [
+          "palm"
+        ],
+        "tags": [
+          "reason",
+          "cpu"
+        ],
+        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/7.2b/palm/rwkv7-g1m-7.2b-20261130-ctx65536-palm-w4mixg128-bg128-calibrated-ctx256.mollm",
+        "fileSize": 4472615876,
+        "sha256": "4aed8470abe7a915a449db3b59ad0bdac209668574215aa344ab0a9d03f3e82f",
+        "availableIn": [
+          "modelscope",
+          "huggingface"
+        ],
+        "date": 1796499977
+      },
+      {
+        "name": "RWKV7-G1m 7.2B (Palm CPU, W4)",
+        "modelSize": 7.2,
+        "quantization": "W4",
+        "platforms": [
+          "macos",
+          "android"
+        ],
+        "backends": [
+          "palm"
+        ],
+        "tags": [
+          "reason",
+          "cpu"
+        ],
+        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/7.2b/palm/rwkv7-g1m-7.2b-20261130-ctx65536-palm-w4mixg128-bg128-calibrated-ctx256.mollm",
+        "fileSize": 4472615876,
+        "sha256": "4aed8470abe7a915a449db3b59ad0bdac209668574215aa344ab0a9d03f3e82f",
+        "availableIn": [
+          "modelscope",
+          "huggingface"
+        ],
+        "date": 1796499977
+      },
+      {
+        "name": "RWKV7-G1m 7.2B",
+        "modelSize": 7.2,
+        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/7.2b/llamacpp/rwkv7-g1m-7.2b-20261130-ctx65536-Q4_K_M-f32aux.gguf",
+        "fileSize": 4879988576,
+        "sha256": "e53052588d0575247a9f21b3e9eb15172882d8e7c0d1aef84288e002bf3fc6ac",
+        "quantization": "Q4_K_M",
+        "platforms": [
+          "windows",
+          "linux"
+        ],
+        "backends": [
+          "llamacpp"
+        ],
+        "tags": [
+          "reason",
+          "gpu",
+          "batch"
+        ],
+        "date": 1796497596,
+        "availableIn": [
+          "modelscope",
+          "huggingface"
+        ]
+      },
+      {
+        "name": "RWKV7-G1m 7.2B",
+        "modelSize": 7.2,
+        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/7.2b/llamacpp/rwkv7-g1m-7.2b-20261130-ctx65536-Q4_K_M-alic.gguf",
+        "fileSize": 4636931968,
+        "sha256": "e1895cc9c784772ea1a22c5f1d3d1075b10f4d1972d14bc06b824917a02fd98a",
+        "quantization": "Q4_K_M",
+        "platforms": [
+          "android",
+          "macos",
+          "ios"
+        ],
+        "backends": [
+          "llamacpp"
+        ],
+        "tags": [
+          "reason",
+          "gpu",
+          "batch"
+        ],
+        "date": 1796509035,
+        "availableIn": [
+          "modelscope",
+          "huggingface"
+        ]
+      },
+      {
+        "name": "RWKV7-G1m 7.2B (WebRWKV)",
+        "modelSize": 7.2,
+        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/7.2b/webrwkv/rwkv7-g1m-7.2b-20261130-ctx65536-nf4.prefab",
+        "fileSize": 4938093745,
+        "sha256": "c642d6134bba539d1d3f5e261470d4855a7535cf854866c5c61b0668aa157a15",
+        "quantization": "NF4",
+        "platforms": [
+          "windows"
+        ],
+        "backends": [
+          "webRwkv"
+        ],
+        "tags": [
+          "reason",
+          "batch"
+        ],
+        "date": 1796495091,
+        "availableIn": [
+          "modelscope",
+          "huggingface"
+        ]
+      },
+      {
+        "name": "RWKV7-G1m 7.2B (WebRWKV)",
+        "modelSize": 7.2,
+        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/7.2b/webrwkv/rwkv7-g1m-7.2b-20261130-ctx65536-nf4.prefab",
+        "fileSize": 4938093745,
+        "sha256": "c642d6134bba539d1d3f5e261470d4855a7535cf854866c5c61b0668aa157a15",
+        "quantization": "NF4",
+        "platforms": [
+          "macos",
+          "ios"
+        ],
+        "backends": [
+          "webRwkv"
+        ],
+        "tags": [
+          "reason",
+          "batch"
+        ],
+        "date": 1796495091,
+        "availableIn": [
+          "modelscope",
+          "huggingface"
+        ]
+      },
+      {
+        "name": "RWKV7-G1m 7.2B (CoreML)",
+        "modelSize": 7.2,
+        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/7.2b/coreml/rwkv7-g1m-7.2b-20261130-ctx65536-coreml-direct-int4lut6mix-attout-lut6-tensorstate-decode-cpugpu-compiled.zip",
+        "fileSize": 3230974792,
+        "sha256": "2564c2940dc44c89e8f92b59bd13aeb5906969056c5435e24628748e7069a09f",
+        "quantization": "W4",
+        "platforms": [
+          "macos"
+        ],
+        "backends": [
+          "coreml"
+        ],
+        "tags": [
+          "reason",
+          "coreml"
+        ],
+        "date": 1796531397,
+        "availableIn": [
+          "modelscope",
+          "huggingface"
+        ]
+      },
+      {
+        "name": "RWKV7-G1m 7.2B (MLX)",
+        "modelSize": 7.2,
+        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/7.2b/mlx/rwkv7-g1m-7.2b-20261130-ctx65536-mlx-int6.zip",
+        "fileSize": 5808521249,
+        "sha256": "9f3a1d8c88225e03c306918930276310ab5d2797057a84b15769f0bc2ac44a49",
+        "quantization": "W6",
+        "platforms": [
+          "macos"
+        ],
+        "backends": [
+          "mlx"
+        ],
+        "tags": [
+          "reason",
+          "mlx",
+          "gpu",
+          "batch"
+        ],
+        "date": 1796514378,
+        "availableIn": [
+          "modelscope",
+          "huggingface"
+        ]
+      },
+      {
+        "name": "RWKV7-G1m 13.3B (Palm CPU, W4)",
+        "modelSize": 13.3,
+        "quantization": "W4",
+        "platforms": [
+          "windows",
+          "linux"
+        ],
+        "backends": [
+          "palm"
+        ],
+        "tags": [
+          "reason",
+          "cpu"
+        ],
+        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/13.3b/palm/rwkv7-g1m-13.3b-20261130-ctx65536-palm-w4mixg128-bg128-calibrated-ctx256.mollm",
+        "fileSize": 7821461892,
+        "sha256": "114116899a1bc89079da755cf633d5c538f64a0899c2f0d278c037a13dae49d1",
+        "availableIn": [
+          "modelscope",
+          "huggingface"
+        ],
+        "date": 1796501054
+      },
+      {
+        "name": "RWKV7-G1m 13.3B (Palm CPU, W4)",
+        "modelSize": 13.3,
+        "quantization": "W4",
+        "platforms": [
+          "macos"
+        ],
+        "backends": [
+          "palm"
+        ],
+        "tags": [
+          "reason",
+          "cpu"
+        ],
+        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/13.3b/palm/rwkv7-g1m-13.3b-20261130-ctx65536-palm-w4mixg128-bg128-calibrated-ctx256.mollm",
+        "fileSize": 7821461892,
+        "sha256": "114116899a1bc89079da755cf633d5c538f64a0899c2f0d278c037a13dae49d1",
+        "availableIn": [
+          "modelscope",
+          "huggingface"
+        ],
+        "date": 1796501054
+      },
+      {
+        "name": "RWKV7-G1m 13.3B",
+        "modelSize": 13.3,
+        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/13.3b/llamacpp/rwkv7-g1m-13.3b-20261130-ctx65536-Q4_K_M.gguf",
+        "fileSize": 9092809536,
+        "sha256": "f77a1b2c354d826f94bd7d014b60d684a4738b2682b3d3a4273c92928b8aaa18",
+        "quantization": "Q4_K_M",
+        "platforms": [
+          "windows",
+          "linux"
+        ],
+        "backends": [
+          "llamacpp"
+        ],
+        "tags": [
+          "reason",
+          "gpu",
+          "batch"
+        ],
+        "date": 1796498527,
+        "availableIn": [
+          "modelscope",
+          "huggingface"
+        ]
+      },
+      {
+        "name": "RWKV7-G1m 13.3B",
+        "modelSize": 13.3,
+        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/13.3b/llamacpp/rwkv7-g1m-13.3b-20261130-ctx65536-Q4_K_M-alic.gguf",
+        "fileSize": 8622915456,
+        "sha256": "2d919a9531edb70402fdf067a4be62b03a0d8bae7272a9d9fb3a29352cec1f2a",
+        "quantization": "Q4_K_M",
+        "platforms": [
+          "android",
+          "macos"
+        ],
+        "backends": [
+          "llamacpp"
+        ],
+        "tags": [
+          "reason",
+          "gpu",
+          "batch"
+        ],
+        "date": 1796512659,
+        "availableIn": [
+          "modelscope",
+          "huggingface"
+        ]
+      },
+      {
+        "name": "RWKV7-G1m 13.3B (WebRWKV)",
+        "modelSize": 13.3,
+        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/13.3b/webrwkv/rwkv7-g1m-13.3b-20261130-ctx65536-nf4.prefab",
+        "fileSize": 8504144960,
+        "sha256": "0d5b5fe4a1d0a071491d93b8609fb3e0c5e0f0a4b2753949d635ff676b8cbcb4",
+        "quantization": "NF4",
+        "platforms": [
+          "windows"
+        ],
+        "backends": [
+          "webRwkv"
+        ],
+        "tags": [
+          "reason",
+          "batch"
+        ],
+        "date": 1796496254,
+        "availableIn": [
+          "modelscope",
+          "huggingface"
+        ]
+      },
+      {
+        "name": "RWKV7-G1m 13.3B (WebRWKV)",
+        "modelSize": 13.3,
+        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/13.3b/webrwkv/rwkv7-g1m-13.3b-20261130-ctx65536-nf4.prefab",
+        "fileSize": 8504144960,
+        "sha256": "0d5b5fe4a1d0a071491d93b8609fb3e0c5e0f0a4b2753949d635ff676b8cbcb4",
+        "quantization": "NF4",
+        "platforms": [
+          "macos"
+        ],
+        "backends": [
+          "webRwkv"
+        ],
+        "tags": [
+          "reason",
+          "batch"
+        ],
+        "date": 1796496254,
+        "availableIn": [
+          "modelscope",
+          "huggingface"
+        ]
+      },
+      {
+        "name": "RWKV7-G1m 13.3B (MLX)",
+        "modelSize": 13.3,
+        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/13.3b/mlx/rwkv7-g1m-13.3b-20261130-ctx65536-mlx-int6-fp32act.zip",
+        "fileSize": 10581358748,
+        "sha256": "dba14280dc145e3eb91bb7692e465073c7a9a1613745f55eb7b642c7d214e8e0",
+        "quantization": "W6",
+        "platforms": [
+          "macos"
+        ],
+        "backends": [
+          "mlx"
+        ],
+        "tags": [
+          "reason",
+          "mlx",
+          "gpu",
+          "batch"
+        ],
+        "date": 1796516019,
+        "availableIn": [
+          "modelscope",
+          "huggingface"
+        ]
+      },
+      {
+        "name": "RWKV7-G1m 1.5B (Palm CPU, W4 staticabs)",
+        "modelSize": 1.5,
+        "quantization": "W4",
+        "platforms": [
+          "windows",
+          "linux"
+        ],
+        "backends": [
+          "palm"
+        ],
+        "tags": [
+          "reason",
+          "cpu"
+        ],
+        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/1.5b/palm/rwkv7-g1m-1.5b-20261130-ctx65536-palm-w4mixg128-bg128-staticabs-v1-ctx256.mollm",
+        "fileSize": 1105936388,
+        "sha256": "f1a012ba78e8ebd43c5815d8b518a82d25e06340d0231760761f85100ba88668",
+        "availableIn": [
+          "modelscope",
+          "huggingface"
+        ],
+        "date": 1796499000
+      },
+      {
+        "name": "RWKV7-G1m 13.3B (Palm CPU, W4 staticabs)",
+        "modelSize": 13.3,
+        "quantization": "W4",
+        "platforms": [
+          "windows",
+          "linux"
+        ],
+        "backends": [
+          "palm"
+        ],
+        "tags": [
+          "reason",
+          "cpu"
+        ],
+        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/13.3b/palm/rwkv7-g1m-13.3b-20261130-ctx65536-palm-w4mixg128-bg128-staticabs-v1-ctx256.mollm",
+        "fileSize": 7821461892,
+        "sha256": "115a9668970b890e28947ddf5c4ab4f33c03d42dd78ff071bc6fcbd9dcdc8ef2",
+        "availableIn": [
+          "modelscope",
+          "huggingface"
+        ],
+        "date": 1796501054
+      },
+      {
+        "name": "RWKV7-G1m 2.9B (Palm CPU, W4 staticabs)",
+        "modelSize": 2.9,
+        "quantization": "W4",
+        "platforms": [
+          "windows",
+          "linux"
+        ],
+        "backends": [
+          "palm"
+        ],
+        "tags": [
+          "reason",
+          "cpu"
+        ],
+        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/2.9b/palm/rwkv7-g1m-2.9b-20261130-ctx65536-palm-w4mixg128-bg128-staticabs-v1-ctx256.mollm",
+        "fileSize": 1951223364,
+        "sha256": "ed307a83fde895378f4ca71c813dc81d47ca63b5f3a4b258ce9f1ad078479aa7",
+        "availableIn": [
+          "modelscope",
+          "huggingface"
+        ],
+        "date": 1796499351
+      },
+      {
+        "name": "RWKV7-G1m 7.2B (Palm CPU, W4 staticabs)",
+        "modelSize": 7.2,
+        "quantization": "W4",
+        "platforms": [
+          "windows",
+          "linux"
+        ],
+        "backends": [
+          "palm"
+        ],
+        "tags": [
+          "reason",
+          "cpu"
+        ],
+        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/7.2b/palm/rwkv7-g1m-7.2b-20261130-ctx65536-palm-w4mixg128-bg128-staticabs-v1-ctx256.mollm",
+        "fileSize": 4472615876,
+        "sha256": "b3485e1ca70e9fabd4cad0ec8a5c165d34db0e6adfd809842393e340f32c71e5",
+        "availableIn": [
+          "modelscope",
+          "huggingface"
+        ],
+        "date": 1796499977
+      },
+      {
+        "name": "RWKV7-G1m 2.9B (Dimensity 9300)",
+        "modelSize": 2.9,
+        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/2.9b/mtk_np7/rwkv7-g1m-2.9b-20261130-ctx65536-np7-mt6989-a16w8.rmpack",
+        "fileSize": 4611194880,
+        "sha256": "3ff9ee1f044782a6f480b7397d41721d949a74a72d0c663e560c39be9124ffa1",
         "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["mtk_np9"],
-        "tags": ["reason", "npu", "batch"],
-        "socLimitations": ["Dimension 9500"],
-        "date": 1783523658
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "mtk_np7"
+        ],
+        "tags": [
+          "reason",
+          "npu"
+        ],
+        "socLimitations": [
+          "Dimensity 9300"
+        ],
+        "date": 1796559837,
+        "availableIn": [
+          "modelscope",
+          "huggingface"
+        ]
+      },
+      {
+        "name": "RWKV7-G1m 1.5B (8 Gen 3, batch)",
+        "modelSize": 1.5,
+        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/1.5b/qnn/rwkv7-g1m-1.5b-20261130-ctx65536-a16w8-android-sm8650-customop-batch.rmpack",
+        "fileSize": 1789214720,
+        "sha256": "eb8ceb296d46a8d399088232c05ad454238b7a8fb1a89af094bf0755c5e3b761",
+        "quantization": "W8",
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "reason",
+          "npu",
+          "batch"
+        ],
+        "socLimitations": [
+          "8 Gen 3"
+        ],
+        "date": 1796691370,
+        "availableIn": [
+          "modelscope",
+          "huggingface"
+        ]
+      },
+      {
+        "name": "RWKV7-G1m 1.5B (8 Elite Gen5, batch)",
+        "modelSize": 1.5,
+        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/1.5b/qnn/rwkv7-g1m-1.5b-20261130-ctx65536-a16w8-android-sm8850-customop-batch.rmpack",
+        "fileSize": 1801269248,
+        "sha256": "7f14627460ab7b1e3fff1b9c64250e74a0c9d4d20290171bef89925160222882",
+        "quantization": "W8",
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "reason",
+          "npu",
+          "batch"
+        ],
+        "socLimitations": [
+          "8 Elite Gen5"
+        ],
+        "date": 1796691555,
+        "availableIn": [
+          "modelscope",
+          "huggingface"
+        ]
+      },
+      {
+        "name": "RWKV7-G1m 2.9B (8 Gen 2, batch)",
+        "modelSize": 2.9,
+        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/2.9b/qnn/rwkv7-g1m-2.9b-20261130-ctx65536-a16w4-android-sm8550-customop-batch.rmpack",
+        "fileSize": 2206449664,
+        "sha256": "3aedb6dec251f30078a9b8c8773b47cb3dcf21e38482723167c4b217e5ebbfa3",
+        "quantization": "W4",
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "reason",
+          "npu",
+          "batch"
+        ],
+        "socLimitations": [
+          "8 Gen 2"
+        ],
+        "date": 1796715335,
+        "availableIn": [
+          "modelscope",
+          "huggingface"
+        ]
+      },
+      {
+        "name": "RWKV7-G1m 2.9B (8s Gen 3, batch)",
+        "modelSize": 2.9,
+        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/2.9b/qnn/rwkv7-g1m-2.9b-20261130-ctx65536-a16w4-android-sm8635-customop-batch.rmpack",
+        "fileSize": 2206720000,
+        "sha256": "da4de11572e7d2673f42a71c32b45dd841f52495d53590f049953043e48e37e8",
+        "quantization": "W4",
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "reason",
+          "npu",
+          "batch"
+        ],
+        "socLimitations": [
+          "8s Gen 3"
+        ],
+        "date": 1796715594,
+        "availableIn": [
+          "modelscope",
+          "huggingface"
+        ]
+      },
+      {
+        "name": "RWKV7-G1m 2.9B (7+ Gen 3, batch)",
+        "modelSize": 2.9,
+        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/2.9b/qnn/rwkv7-g1m-2.9b-20261130-ctx65536-a16w4-android-sm8635-customop-batch.rmpack",
+        "fileSize": 2206720000,
+        "sha256": "da4de11572e7d2673f42a71c32b45dd841f52495d53590f049953043e48e37e8",
+        "quantization": "W4",
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "reason",
+          "npu",
+          "batch"
+        ],
+        "socLimitations": [
+          "7+ Gen 3"
+        ],
+        "date": 1796715594,
+        "availableIn": [
+          "modelscope",
+          "huggingface"
+        ]
+      },
+      {
+        "name": "RWKV7-G1m 2.9B (8 Elite, batch)",
+        "modelSize": 2.9,
+        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/2.9b/qnn/rwkv7-g1m-2.9b-20261130-ctx65536-a16w4-android-sm8750-customop-batch.rmpack",
+        "fileSize": 2210414592,
+        "sha256": "93abc257709ac79d54868a48af3476feee54fd913d0b1351f6a243ab8fd29042",
+        "quantization": "W4",
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "reason",
+          "npu",
+          "batch"
+        ],
+        "socLimitations": [
+          "8 Elite"
+        ],
+        "date": 1796716781,
+        "availableIn": [
+          "modelscope",
+          "huggingface"
+        ]
+      },
+      {
+        "name": "RWKV7-G1m 2.9B (8 Gen 5, batch)",
+        "modelSize": 2.9,
+        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/2.9b/qnn/rwkv7-g1m-2.9b-20261130-ctx65536-a16w4-android-sm8845-customop-batch.rmpack",
+        "fileSize": 2210439168,
+        "sha256": "f391fa98caaeeca6f93e9b62738e11b96e3ff7a7b7235b7775c40b28b145c183",
+        "quantization": "W4",
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "reason",
+          "npu",
+          "batch"
+        ],
+        "socLimitations": [
+          "8 Gen 5"
+        ],
+        "date": 1796717275,
+        "availableIn": [
+          "modelscope",
+          "huggingface"
+        ]
+      },
+      {
+        "name": "RWKV7-G1m 2.9B (8 Elite Gen5, batch)",
+        "modelSize": 2.9,
+        "url": "HaloWang/rwkv-weights/resolve/main/artifacts/rwkv7/chat/2.9b/qnn/rwkv7-g1m-2.9b-20261130-ctx65536-a16w4-android-sm8850-customop-batch.rmpack",
+        "fileSize": 2210385920,
+        "sha256": "a7ae22b2a4973520c9993d2a8e51b567a456f914dd9117ad23d05e8d1decf9bf",
+        "quantization": "W4",
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "reason",
+          "npu",
+          "batch"
+        ],
+        "socLimitations": [
+          "8 Elite Gen5"
+        ],
+        "date": 1796717524,
+        "availableIn": [
+          "modelscope",
+          "huggingface"
+        ]
       }
     ]
   },
@@ -1699,11 +2431,21 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/qnn/2.42-260118/rwkv7-g1c-1.5B-MiSS-Roleplay-260116-ctx8192-a16w8-8elite.rmpack",
         "fileSize": 1698222080,
         "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["reason", "npu"],
-        "socLimitations": ["8 Elite"],
-        "date": 1768909125
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "reason",
+          "npu"
+        ],
+        "socLimitations": [
+          "8 Elite"
+        ],
+        "date": 1768909125,
+        "sha256": "6aff6cc15323189501d144e6023a6312d061d6f7330a8256a63cebf81267b99b"
       },
       {
         "name": "RWKV7-G1c-Roleplay 1.5B (X Elite)",
@@ -1711,11 +2453,23 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/qnn/2.42-260118/rwkv7-g1c-1.5B-MiSS-Roleplay-260116-ctx8192-a16w8-nocustomop-xelite.rmpack",
         "fileSize": 1713008640,
         "quantization": "W8",
-        "platforms": ["windows"],
-        "backends": ["qnn"],
-        "tags": ["reason", "npu"],
-        "socLimitations": ["X Elite", "X Plus", "X1"],
-        "date": 1770118583
+        "platforms": [
+          "windows"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "reason",
+          "npu"
+        ],
+        "socLimitations": [
+          "X Elite",
+          "X Plus",
+          "X1"
+        ],
+        "date": 1770118583,
+        "sha256": "e3e2038871a9b55f329e263493ff6f20ae85cd9e7e2e7fc78722ad2b0bd38a29"
       },
       {
         "name": "RWKV7-G1c-Roleplay 1.5B (8 Elite Gen5)",
@@ -1723,11 +2477,21 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/qnn/2.42-260118/rwkv7-g1c-1.5B-MiSS-Roleplay-260116-ctx8192-a16w8-8elitegen5.rmpack",
         "fileSize": 1703571456,
         "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["reason", "npu"],
-        "socLimitations": ["8 Elite Gen5"],
-        "date": 1768909136
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "reason",
+          "npu"
+        ],
+        "socLimitations": [
+          "8 Elite Gen5"
+        ],
+        "date": 1768909136,
+        "sha256": "1b0d0736f2de47f3f718facf18806567448adc90d85d9b5e0a39f074a26a7863"
       },
       {
         "name": "RWKV7-G1c-Roleplay 1.5B (8 Gen 5)",
@@ -1735,11 +2499,21 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/qnn/2.42-260118/rwkv7-g1c-1.5B-MiSS-Roleplay-260116-ctx8192-a16w8-8gen5.rmpack",
         "fileSize": 1694769152,
         "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["reason", "npu"],
-        "socLimitations": ["8 Gen 5"],
-        "date": 1774395247
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "reason",
+          "npu"
+        ],
+        "socLimitations": [
+          "8 Gen 5"
+        ],
+        "date": 1774395247,
+        "sha256": "51d93cb4886d07456124248d7140e6a5654d4fc25162cb4d086c4012b8deff4d"
       },
       {
         "name": "RWKV7-G1c-Roleplay 1.5B (8 Gen 2)",
@@ -1747,11 +2521,21 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/qnn/2.42-260118/rwkv7-g1c-1.5B-MiSS-Roleplay-260116-ctx8192-a16w8-8gen2.rmpack",
         "fileSize": 1700376576,
         "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["reason", "npu"],
-        "socLimitations": ["8 Gen 2"],
-        "date": 1768909113
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "reason",
+          "npu"
+        ],
+        "socLimitations": [
+          "8 Gen 2"
+        ],
+        "date": 1768909113,
+        "sha256": "1deeb8886ed7e9f0900f8972e0016248f990a886fe1eb6ad35dea63e728d1bb1"
       },
       {
         "name": "RWKV7-G1c-Roleplay 1.5B (8 Gen 3)",
@@ -1759,11 +2543,21 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/qnn/2.42-260118/rwkv7-g1c-1.5B-MiSS-Roleplay-260116-ctx8192-a16w8-8gen3.rmpack",
         "fileSize": 1700425728,
         "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["reason", "npu"],
-        "socLimitations": ["8 Gen 3"],
-        "date": 1768909617
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "reason",
+          "npu"
+        ],
+        "socLimitations": [
+          "8 Gen 3"
+        ],
+        "date": 1768909617,
+        "sha256": "f1943aada0c5d9997aa0356c5090db9987058a9f9d666da07fd8e2f7b974aa1b"
       },
       {
         "name": "RWKV7-G1c-Roleplay 1.5B (8s Gen 3)",
@@ -1771,11 +2565,21 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/qnn/2.42-260118/rwkv7-g1c-1.5B-MiSS-Roleplay-260116-ctx8192-a16w8-8sgen3.rmpack",
         "fileSize": 1700425728,
         "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["reason", "npu"],
-        "socLimitations": ["8s Gen 3"],
-        "date": 1768909607
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "reason",
+          "npu"
+        ],
+        "socLimitations": [
+          "8s Gen 3"
+        ],
+        "date": 1768909607,
+        "sha256": "da76ceaa2c3929c12fe0e7d1139e9824133186efcaaec48b05a0245be5f6e657"
       },
       {
         "name": "RWKV7-G1c-Roleplay 1.5B (7+ Gen 3)",
@@ -1783,11 +2587,21 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/qnn/2.42-260118/rwkv7-g1c-1.5B-MiSS-Roleplay-260116-ctx8192-a16w8-8sgen3.rmpack",
         "fileSize": 1700425728,
         "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["reason", "npu"],
-        "socLimitations": ["7+ Gen 3"],
-        "date": 1768909607
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "reason",
+          "npu"
+        ],
+        "socLimitations": [
+          "7+ Gen 3"
+        ],
+        "date": 1768909607,
+        "sha256": "da76ceaa2c3929c12fe0e7d1139e9824133186efcaaec48b05a0245be5f6e657"
       },
       {
         "name": "RWKV7-G1c-Roleplay 1.5B (Dimension 9500)",
@@ -1795,11 +2609,22 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/mtk_np9/260621/rwkv7-g1c-1.5B-MiSS-Roleplay-260116-ctx8192-MT6993-static-asym-a16w8-sumconvtree-fusev1-splitffnv4.rmpack",
         "fileSize": 1950052352,
         "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["mtk_np9"],
-        "tags": ["reason", "npu", "batch"],
-        "socLimitations": ["Dimension 9500"],
-        "date": 1783524636
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "mtk_np9"
+        ],
+        "tags": [
+          "reason",
+          "npu",
+          "batch"
+        ],
+        "socLimitations": [
+          "Dimension 9500"
+        ],
+        "date": 1783524636,
+        "sha256": "1b42e1cdf7cadf7f70eddd397e033902ac724106a509dba5f9a00f3efdb1a883"
       },
       {
         "name": "RWKV7-G1c-Roleplay 1.5B",
@@ -1807,10 +2632,21 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/gguf/rwkv7-g1c-1.5B-MiSS-Roleplay-260116-ctx8192-q4_k_m.gguf",
         "fileSize": 990052512,
         "quantization": "Q6_K",
-        "platforms": ["macos", "linux", "android", "windows"],
-        "backends": ["llamacpp"],
-        "tags": ["reason", "gpu"],
-        "date": 1768913699
+        "platforms": [
+          "macos",
+          "linux",
+          "android",
+          "windows"
+        ],
+        "backends": [
+          "llamacpp"
+        ],
+        "tags": [
+          "reason",
+          "gpu"
+        ],
+        "date": 1768913699,
+        "sha256": "fca43a5348ce471464af015589bf124becb3f2fb00e7200ecf81ed90785adfee"
       },
       {
         "name": "RWKV7-G1c-Roleplay 1.5B (WebRWKV)",
@@ -1818,11 +2654,24 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/WebRWKV/rwkv7-g1c-1.5B-MiSS-Roleplay-260116-ctx8192-nf4.prefab",
         "fileSize": 1355373863,
         "quantization": "NF4",
-        "platforms": ["macos", "web", "windows", "ios"],
-        "backends": ["webRwkv"],
-        "unsupportedSocBrand": ["snapdragon"],
-        "tags": ["reason", "batch"],
-        "date": 1768913741
+        "platforms": [
+          "macos",
+          "web",
+          "windows",
+          "ios"
+        ],
+        "backends": [
+          "webRwkv"
+        ],
+        "unsupportedSocBrand": [
+          "snapdragon"
+        ],
+        "tags": [
+          "reason",
+          "batch"
+        ],
+        "date": 1768913741,
+        "sha256": "55422b3388921d207b52bc859b978ca6004eba354316e444d4fb64d16899b2be"
       },
       {
         "name": "RWKV7-G1c-Roleplay 2.9B (8 Elite)",
@@ -1830,11 +2679,21 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/qnn/2.42-260118/rwkv7-g1c-2.9B-MiSS-Roleplay-260115-ctx8192-a16w4-8elite.rmpack",
         "fileSize": 2028412928,
         "quantization": "W4",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["reason", "npu"],
-        "socLimitations": ["8 Elite"],
-        "date": 1768802690
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "reason",
+          "npu"
+        ],
+        "socLimitations": [
+          "8 Elite"
+        ],
+        "date": 1768802690,
+        "sha256": "09f9b8279915a52c3b8a2950f74e9e94642d1e913b1f5121e068af27e1dcb95a"
       },
       {
         "name": "RWKV7-G1c-Roleplay 2.9B (X Elite)",
@@ -1842,11 +2701,23 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/qnn/2.42-260118/rwkv7-g1c-2.9B-MiSS-Roleplay-260115-ctx8192-a16w4-nocustomop-xelite.rmpack",
         "fileSize": 2079379456,
         "quantization": "W4",
-        "platforms": ["windows"],
-        "backends": ["qnn"],
-        "tags": ["reason", "npu"],
-        "socLimitations": ["X Elite", "X Plus", "X1"],
-        "date": 1769780697
+        "platforms": [
+          "windows"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "reason",
+          "npu"
+        ],
+        "socLimitations": [
+          "X Elite",
+          "X Plus",
+          "X1"
+        ],
+        "date": 1769780697,
+        "sha256": "02bcf20c3a0bb777a339772bdc3beff8ea6c5ac81257535d3c2a783bf04408dd"
       },
       {
         "name": "RWKV7-G1c-Roleplay 2.9B (X2 Elite)",
@@ -1854,11 +2725,23 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/qnn/2.42-260118/rwkv7-g1c-2.9B-MiSS-Roleplay-260115-ctx8192-a16w4-nocustomop-x2elite.rmpack",
         "fileSize": 2087030784,
         "quantization": "W4",
-        "platforms": ["windows"],
-        "backends": ["qnn"],
-        "tags": ["reason", "npu"],
-        "socLimitations": ["X2 Elite Extreme", "X2 Elite", "X2 Plus"],
-        "date": 1777765453
+        "platforms": [
+          "windows"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "reason",
+          "npu"
+        ],
+        "socLimitations": [
+          "X2 Elite Extreme",
+          "X2 Elite",
+          "X2 Plus"
+        ],
+        "date": 1777765453,
+        "sha256": "23cd926a092bc766ac8586350850b6c621c5bee07b6aaa5443280e34c618209d"
       },
       {
         "name": "RWKV7-G1c-Roleplay 2.9B (8 Elite Gen5)",
@@ -1866,11 +2749,21 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/qnn/2.42-260118/rwkv7-g1c-2.9B-MiSS-Roleplay-260115-ctx8192-a16w4-8elitegen5.rmpack",
         "fileSize": 2025586688,
         "quantization": "W4",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["reason", "npu"],
-        "socLimitations": ["8 Elite Gen5"],
-        "date": 1768802060
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "reason",
+          "npu"
+        ],
+        "socLimitations": [
+          "8 Elite Gen5"
+        ],
+        "date": 1768802060,
+        "sha256": "6920db12bb74b70ad59b0fc531b599eef1305915014cfafaa284cb385d0d12c4"
       },
       {
         "name": "RWKV7-G1c-Roleplay 2.9B (8 Gen 5)",
@@ -1878,11 +2771,21 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/qnn/2.42-260118/rwkv7-g1c-2.9B-MiSS-Roleplay-260115-ctx8192-a16w4-8gen5.rmpack",
         "fileSize": 2028335104,
         "quantization": "W4",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["reason", "npu"],
-        "socLimitations": ["8 Gen 5"],
-        "date": 1774396049
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "reason",
+          "npu"
+        ],
+        "socLimitations": [
+          "8 Gen 5"
+        ],
+        "date": 1774396049,
+        "sha256": "bf9bf78028512c4dce82b3d2405944bf0f08cf9384d5a140c1e8602dacd1a591"
       },
       {
         "name": "RWKV7-G1c-Roleplay 2.9B (8 Gen 2)",
@@ -1890,11 +2793,21 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/qnn/2.42-260118/rwkv7-g1c-2.9B-MiSS-Roleplay-260115-ctx8192-a16w4-8gen2.rmpack",
         "fileSize": 2026184704,
         "quantization": "W4",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["reason", "npu"],
-        "socLimitations": ["8 Gen 2"],
-        "date": 1768800102
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "reason",
+          "npu"
+        ],
+        "socLimitations": [
+          "8 Gen 2"
+        ],
+        "date": 1768800102,
+        "sha256": "2ccdb65ee9ddf41339eee4dbcb8307ca077f31493a31e8264cd88b53cd2fe02b"
       },
       {
         "name": "RWKV7-G1c-Roleplay 2.9B (8 Gen 3)",
@@ -1902,11 +2815,21 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/qnn/2.42-260118/rwkv7-g1c-2.9B-MiSS-Roleplay-260115-ctx8192-a16w4-8gen3.rmpack",
         "fileSize": 2026328064,
         "quantization": "W4",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["reason", "npu"],
-        "socLimitations": ["8 Gen 3"],
-        "date": 1768802845
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "reason",
+          "npu"
+        ],
+        "socLimitations": [
+          "8 Gen 3"
+        ],
+        "date": 1768802845,
+        "sha256": "e4da89ece9f0c4a52d072c7bfef7769ef87bbedabceb01bb0af340072d6d6428"
       },
       {
         "name": "RWKV7-G1c-Roleplay 2.9B (8s Gen 3)",
@@ -1914,11 +2837,21 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/qnn/2.42-260118/rwkv7-g1c-2.9B-MiSS-Roleplay-260115-ctx8192-a16w4-8sgen3.rmpack",
         "fileSize": 2027405312,
         "quantization": "W4",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["reason", "npu"],
-        "socLimitations": ["8s Gen 3"],
-        "date": 1768802671
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "reason",
+          "npu"
+        ],
+        "socLimitations": [
+          "8s Gen 3"
+        ],
+        "date": 1768802671,
+        "sha256": "61a7a295cd5141e92b9101fe39b0616bbf853148c314da47d727de4148df7066"
       },
       {
         "name": "RWKV7-G1c-Roleplay 2.9B (7+ Gen 3)",
@@ -1926,11 +2859,21 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/qnn/2.42-260118/rwkv7-g1c-2.9B-MiSS-Roleplay-260115-ctx8192-a16w4-8sgen3.rmpack",
         "fileSize": 2027405312,
         "quantization": "W4",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["reason", "npu"],
-        "socLimitations": ["7+ Gen 3"],
-        "date": 1768802671
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "reason",
+          "npu"
+        ],
+        "socLimitations": [
+          "7+ Gen 3"
+        ],
+        "date": 1768802671,
+        "sha256": "61a7a295cd5141e92b9101fe39b0616bbf853148c314da47d727de4148df7066"
       },
       {
         "name": "RWKV7-G1c-Roleplay 2.9B (Dimension 9500)",
@@ -1938,11 +2881,22 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/mtk_np9/260621/rwkv7-g1c-2.9B-MiSS-Roleplay-260115-ctx8192-MT6993-static-asym-a16w4-mixed-vsq32t8-sumconvtree-fusev1-splitffnv4.rmpack",
         "fileSize": 2566324224,
         "quantization": "W4",
-        "platforms": ["android"],
-        "backends": ["mtk_np9"],
-        "tags": ["reason", "npu", "batch"],
-        "socLimitations": ["Dimension 9500"],
-        "date": 1783525446
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "mtk_np9"
+        ],
+        "tags": [
+          "reason",
+          "npu",
+          "batch"
+        ],
+        "socLimitations": [
+          "Dimension 9500"
+        ],
+        "date": 1783525446,
+        "sha256": "194f994553f89ccaed1f13c6968cfa12210d629b39654594f79ec782e25df277"
       },
       {
         "name": "RWKV7-G1c-Roleplay 2.9B",
@@ -1950,10 +2904,21 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/gguf/rwkv7-g1c-2.9B-MiSS-Roleplay-260115-ctx8192-q4_k_m.gguf",
         "fileSize": 1875793856,
         "quantization": "Q6_K",
-        "platforms": ["macos", "linux", "android", "windows"],
-        "backends": ["llamacpp"],
-        "tags": ["reason", "gpu"],
-        "date": 1768915123
+        "platforms": [
+          "macos",
+          "linux",
+          "android",
+          "windows"
+        ],
+        "backends": [
+          "llamacpp"
+        ],
+        "tags": [
+          "reason",
+          "gpu"
+        ],
+        "date": 1768915123,
+        "sha256": "f1396c9fc86f9d20fdc7d974d1343d24355e4d7a7e5dd8e800352af0e92f9b68"
       },
       {
         "name": "RWKV7-G1c-Roleplay 2.9B (WebRWKV)",
@@ -1961,11 +2926,24 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/WebRWKV/rwkv7-g1c-2.9B-MiSS-Roleplay-260115-ctx8192-nf4.prefab",
         "fileSize": 2315788799,
         "quantization": "NF4",
-        "platforms": ["macos", "web", "windows", "ios"],
-        "backends": ["webRwkv"],
-        "unsupportedSocBrand": ["snapdragon"],
-        "tags": ["reason", "batch"],
-        "date": 1768915037
+        "platforms": [
+          "macos",
+          "web",
+          "windows",
+          "ios"
+        ],
+        "backends": [
+          "webRwkv"
+        ],
+        "unsupportedSocBrand": [
+          "snapdragon"
+        ],
+        "tags": [
+          "reason",
+          "batch"
+        ],
+        "date": 1768915037,
+        "sha256": "4fe5d3259a43f4b618c6183f10db80489d39488d7ab7e61e03f29589006fe3f3"
       }
     ]
   },
@@ -1976,9 +2954,19 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/multimodal/model/rwkv-vl-0.4B-260625-vision-encoder.mnn",
         "fileSize": 402661632,
         "quantization": "W8",
-        "platforms": ["macos", "linux", "android", "ios", "windows"],
-        "backends": ["mnn"],
-        "tags": ["encoder"],
+        "platforms": [
+          "macos",
+          "linux",
+          "android",
+          "ios",
+          "windows"
+        ],
+        "backends": [
+          "mnn"
+        ],
+        "tags": [
+          "encoder"
+        ],
         "date": 1782434995
       },
       {
@@ -1986,9 +2974,19 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/multimodal/model/rwkv-vl-0.4B-260625-vision-adapter.mnn",
         "fileSize": 33597608,
         "quantization": "W8",
-        "platforms": ["macos", "linux", "android", "ios", "windows"],
-        "backends": ["mnn"],
-        "tags": ["adapter"],
+        "platforms": [
+          "macos",
+          "linux",
+          "android",
+          "ios",
+          "windows"
+        ],
+        "backends": [
+          "mnn"
+        ],
+        "tags": [
+          "adapter"
+        ],
         "date": 1782435009
       },
       {
@@ -1997,9 +2995,21 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/multimodal/model/rwkv-vl-260625/rwkv-vl-0.4B-260625-q8_0.gguf",
         "fileSize": 501497920,
         "quantization": "Q8_0",
-        "platforms": ["macos", "linux", "android", "ios", "windows", "windows"],
-        "backends": ["llamacpp"],
-        "tags": ["reason", "gpu"],
+        "platforms": [
+          "macos",
+          "linux",
+          "android",
+          "ios",
+          "windows",
+          "windows"
+        ],
+        "backends": [
+          "llamacpp"
+        ],
+        "tags": [
+          "reason",
+          "gpu"
+        ],
         "date": 1782405529
       },
       {
@@ -2008,10 +3018,19 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/multimodal/model/rwkv-vl-260625/2.42-260118/rwkv-vl-0.4B-260625-a16w8-8elite.rmpack",
         "fileSize": 545378304,
         "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["npu", "core"],
-        "socLimitations": ["8 Elite"],
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "npu",
+          "core"
+        ],
+        "socLimitations": [
+          "8 Elite"
+        ],
         "date": 1782488672
       },
       {
@@ -2020,10 +3039,21 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/multimodal/model/rwkv-vl-260625/2.42-260118/rwkv-vl-0.4B-260625-a16w8-xelite-nocustomop.rmpack",
         "fileSize": 580464640,
         "quantization": "W8",
-        "platforms": ["windows"],
-        "backends": ["qnn"],
-        "tags": ["npu", "core"],
-        "socLimitations": ["X Elite", "X Plus", "X1"],
+        "platforms": [
+          "windows"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "npu",
+          "core"
+        ],
+        "socLimitations": [
+          "X Elite",
+          "X Plus",
+          "X1"
+        ],
         "date": 1782488587
       },
       {
@@ -2032,10 +3062,21 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/multimodal/model/rwkv-vl-260625/2.42-260118/rwkv-vl-0.4B-260625-a16w8-x2elite-nocustomop.rmpack",
         "fileSize": 583675904,
         "quantization": "W8",
-        "platforms": ["windows"],
-        "backends": ["qnn"],
-        "tags": ["npu", "core"],
-        "socLimitations": ["X2 Elite Extreme", "X2 Elite", "X2 Plus"],
+        "platforms": [
+          "windows"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "npu",
+          "core"
+        ],
+        "socLimitations": [
+          "X2 Elite Extreme",
+          "X2 Elite",
+          "X2 Plus"
+        ],
         "date": 1782488609
       },
       {
@@ -2044,10 +3085,19 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/multimodal/model/rwkv-vl-260625/2.42-260118/rwkv-vl-0.4B-260625-a16w8-8elitegen5.rmpack",
         "fileSize": 546271232,
         "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["npu", "core"],
-        "socLimitations": ["8 Elite Gen5"],
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "npu",
+          "core"
+        ],
+        "socLimitations": [
+          "8 Elite Gen5"
+        ],
         "date": 1782488637
       },
       {
@@ -2056,10 +3106,19 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/multimodal/model/rwkv-vl-260625/2.42-260118/rwkv-vl-0.4B-260625-a16w8-8gen5.rmpack",
         "fileSize": 545370112,
         "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["npu", "core"],
-        "socLimitations": ["8 Gen 5"],
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "npu",
+          "core"
+        ],
+        "socLimitations": [
+          "8 Gen 5"
+        ],
         "date": 1782488572
       },
       {
@@ -2068,10 +3127,19 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/multimodal/model/rwkv-vl-260625/2.42-260118/rwkv-vl-0.4B-260625-a16w8-8gen2.rmpack",
         "fileSize": 547966976,
         "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["npu", "core"],
-        "socLimitations": ["8 Gen 2"],
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "npu",
+          "core"
+        ],
+        "socLimitations": [
+          "8 Gen 2"
+        ],
         "date": 1782488658
       },
       {
@@ -2080,10 +3148,19 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/multimodal/model/rwkv-vl-260625/2.42-260118/rwkv-vl-0.4B-260625-a16w8-8gen3.rmpack",
         "fileSize": 547971072,
         "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["npu", "core"],
-        "socLimitations": ["8 Gen 3"],
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "npu",
+          "core"
+        ],
+        "socLimitations": [
+          "8 Gen 3"
+        ],
         "date": 1782488650
       },
       {
@@ -2092,10 +3169,19 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/multimodal/model/rwkv-vl-260625/2.42-260118/rwkv-vl-0.4B-260625-a16w8-8sgen3.rmpack",
         "fileSize": 548343808,
         "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["npu", "core"],
-        "socLimitations": ["8s Gen 3"],
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "npu",
+          "core"
+        ],
+        "socLimitations": [
+          "8s Gen 3"
+        ],
         "date": 1782488579
       },
       {
@@ -2104,10 +3190,19 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/multimodal/model/rwkv-vl-260625/rwkv-vl-0.4B-260625-MT6989.rmpack",
         "fileSize": 530042880,
         "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["mtk_np7"],
-        "tags": ["npu", "core"],
-        "socLimitations": ["Dimensity 9300"],
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "mtk_np7"
+        ],
+        "tags": [
+          "npu",
+          "core"
+        ],
+        "socLimitations": [
+          "Dimensity 9300"
+        ],
         "date": 1782570197
       },
       {
@@ -2116,10 +3211,19 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/mtk_np9/260621/rwkv-vl-0.4B-260625-MT6993-static-asym-a16w8-sumconvtree-fusev1-splitffnv4.rmpack",
         "fileSize": 714764288,
         "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["mtk_np9"],
-        "tags": ["npu", "core"],
-        "socLimitations": ["Dimensity 9500"],
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "mtk_np9"
+        ],
+        "tags": [
+          "npu",
+          "core"
+        ],
+        "socLimitations": [
+          "Dimensity 9500"
+        ],
         "date": 1783520411
       },
       {
@@ -2128,9 +3232,20 @@
         "fileSize": 402661092,
         "sha256": "aee85cab60053ceeba01d344835a990a080f5de7370520c5b6713070e8374e1b",
         "quantization": "W8",
-        "platforms": ["macos", "linux", "android", "ios", "windows"],
-        "backends": ["mnn"],
-        "tags": ["encoder", "thinking"],
+        "platforms": [
+          "macos",
+          "linux",
+          "android",
+          "ios",
+          "windows"
+        ],
+        "backends": [
+          "mnn"
+        ],
+        "tags": [
+          "encoder",
+          "thinking"
+        ],
         "date": 1787179642
       },
       {
@@ -2139,9 +3254,20 @@
         "fileSize": 100743264,
         "sha256": "39ce766a950ea71d6478f1bf5a822417823235504436956c5963de6afe8f31aa",
         "quantization": "W8",
-        "platforms": ["macos", "linux", "android", "ios", "windows"],
-        "backends": ["mnn"],
-        "tags": ["adapter", "thinking"],
+        "platforms": [
+          "macos",
+          "linux",
+          "android",
+          "ios",
+          "windows"
+        ],
+        "backends": [
+          "mnn"
+        ],
+        "tags": [
+          "adapter",
+          "thinking"
+        ],
         "date": 1787179894
       },
       {
@@ -2151,9 +3277,21 @@
         "fileSize": 1655185536,
         "sha256": "7a2e5e515638fdf67c3a4bee7664c722e8a7d5be6da847ca44ef270e63344676",
         "quantization": "Q8_0",
-        "platforms": ["macos", "linux", "android", "ios", "windows"],
-        "backends": ["llamacpp"],
-        "tags": ["reason", "gpu", "thinking"],
+        "platforms": [
+          "macos",
+          "linux",
+          "android",
+          "ios",
+          "windows"
+        ],
+        "backends": [
+          "llamacpp"
+        ],
+        "tags": [
+          "reason",
+          "gpu",
+          "thinking"
+        ],
         "date": 1787179382
       },
       {
@@ -2163,10 +3301,20 @@
         "fileSize": 1714044928,
         "sha256": "93c6a0d4bb86f2c8364a31fad8b05e2c0f4a9f5d0b57d7b8c6b6c7109eaa3f9c",
         "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["npu", "core", "thinking"],
-        "socLimitations": ["8 Elite"],
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "npu",
+          "core",
+          "thinking"
+        ],
+        "socLimitations": [
+          "8 Elite"
+        ],
         "date": 1787234735
       },
       {
@@ -2176,10 +3324,20 @@
         "fileSize": 1722880000,
         "sha256": "5343ec1af812416ea9821700210c8350f397bfb857b47b9a6f46313473f5bbdc",
         "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["npu", "core", "thinking"],
-        "socLimitations": ["8 Elite Gen5"],
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "npu",
+          "core",
+          "thinking"
+        ],
+        "socLimitations": [
+          "8 Elite Gen5"
+        ],
         "date": 1787234763
       },
       {
@@ -2189,10 +3347,20 @@
         "fileSize": 1714008064,
         "sha256": "2b60e49a845f3729b5d6975e1f2d97c119d84cd22d092aaa74dbd905a0aa4687",
         "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["npu", "core", "thinking"],
-        "socLimitations": ["8 Gen 5"],
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "npu",
+          "core",
+          "thinking"
+        ],
+        "socLimitations": [
+          "8 Gen 5"
+        ],
         "date": 1787234779
       },
       {
@@ -2202,10 +3370,20 @@
         "fileSize": 1717440512,
         "sha256": "f16712ce232837b2b4df4d0c84aef831d1174c2aff8f911bd7aafaf4ebe9ee05",
         "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["npu", "core", "thinking"],
-        "socLimitations": ["8 Gen 2"],
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "npu",
+          "core",
+          "thinking"
+        ],
+        "socLimitations": [
+          "8 Gen 2"
+        ],
         "date": 1787234804
       },
       {
@@ -2215,10 +3393,20 @@
         "fileSize": 1717542912,
         "sha256": "604d06f79104c94e87ae0819b4a6063006387be2a6b0b565c8ad0a4f6780aab9",
         "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["npu", "core", "thinking"],
-        "socLimitations": ["8 Gen 3"],
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "npu",
+          "core",
+          "thinking"
+        ],
+        "socLimitations": [
+          "8 Gen 3"
+        ],
         "date": 1787234822
       },
       {
@@ -2228,10 +3416,20 @@
         "fileSize": 1717764096,
         "sha256": "50886b93313c007275fd42cb0c70454a48af857446ec92058cbec39c29bc672c",
         "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["npu", "core", "thinking"],
-        "socLimitations": ["8s Gen 3"],
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "npu",
+          "core",
+          "thinking"
+        ],
+        "socLimitations": [
+          "8s Gen 3"
+        ],
         "date": 1787234840
       },
       {
@@ -2241,10 +3439,22 @@
         "fileSize": 1744568320,
         "sha256": "15cd17cd09fd89f5d079f1d57fac1a9ce2b37e882bdd3dadd958aa0e424d8910",
         "quantization": "W8",
-        "platforms": ["windows"],
-        "backends": ["qnn"],
-        "tags": ["npu", "core", "thinking"],
-        "socLimitations": ["X Elite", "X Plus", "X1"],
+        "platforms": [
+          "windows"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "npu",
+          "core",
+          "thinking"
+        ],
+        "socLimitations": [
+          "X Elite",
+          "X Plus",
+          "X1"
+        ],
         "date": 1787234870
       },
       {
@@ -2254,10 +3464,22 @@
         "fileSize": 1755607040,
         "sha256": "6d5e0953a5249e74c741d1c14056c30196f5b19928a59ccd631d358c5e73f5a8",
         "quantization": "W8",
-        "platforms": ["windows"],
-        "backends": ["qnn"],
-        "tags": ["npu", "core", "thinking"],
-        "socLimitations": ["X2 Elite Extreme", "X2 Elite", "X2 Plus"],
+        "platforms": [
+          "windows"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "npu",
+          "core",
+          "thinking"
+        ],
+        "socLimitations": [
+          "X2 Elite Extreme",
+          "X2 Elite",
+          "X2 Plus"
+        ],
         "date": 1787235262
       },
       {
@@ -2267,10 +3489,20 @@
         "fileSize": 1676345344,
         "sha256": "c8828f66f5a4172bda4009ede646c9860685db7dca7a2a65d98d2521f574c34f",
         "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["mtk_np7"],
-        "tags": ["npu", "core", "thinking"],
-        "socLimitations": ["Dimensity 9300"],
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "mtk_np7"
+        ],
+        "tags": [
+          "npu",
+          "core",
+          "thinking"
+        ],
+        "socLimitations": [
+          "Dimensity 9300"
+        ],
         "date": 1787235368
       },
       {
@@ -2280,10 +3512,20 @@
         "fileSize": 1951059968,
         "sha256": "6fa72f5a42390fb12235dc31e49a60313b8d37a4e5ec63019b543f4162f6f9d5",
         "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["mtk_np9"],
-        "tags": ["npu", "core", "thinking"],
-        "socLimitations": ["Dimensity 9500"],
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "mtk_np9"
+        ],
+        "tags": [
+          "npu",
+          "core",
+          "thinking"
+        ],
+        "socLimitations": [
+          "Dimensity 9500"
+        ],
         "date": 1787235754
       }
     ]
@@ -2296,11 +3538,22 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/multimodal/sparktts/2.42-260118/rwkv7-0.4B-g1-respark-voice-tunable_ipa-a16w8-8elitegen5.rmpack",
         "fileSize": 503140352,
         "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["npu", "core", "spark"],
-        "socLimitations": ["8 Elite Gen5"],
-        "date": 1768757151
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "npu",
+          "core",
+          "spark"
+        ],
+        "socLimitations": [
+          "8 Elite Gen5"
+        ],
+        "date": 1768757151,
+        "sha256": "2e94aa65700a74935ed0be098d90fdffda0d453100ae97feb7349222c6fe3431"
       },
       {
         "name": "RWKV7 SparkTTS 0.4B (8 Gen 5) 🇨🇳🇺🇸🇯🇵",
@@ -2308,11 +3561,22 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/multimodal/sparktts/2.42-260118/rwkv7-0.4B-g1-respark-voice-tunable_ipa-a16w8-8gen5.rmpack",
         "fileSize": 502738944,
         "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["npu", "core", "spark"],
-        "socLimitations": ["8 Gen 5"],
-        "date": 1774395862
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "npu",
+          "core",
+          "spark"
+        ],
+        "socLimitations": [
+          "8 Gen 5"
+        ],
+        "date": 1774395862,
+        "sha256": "76417c6397cd560992050d904e1b43777ff1efc0177cc088127f7cbe51a2aa6e"
       },
       {
         "name": "RWKV7 SparkTTS 0.4B (8 Elite) 🇨🇳🇺🇸🇯🇵",
@@ -2320,11 +3584,22 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/multimodal/sparktts/2.42-260118/rwkv7-0.4B-g1-respark-voice-tunable_ipa-a16w8-8elite.rmpack",
         "fileSize": 502743040,
         "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["npu", "core", "spark"],
-        "socLimitations": ["8 Elite"],
-        "date": 1768754809
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "npu",
+          "core",
+          "spark"
+        ],
+        "socLimitations": [
+          "8 Elite"
+        ],
+        "date": 1768754809,
+        "sha256": "18b2e8c3cb90111892d1313cda9274f3f374682d80bf5ba7dfd650ced2a4d299"
       },
       {
         "name": "RWKV7 SparkTTS 0.4B (X Elite) 🇨🇳🇺🇸🇯🇵",
@@ -2332,11 +3607,24 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/multimodal/sparktts/2.42-260118/rwkv7-0.4B-g1-respark-voice-tunable_ipa-a16w8-nocustomop-xelite.rmpack",
         "fileSize": 520499200,
         "quantization": "W8",
-        "platforms": ["windows"],
-        "backends": ["qnn"],
-        "tags": ["npu", "core", "spark"],
-        "socLimitations": ["X Elite", "X Plus", "X1"],
-        "date": 1769780396
+        "platforms": [
+          "windows"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "npu",
+          "core",
+          "spark"
+        ],
+        "socLimitations": [
+          "X Elite",
+          "X Plus",
+          "X1"
+        ],
+        "date": 1769780396,
+        "sha256": "feecbadfab39b0bd2fcf734072175a619e6de203e2d045f2df33c809c3272e6d"
       },
       {
         "name": "RWKV7 SparkTTS 0.4B (X2 Elite) 🇨🇳🇺🇸🇯🇵",
@@ -2344,11 +3632,24 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/multimodal/sparktts/2.42-260118/rwkv7-0.4B-g1-respark-voice-tunable_ipa-a16w8-nocustomop-x2elite.rmpack",
         "fileSize": 521506816,
         "quantization": "W8",
-        "platforms": ["windows"],
-        "backends": ["qnn"],
-        "tags": ["npu", "core", "spark"],
-        "socLimitations": ["X2 Elite Extreme", "X2 Elite", "X2 Plus"],
-        "date": 1777766077
+        "platforms": [
+          "windows"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "npu",
+          "core",
+          "spark"
+        ],
+        "socLimitations": [
+          "X2 Elite Extreme",
+          "X2 Elite",
+          "X2 Plus"
+        ],
+        "date": 1777766077,
+        "sha256": "ede54d4292b230820685be66e5139615842340f43d9cc58804156944b8b98c79"
       },
       {
         "name": "RWKV7 SparkTTS 0.4B (8 Gen 3) 🇨🇳🇺🇸🇯🇵",
@@ -2356,11 +3657,22 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/multimodal/sparktts/2.42-260118/rwkv7-0.4B-g1-respark-voice-tunable_ipa-a16w8-8gen3.rmpack",
         "fileSize": 504598528,
         "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["npu", "core", "spark"],
-        "socLimitations": ["8 Gen 3"],
-        "date": 1768753685
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "npu",
+          "core",
+          "spark"
+        ],
+        "socLimitations": [
+          "8 Gen 3"
+        ],
+        "date": 1768753685,
+        "sha256": "ba20c67d89fc787956b3a961c11ba4473f3ca3278db7a16d1d61d5de7964ddd4"
       },
       {
         "name": "RWKV7 SparkTTS 0.4B (8s Gen 3) 🇨🇳🇺🇸🇯🇵",
@@ -2368,11 +3680,22 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/multimodal/sparktts/2.42-260118/rwkv7-0.4B-g1-respark-voice-tunable_ipa-a16w8-8sgen3.rmpack",
         "fileSize": 504664064,
         "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["npu", "core", "spark"],
-        "socLimitations": ["8s Gen 3"],
-        "date": 1768753706
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "npu",
+          "core",
+          "spark"
+        ],
+        "socLimitations": [
+          "8s Gen 3"
+        ],
+        "date": 1768753706,
+        "sha256": "09c761615b8f3279318ea996f09ba8f3686f3b83c2c0a56bec137a04a5000dfb"
       },
       {
         "name": "RWKV7 SparkTTS 0.4B (7+ Gen 3) 🇨🇳🇺🇸🇯🇵",
@@ -2380,11 +3703,22 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/multimodal/sparktts/2.42-260118/rwkv7-0.4B-g1-respark-voice-tunable_ipa-a16w8-8sgen3.rmpack",
         "fileSize": 504664064,
         "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["npu", "core", "spark"],
-        "socLimitations": ["7+ Gen 3"],
-        "date": 1768753706
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "npu",
+          "core",
+          "spark"
+        ],
+        "socLimitations": [
+          "7+ Gen 3"
+        ],
+        "date": 1768753706,
+        "sha256": "09c761615b8f3279318ea996f09ba8f3686f3b83c2c0a56bec137a04a5000dfb"
       },
       {
         "name": "RWKV7 SparkTTS 0.4B (8 Gen 2) 🇨🇳🇺🇸🇯🇵",
@@ -2392,11 +3726,22 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/multimodal/sparktts/2.42-260118/rwkv7-0.4B-g1-respark-voice-tunable_ipa-a16w8-8gen2.rmpack",
         "fileSize": 504598528,
         "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["npu", "core", "spark"],
-        "socLimitations": ["8 Gen 2"],
-        "date": 1769673681
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "npu",
+          "core",
+          "spark"
+        ],
+        "socLimitations": [
+          "8 Gen 2"
+        ],
+        "date": 1769673681,
+        "sha256": "5330177817793da2d0c92ea58faf40afcf32742cdc9e611f258d36472ff7eb2b"
       },
       {
         "name": "RWKV7 SparkTTS 0.4B 🇨🇳🇺🇸🇯🇵",
@@ -2404,10 +3749,21 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/multimodal/sparktts/rwkv7-0.4B-g1-respark-voice-tunable_ipa-f16.st",
         "fileSize": 952345792,
         "quantization": "FP16",
-        "platforms": ["ios", "macos", "windows", "linux"],
-        "backends": ["webrwkv"],
-        "tags": ["core", "spark"],
-        "date": 1755592162
+        "platforms": [
+          "ios",
+          "macos",
+          "windows",
+          "linux"
+        ],
+        "backends": [
+          "webrwkv"
+        ],
+        "tags": [
+          "core",
+          "spark"
+        ],
+        "date": 1755592162,
+        "sha256": "80efdc213f5e280a5a59a0a72efb0640ad5fe963326ba796b36ff38848dc0a08"
       },
       {
         "name": "RWKV7 SparkTTS 0.4B 🇨🇳🇺🇸🇯🇵",
@@ -2415,10 +3771,24 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/multimodal/sparktts/rwkv7-0.4B-g1-respark-voice-tunable_ipa-q8_0.gguf",
         "fileSize": 528865856,
         "quantization": "FP16",
-        "platforms": ["android", "ios", "macos", "windows", "linux", "windows"],
-        "backends": ["llamacpp"],
-        "tags": ["gpu", "core", "spark"],
-        "date": 1755582128
+        "platforms": [
+          "android",
+          "ios",
+          "macos",
+          "windows",
+          "linux",
+          "windows"
+        ],
+        "backends": [
+          "llamacpp"
+        ],
+        "tags": [
+          "gpu",
+          "core",
+          "spark"
+        ],
+        "date": 1755582128,
+        "sha256": "6c5d591b80d0f0015b34df475c7e141eaa62293a3934c03824f194fd3f6ec31b"
       },
       {
         "name": "RWKV7 SparkTTS 0.1B (8 Elite Gen5) 🇨🇳🇺🇸🇯🇵",
@@ -2426,11 +3796,22 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/multimodal/sparktts/2.42-260118/rwkv7-0.1B-g1-respark-voice-tunable_ipa-a16w8-8elitegen5.rmpack",
         "fileSize": 224112640,
         "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["npu", "core", "spark"],
-        "socLimitations": ["8 Elite Gen5"],
-        "date": 1768755257
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "npu",
+          "core",
+          "spark"
+        ],
+        "socLimitations": [
+          "8 Elite Gen5"
+        ],
+        "date": 1768755257,
+        "sha256": "bc0037a9d4859a7e7fd894545db6fa7b910af84bd59334cc31e61a7e19833894"
       },
       {
         "name": "RWKV7 SparkTTS 0.1B (8 Gen 5) 🇨🇳🇺🇸🇯🇵",
@@ -2438,11 +3819,22 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/multimodal/sparktts/2.42-260118/rwkv7-0.1B-g1-respark-voice-tunable_ipa-a16w8-8gen5.rmpack",
         "fileSize": 223981568,
         "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["npu", "core", "spark"],
-        "socLimitations": ["8 Gen 5"],
-        "date": 1774395594
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "npu",
+          "core",
+          "spark"
+        ],
+        "socLimitations": [
+          "8 Gen 5"
+        ],
+        "date": 1774395594,
+        "sha256": "e9558b09f7d50af880824ffd5160df443ea94ca2ccc60259af6034fa9548289b"
       },
       {
         "name": "RWKV7 SparkTTS 0.1B (8 Elite) 🇨🇳🇺🇸🇯🇵",
@@ -2450,11 +3842,22 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/multimodal/sparktts/2.42-260118/rwkv7-0.1B-g1-respark-voice-tunable_ipa-a16w8-8elite.rmpack",
         "fileSize": 223969280,
         "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["npu", "core", "spark"],
-        "socLimitations": ["8 Elite"],
-        "date": 1768753558
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "npu",
+          "core",
+          "spark"
+        ],
+        "socLimitations": [
+          "8 Elite"
+        ],
+        "date": 1768753558,
+        "sha256": "42d06fbb18f7fc73a7a77b3adb98b68becf300142a02f6d1ab93e433bad8f6ef"
       },
       {
         "name": "RWKV7 SparkTTS 0.1B (X Elite) 🇨🇳🇺🇸🇯🇵",
@@ -2462,11 +3865,24 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/multimodal/sparktts/2.42-260118/rwkv7-0.1B-g1-respark-voice-tunable_ipa-a16w8-nocustomop-xelite.rmpack",
         "fileSize": 230985728,
         "quantization": "W8",
-        "platforms": ["windows"],
-        "backends": ["qnn"],
-        "tags": ["npu", "core", "spark"],
-        "socLimitations": ["X Elite", "X Plus", "X1"],
-        "date": 1769780063
+        "platforms": [
+          "windows"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "npu",
+          "core",
+          "spark"
+        ],
+        "socLimitations": [
+          "X Elite",
+          "X Plus",
+          "X1"
+        ],
+        "date": 1769780063,
+        "sha256": "49a5e9a59f0e5498256eb3369fd639b41bfd3065fdd6675bc179b0a7081ce42e"
       },
       {
         "name": "RWKV7 SparkTTS 0.1B (X2 Elite) 🇨🇳🇺🇸🇯🇵",
@@ -2474,11 +3890,24 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/multimodal/sparktts/2.42-260118/rwkv7-0.1B-g1-respark-voice-tunable_ipa-a16w8-nocustomop-x2elite.rmpack",
         "fileSize": 231309312,
         "quantization": "W8",
-        "platforms": ["windows"],
-        "backends": ["qnn"],
-        "tags": ["npu", "core", "spark"],
-        "socLimitations": ["X2 Elite Extreme", "X2 Elite", "X2 Plus"],
-        "date": 1777765751
+        "platforms": [
+          "windows"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "npu",
+          "core",
+          "spark"
+        ],
+        "socLimitations": [
+          "X2 Elite Extreme",
+          "X2 Elite",
+          "X2 Plus"
+        ],
+        "date": 1777765751,
+        "sha256": "b0852ed9c543e5af5712ef341dadd774eea02beb89a6e1e60ce215326392badb"
       },
       {
         "name": "RWKV7 SparkTTS 0.1B (8 Gen 3) 🇨🇳🇺🇸🇯🇵",
@@ -2486,11 +3915,22 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/multimodal/sparktts/2.42-260118/rwkv7-0.1B-g1-respark-voice-tunable_ipa-a16w8-8gen3.rmpack",
         "fileSize": 224710656,
         "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["npu", "core", "spark"],
-        "socLimitations": ["8 Gen 3"],
-        "date": 1768753730
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "npu",
+          "core",
+          "spark"
+        ],
+        "socLimitations": [
+          "8 Gen 3"
+        ],
+        "date": 1768753730,
+        "sha256": "f6d9902c349c47b094dd50252911acbdef629c8de7964d49197aa53f3a942e78"
       },
       {
         "name": "RWKV7 SparkTTS 0.1B (8s Gen 3) 🇨🇳🇺🇸🇯🇵",
@@ -2498,11 +3938,22 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/multimodal/sparktts/2.42-260118/rwkv7-0.1B-g1-respark-voice-tunable_ipa-a16w8-8sgen3.rmpack",
         "fileSize": 224776192,
         "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["npu", "core", "spark"],
-        "socLimitations": ["8s Gen 3"],
-        "date": 1768750128
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "npu",
+          "core",
+          "spark"
+        ],
+        "socLimitations": [
+          "8s Gen 3"
+        ],
+        "date": 1768750128,
+        "sha256": "7bfa17c467befcfc3bd4ab1ed82eba490fbb98a07195a4dfeeec6e748fe4f1e4"
       },
       {
         "name": "RWKV7 SparkTTS 0.1B (7+ Gen 3) 🇨🇳🇺🇸🇯🇵",
@@ -2510,11 +3961,22 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/multimodal/sparktts/2.42-260118/rwkv7-0.1B-g1-respark-voice-tunable_ipa-a16w8-8sgen3.rmpack",
         "fileSize": 224776192,
         "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["npu", "core", "spark"],
-        "socLimitations": ["7+ Gen 3"],
-        "date": 1768750128
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "npu",
+          "core",
+          "spark"
+        ],
+        "socLimitations": [
+          "7+ Gen 3"
+        ],
+        "date": 1768750128,
+        "sha256": "7bfa17c467befcfc3bd4ab1ed82eba490fbb98a07195a4dfeeec6e748fe4f1e4"
       },
       {
         "name": "RWKV7 SparkTTS 0.1B (8 Gen 2) 🇨🇳🇺🇸🇯🇵",
@@ -2522,11 +3984,22 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/multimodal/sparktts/2.42-260118/rwkv7-0.1B-g1-respark-voice-tunable_ipa-a16w8-8gen2.rmpack",
         "fileSize": 224714752,
         "quantization": "W8",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["npu", "core", "spark"],
-        "socLimitations": ["8 Gen 2"],
-        "date": 1768755731
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "npu",
+          "core",
+          "spark"
+        ],
+        "socLimitations": [
+          "8 Gen 2"
+        ],
+        "date": 1768755731,
+        "sha256": "4d727828cadc8f3f32e00fbfb798259f2eb79402d93924b879e48ff8acd14597"
       },
       {
         "name": "RWKV7 SparkTTS 0.1B 🇨🇳🇺🇸🇯🇵",
@@ -2534,10 +4007,21 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/multimodal/sparktts/rwkv7-0.1B-g1-respark-voice-tunable-ipa-f16.st",
         "fileSize": 420157752,
         "quantization": "FP16",
-        "platforms": ["ios", "macos", "windows", "linux"],
-        "backends": ["webrwkv"],
-        "tags": ["core", "spark"],
-        "date": 1756702587
+        "platforms": [
+          "ios",
+          "macos",
+          "windows",
+          "linux"
+        ],
+        "backends": [
+          "webrwkv"
+        ],
+        "tags": [
+          "core",
+          "spark"
+        ],
+        "date": 1756702587,
+        "sha256": "4136957bbb6335e26a0e4c073d9d87858fa9e85293be600ecfe2243e9fe6bf12"
       },
       {
         "name": "RWKV7 SparkTTS 0.1B 🇨🇳🇺🇸🇯🇵",
@@ -2545,33 +4029,74 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/multimodal/sparktts/rwkv7-0.1B-g1-respark-voice-tunable-ipa-q8_0.gguf",
         "fileSize": 233002304,
         "quantization": "Q8_0",
-        "platforms": ["android", "ios", "macos", "windows", "linux", "windows"],
-        "backends": ["llamacpp"],
-        "tags": ["gpu", "core", "spark"],
-        "date": 1756702874
+        "platforms": [
+          "android",
+          "ios",
+          "macos",
+          "windows",
+          "linux",
+          "windows"
+        ],
+        "backends": [
+          "llamacpp"
+        ],
+        "tags": [
+          "gpu",
+          "core",
+          "spark"
+        ],
+        "date": 1756702874,
+        "sha256": "0de871ed5ee4a51f9d61d82f333811748e444c937cb26d1cbdbec133eec50f50"
       },
       {
         "name": "wav2vec2-large-xlsr-53.mnn",
         "url": "mollysama/rwkv-mobile-models/resolve/main/multimodal/sparktts/wav2vec2-large-xlsr-53.mnn",
         "fileSize": 858931436,
-        "tags": ["spark", "wav2vec2"],
-        "platforms": ["ios", "macos", "windows", "linux", "android"],
+        "tags": [
+          "spark",
+          "wav2vec2"
+        ],
+        "platforms": [
+          "ios",
+          "macos",
+          "windows",
+          "linux",
+          "android"
+        ],
         "date": 1752725619
       },
       {
         "name": "BiCodecDetokenize.mnn",
         "url": "mollysama/rwkv-mobile-models/resolve/main/multimodal/sparktts/BiCodecDetokenize.mnn",
         "fileSize": 193038036,
-        "tags": ["spark", "detokenize"],
-        "platforms": ["ios", "macos", "windows", "linux", "android"],
+        "tags": [
+          "spark",
+          "detokenize"
+        ],
+        "platforms": [
+          "ios",
+          "macos",
+          "windows",
+          "linux",
+          "android"
+        ],
         "date": 1752725619
       },
       {
         "name": "BiCodecTokenize.mnn",
         "url": "mollysama/rwkv-mobile-models/resolve/main/multimodal/sparktts/BiCodecTokenize.mnn",
         "fileSize": 146010460,
-        "tags": ["spark", "tokenize"],
-        "platforms": ["ios", "macos", "windows", "linux", "android"],
+        "tags": [
+          "spark",
+          "tokenize"
+        ],
+        "platforms": [
+          "ios",
+          "macos",
+          "windows",
+          "linux",
+          "android"
+        ],
         "date": 1752725619
       }
     ]
@@ -2587,10 +4112,18 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/demos/sudoku/qnn2.39-251016/sudoku_rwkv-v7-20241120-fp16-8elitegen5.bin",
         "fileSize": 32358400,
         "quantization": "FP16",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["npu"],
-        "socLimitations": ["8 Elite Gen5"],
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "npu"
+        ],
+        "socLimitations": [
+          "8 Elite Gen5"
+        ],
         "date": 1761295426
       },
       {
@@ -2599,10 +4132,18 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/demos/sudoku/qnn2.39-251016/sudoku_rwkv-v7-20241120-fp16-8elite.bin",
         "fileSize": 32014336,
         "quantization": "FP16",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["npu"],
-        "socLimitations": ["8 Elite"],
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "npu"
+        ],
+        "socLimitations": [
+          "8 Elite"
+        ],
         "date": 1761295426
       },
       {
@@ -2611,10 +4152,18 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/demos/sudoku/qnn2.39-251016/sudoku_rwkv-v7-20241120-fp16-8gen3.bin",
         "fileSize": 32067584,
         "quantization": "FP16",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["npu"],
-        "socLimitations": ["8 Gen 3"],
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "npu"
+        ],
+        "socLimitations": [
+          "8 Gen 3"
+        ],
         "date": 1761295426
       },
       {
@@ -2623,10 +4172,18 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/demos/sudoku/qnn2.39-251016/sudoku_rwkv-v7-20241120-fp16-8gen2.bin",
         "fileSize": 32055296,
         "quantization": "FP16",
-        "platforms": ["android"],
-        "backends": ["qnn"],
-        "tags": ["npu"],
-        "socLimitations": ["8 Gen 2"],
+        "platforms": [
+          "android"
+        ],
+        "backends": [
+          "qnn"
+        ],
+        "tags": [
+          "npu"
+        ],
+        "socLimitations": [
+          "8 Gen 2"
+        ],
         "date": 1761295426
       },
       {
@@ -2635,9 +4192,19 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/demos/sudoku/sudoku_rwkv_20241120_ncnn.bin",
         "fileSize": 23879004,
         "quantization": "FP16",
-        "platforms": ["android", "ios", "macos", "windows", "linux"],
-        "backends": ["ncnn"],
-        "tags": ["cpu"],
+        "platforms": [
+          "android",
+          "ios",
+          "macos",
+          "windows",
+          "linux"
+        ],
+        "backends": [
+          "ncnn"
+        ],
+        "tags": [
+          "cpu"
+        ],
         "date": 1747188871
       },
       {
@@ -2646,9 +4213,18 @@
         "url": "mollysama/rwkv-mobile-models/resolve/main/demos/sudoku/sudoku_rwkv-v7-20241120-webrwkv.st",
         "fileSize": 26948008,
         "quantization": "FP16",
-        "platforms": ["ios", "macos", "windows", "linux"],
-        "backends": ["webRwkv"],
-        "unsupportedSocBrand": ["snapdragon"],
+        "platforms": [
+          "ios",
+          "macos",
+          "windows",
+          "linux"
+        ],
+        "backends": [
+          "webRwkv"
+        ],
+        "unsupportedSocBrand": [
+          "snapdragon"
+        ],
         "tags": [],
         "date": 1761295500
       }
