@@ -127,6 +127,13 @@ remote configuration. `FileInfo` parsing and remote-store filtering then use
 the rows for model visibility, compatibility, local-file recognition, download
 identity, and integrity metadata.
 
+Exclude MediaTek-specific 7.2B and 13.3B model entries from the active
+download catalogs, including the online `latest.json`, all published build
+configurations, and the bundled fallback for future releases. This includes
+MTK backends and MediaTek-only SoC rows. Preserve generic model entries,
+other vendors, and other sizes. Apply the exclusion to catalog rows so
+existing app versions pick up the change through their usual config refresh.
+
 Every maintained `chat.model_config` row must declare at least one platform.
 When a platform update leaves `platforms: []`, remove the entire model row
 from the catalog instead of retaining an entry without a consumer.
