@@ -1083,5 +1083,14 @@
   "web_search_report_full_response": "전체 응답",
   "web_search_report_response_missing": "이 검색의 전체 API 응답이 기록되지 않았습니다. 저장된 참고 자료만 표시합니다.",
   "web_search_report_request_details": "요청 세부 정보",
-  "web_search_session_key_notice": "키는 앱 실행 중 메모리에만 유지되며 디스크나 시스템 키체인에 저장되지 않습니다. 앱을 다시 시작하면 다시 입력해야 합니다."
+  "web_search_session_key_notice": "키는 앱 실행 중 메모리에만 유지되며 디스크나 시스템 키체인에 저장되지 않습니다. 앱을 다시 시작하면 다시 입력해야 합니다.",
+  "apple_speculative_decode": "추측 디코딩",
+  "apple_in_development": "개발 중",
+  "apple_decode_hint": "주 모델이 예측을 검증합니다. 일부 대화에서는 더 느릴 수 있습니다.",
+  "apple_draft_confirm": "추측 디코딩에는 G1d 0.1B 초안 모델(약 181 MB)이 필요합니다. 다운로드한 후에는 오프라인에서도 사용할 수 있습니다. 일반 채팅에는 필요하지 않습니다. 지금 다운로드할까요?",
+  "apple_draft_checking": "초안 모델 확인 중…",
+  "apple_draft_missing": "초안 모델을 사용할 수 없어 Metal로 전환했습니다. 추측 디코딩을 다시 선택하여 다운로드하세요.",
+  "apple_decode_reload": "모드를 바꾸면 모델을 다시 로드합니다.",
+  "apple_decode_single": "단일 응답 모드에서 가속을 사용할 수 있습니다.",
+  "apple_decode_fallback": "Metal을 사용할 수 없어 MLX로 전환했습니다."
 }

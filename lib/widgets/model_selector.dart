@@ -89,6 +89,7 @@ class ModelSelector extends ConsumerStatefulWidget {
     };
 
     final afterHide = (_) {
+      P.rwkvModel.cancelDraftDownload();
       _preferredDemoType = null;
       P.remote.modelSelectorShown.q = false;
     };

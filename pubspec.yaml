@@ -1,7 +1,7 @@
 name: zone
 description: "An app to show RWKV model in mobile app. Developed with Flutter."
 publish_to: "none"
-version: 4.9.3+768
+version: 4.9.4+769
 
 # SPEC-RWKV-FLUTTER-BASELINE
 environment:
@@ -76,6 +76,7 @@ dependencies:
 
   adaptive_dialog:
   archive: ^4.6.0
+  ffi: ^2.2.0
   audioplayers:
   background_downloader:
   cached_network_image: ^3.4.1

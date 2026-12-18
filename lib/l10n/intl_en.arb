@@ -1083,5 +1083,14 @@
   "web_search_report_full_response": "Full response",
   "web_search_report_response_missing": "No complete API response was recorded for this search. Saved references are shown when available.",
   "web_search_report_request_details": "Request details",
-  "web_search_session_key_notice": "Keys are kept only while RWKV Chat is running. They are not saved to disk or the system keychain. Enter them again after restarting."
+  "web_search_session_key_notice": "Keys are kept only while RWKV Chat is running. They are not saved to disk or the system keychain. Enter them again after restarting.",
+  "apple_speculative_decode": "Speculative decoding",
+  "apple_in_development": "In development",
+  "apple_decode_hint": "The main model checks each prediction. Some chats may be slower.",
+  "apple_draft_confirm": "Speculative decoding needs the G1d 0.1B draft model (about 181 MB). It works offline after download. Regular chat does not need it. Download now?",
+  "apple_draft_checking": "Verifying draft model…",
+  "apple_draft_missing": "Draft model unavailable. Using Metal. Select speculative decoding again to download it.",
+  "apple_decode_reload": "Switching modes reloads the model.",
+  "apple_decode_single": "Use a single reply to enable acceleration.",
+  "apple_decode_fallback": "Metal is unavailable. Using MLX."
 }

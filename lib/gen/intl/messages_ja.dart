@@ -521,6 +521,29 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "appearance": MessageLookupByLibrary.simpleMessage("外観"),
     "appearance_mode": MessageLookupByLibrary.simpleMessage("外観モード"),
+    "apple_decode_fallback": MessageLookupByLibrary.simpleMessage(
+      "Metal を利用できないため MLX に切り替えました。",
+    ),
+    "apple_decode_hint": MessageLookupByLibrary.simpleMessage(
+      "メインモデルが予測を検証します。会話によっては遅くなることがあります。",
+    ),
+    "apple_decode_reload": MessageLookupByLibrary.simpleMessage(
+      "モード変更時にモデルを再読み込みします。",
+    ),
+    "apple_decode_single": MessageLookupByLibrary.simpleMessage(
+      "高速化は単一回答で利用できます。",
+    ),
+    "apple_draft_checking": MessageLookupByLibrary.simpleMessage(
+      "ドラフトモデルを検証中…",
+    ),
+    "apple_draft_confirm": MessageLookupByLibrary.simpleMessage(
+      "投機的デコードには G1d 0.1B ドラフトモデル（約181 MB）が必要です。ダウンロード後はオフラインで使えます。通常のチャットには不要です。今すぐダウンロードしますか？",
+    ),
+    "apple_draft_missing": MessageLookupByLibrary.simpleMessage(
+      "ドラフトモデルが使えないため Metal に切り替えました。投機的デコードを再度選ぶとダウンロードできます。",
+    ),
+    "apple_in_development": MessageLookupByLibrary.simpleMessage("開発中"),
+    "apple_speculative_decode": MessageLookupByLibrary.simpleMessage("投機的デコード"),
     "application_cache_cleared": MessageLookupByLibrary.simpleMessage(
       "キャッシュをクリアしました。完全に反映するにはアプリを再起動してください。",
     ),
@@ -701,9 +724,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "clear_application_cache": MessageLookupByLibrary.simpleMessage(
       "キャッシュをクリア",
     ),
-    "clear_application_cache_confirmation": MessageLookupByLibrary.simpleMessage(
-      "アプリ設定とローカル設定キャッシュをクリアしますか？チャット履歴、エクスポートファイル、重みファイルは削除されません。カスタムモデルフォルダのリンクは保持されます。",
-    ),
+    "clear_application_cache_confirmation":
+        MessageLookupByLibrary.simpleMessage(
+          "アプリ設定とローカル設定キャッシュをクリアしますか？チャット履歴、エクスポートファイル、重みファイルは削除されません。カスタムモデルフォルダのリンクは保持されます。",
+        ),
     "clear_memory_cache": MessageLookupByLibrary.simpleMessage("メモリキャッシュをクリア"),
     "clear_text": MessageLookupByLibrary.simpleMessage("テキストを消去"),
     "click_here_to_select_a_new_model": MessageLookupByLibrary.simpleMessage(

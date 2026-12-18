@@ -160,9 +160,16 @@ extension $RWKVGeneration on _RWKVGeneration {
 
     _cancelTokensTimer();
 
-    final ms = 47 * sqrt(effectiveBatchSize.toDouble());
+    final interval = Duration(milliseconds: (47 * sqrt(effectiveBatchSize.toDouble())).toInt());
+    if (maxLength == 0) {
+      // A state-only refill has no visible text. Still finish through the normal idle event.
+      _getTokensTimer = Timer.periodic(interval, (_) {
+        P.rwkvBridge.send(to_rwkv.GetIsGenerating(modelID: modelID));
+      });
+      return;
+    }
 
-    _getTokensTimer = Timer.periodic(Duration(milliseconds: ms.toInt()), (_) {
+    void poll() {
       final getResponseCalling = isBatchInference
           ? to_rwkv.GetBatchResponseBufferContent(messages: messages, modelID: modelID) //
           : to_rwkv.GetResponseBufferContent(messages: messages, modelID: modelID);
@@ -171,7 +178,18 @@ extension $RWKVGeneration on _RWKVGeneration {
       if (randomBool(truePercentage: getResponseBufferContentRate)) {
         P.rwkvBridge.send(to_rwkv.GetPrefillAndDecodeSpeed(modelID: modelID));
       }
-    });
+    }
+
+    if (isBatchInference) {
+      _getTokensTimer = Timer.periodic(interval, (_) => poll());
+    } else {
+      // An early first check leaves subsequent polling at the usual cadence.
+      _getTokensTimer = Timer(const Duration(milliseconds: 16), () {
+        if (_latestGenerationRequest != request) return;
+        _getTokensTimer = Timer.periodic(interval, (_) => poll());
+        poll();
+      });
+    }
   }
 
   Stream<from_rwkv.ResponseBatchBufferContent> completion(

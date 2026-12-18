@@ -12,6 +12,7 @@ import 'package:rwkv_downloader/downloader.dart';
 import 'package:sprintf/sprintf.dart';
 
 // Project imports:
+import 'package:zone/func/apple_decode.dart';
 import 'package:zone/func/debug_trace.dart';
 import 'package:zone/func/format_bytes.dart';
 import 'package:zone/gen/l10n.dart';
@@ -135,6 +136,7 @@ class ModelItem extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final theme = Theme.of(context);
     final s = S.of(context);
     final localFile = ref.watch(P.remote.locals(fileInfo));
     final hasFile = localFile.hasFile;
@@ -193,54 +195,69 @@ class ModelItem extends ConsumerWidget {
                 : style.box(appTheme, corners).copyWith(boxShadow: const []),
             margin: const .only(top: 8),
             padding: const .all(8),
-            child: Row(
+            child: Column(
+              crossAxisAlignment: .stretch,
               children: [
-                Expanded(
-                  child: _FileKeyItem(fileInfo, showTags: showTags, summary: pickerSummary),
-                ),
-                const SizedBox(width: 8),
-                DownloadActions(file: fileInfo, state: localFile.state),
-                if (hasFile) ...[
-                  if (!isCurrentModel && showLoadModel)
-                    GestureDetector(
-                      onTap: _onStartTap,
-                      child: AnimatedContainer(
-                        // opacity: loading || unzipping ? 0.6 : 1,
-                        duration: const Duration(milliseconds: 200),
-                        child: Container(
-                          decoration: BoxDecoration(
-                            color: loading || unzipping ? appTheme.qb8 : primary,
-                            borderRadius: .circular(startButtonRadius),
+                Row(
+                  children: [
+                    Expanded(
+                      child: _FileKeyItem(fileInfo, showTags: showTags, summary: pickerSummary),
+                    ),
+                    const SizedBox(width: 8),
+                    DownloadActions(file: fileInfo, state: localFile.state),
+                    if (hasFile) ...[
+                      if (!isCurrentModel && showLoadModel)
+                        GestureDetector(
+                          onTap: _onStartTap,
+                          child: AnimatedContainer(
+                            // opacity: loading || unzipping ? 0.6 : 1,
+                            duration: const Duration(milliseconds: 200),
+                            child: Container(
+                              decoration: BoxDecoration(
+                                color: loading || unzipping ? appTheme.qb8 : primary,
+                                borderRadius: .circular(startButtonRadius),
+                              ),
+                              padding: const .all(8),
+                              child: showLoadingProgress
+                                  ? LoadingProgressButtonContent(
+                                      progress: modelLoadingProgress,
+                                      textStyle: TextStyle(color: qw),
+                                      indicatorColor: qw,
+                                    )
+                                  : Text(
+                                      startTitle,
+                                      style: TextStyle(color: qw),
+                                    ),
+                            ),
                           ),
-                          padding: const .all(8),
-                          child: showLoadingProgress
-                              ? LoadingProgressButtonContent(
-                                  progress: modelLoadingProgress,
-                                  textStyle: TextStyle(color: qw),
-                                  indicatorColor: qw,
-                                )
-                              : Text(
-                                  startTitle,
-                                  style: TextStyle(color: qw),
-                                ),
                         ),
-                      ),
-                    ),
-                  if (isCurrentModel)
-                    GestureDetector(
-                      onTap: null,
-                      child: Container(
-                        decoration: BoxDecoration(
-                          color: appTheme.qb8,
-                          borderRadius: .circular(startButtonRadius),
+                      if (isCurrentModel)
+                        GestureDetector(
+                          onTap: null,
+                          child: Container(
+                            decoration: BoxDecoration(
+                              color: appTheme.qb8,
+                              borderRadius: .circular(startButtonRadius),
+                            ),
+                            padding: const .all(8),
+                            child: Text(loadButtonTextShowLoad ? S.current.loaded : s.chatting, style: TextStyle(color: qw)),
+                          ),
                         ),
-                        padding: const .all(8),
-                        child: Text(loadButtonTextShowLoad ? S.current.loaded : s.chatting, style: TextStyle(color: qw)),
-                      ),
-                    ),
-                  if (!isCurrentModel && showDelete) const SizedBox(width: 8),
-                  if (!isCurrentModel && showDelete) _Delete(fileInfo),
-                ],
+                      if (!isCurrentModel && showDelete) const SizedBox(width: 8),
+                      if (!isCurrentModel && showDelete) _Delete(fileInfo),
+                    ],
+                  ],
+                ),
+                if (hasFile &&
+                    showLoadModel &&
+                    !loadButtonTextShowLoad &&
+                    !isIOS17OrEarlier &&
+                    ref.watch(P.app.pageKey) == .chat &&
+                    AppleDecode.supports(fileInfo))
+                  Padding(
+                    padding: const .only(top: 8),
+                    child: _AppleDecodeOptions(file: fileInfo, isCurrent: isCurrentModel, style: theme.textTheme.labelSmall),
+                  ),
               ],
             ),
           ),
@@ -486,6 +503,93 @@ class _Tags extends ConsumerWidget {
         if (kDebugMode && fileInfo.isDebug) const ModelTag(tag: "DEBUG", forceBgColor: Colors.red, forceTextColor: Colors.white),
         if (quantization != null && quantization.isNotEmpty) ModelTag(tag: quantization, forceUppercase: true),
         if (date != null) ModelTag(tag: date),
+      ],
+    );
+  }
+}
+
+class _AppleDecodeOptions extends ConsumerWidget {
+  const _AppleDecodeOptions({required this.file, required this.isCurrent, required this.style});
+
+  final FileInfo file;
+  final bool isCurrent;
+  final TextStyle? style;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final theme = Theme.of(context);
+    final s = S.of(context);
+    final busy = ref.watch(P.rwkvModel.appleModeBusy);
+    final progress = ref.watch(P.rwkvModel.draftProgress);
+    final multiple = ref.watch(P.chat.effectiveBatchEnabled);
+    final mode = isCurrent ? ref.watch(P.rwkvModel.currentAppleMode) : ref.watch(P.rwkvModel.appleMode);
+    final accent = theme.colorScheme.primary;
+    return Column(
+      crossAxisAlignment: .start,
+      children: [
+        Wrap(
+          spacing: 6,
+          runSpacing: 4,
+          children: [
+            for (final value in AppleDecode.values.where((v) => v != .speculative || AppleDecode.draftRoot != null))
+              ChoiceChip(
+                showCheckmark: false,
+                labelPadding: const .symmetric(horizontal: 3),
+                materialTapTargetSize: .shrinkWrap,
+                visualDensity: .compact,
+                selected: (multiple && !isCurrent ? AppleDecode.mlx : mode) == value,
+                onSelected: busy || (multiple && value != .mlx) ? null : (_) => P.rwkvModel.selectAppleMode(context, file, value),
+                label: switch (value) {
+                  .mlx => const Text('MLX'),
+                  .metal => const Text('Metal'),
+                  .speculative => Wrap(
+                    crossAxisAlignment: .center,
+                    spacing: 5,
+                    children: [
+                      Text(s.apple_speculative_decode),
+                      DecoratedBox(
+                        decoration: BoxDecoration(color: accent.withValues(alpha: .13), borderRadius: .circular(4)),
+                        child: Padding(
+                          padding: const .symmetric(horizontal: 4, vertical: 2),
+                          child: Text(
+                            s.apple_in_development,
+                            style: style?.copyWith(color: accent, fontWeight: .w600),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                },
+              ),
+          ],
+        ),
+        if (progress != null && progress.file == file)
+          Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: .start,
+                  children: [
+                    Text(progress.fraction < 1 ? '${s.downloading} ${(progress.fraction * 100).floor()}%' : s.apple_draft_checking, style: style),
+                    LinearProgressIndicator(value: progress.fraction < 1 ? progress.fraction : null),
+                  ],
+                ),
+              ),
+              TextButton(onPressed: P.rwkvModel.cancelDraftDownload, child: Text(s.cancel)),
+            ],
+          ),
+        if (mode == .speculative || multiple || isCurrent)
+          Padding(
+            padding: const .only(top: 5),
+            child: Text(
+              multiple
+                  ? s.apple_decode_single
+                  : mode == .speculative
+                  ? s.apple_decode_hint
+                  : s.apple_decode_reload,
+              style: style?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+            ),
+          ),
       ],
     );
   }

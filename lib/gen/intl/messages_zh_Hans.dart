@@ -503,6 +503,25 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "appearance": MessageLookupByLibrary.simpleMessage("外观"),
     "appearance_mode": MessageLookupByLibrary.simpleMessage("外观模式"),
+    "apple_decode_fallback": MessageLookupByLibrary.simpleMessage(
+      "Metal 不可用，已回退到 MLX。",
+    ),
+    "apple_decode_hint": MessageLookupByLibrary.simpleMessage(
+      "主模型会验证草稿的预测。部分对话可能更慢。",
+    ),
+    "apple_decode_reload": MessageLookupByLibrary.simpleMessage("切换模式会重新加载模型。"),
+    "apple_decode_single": MessageLookupByLibrary.simpleMessage(
+      "切换为单路回答后可使用加速。",
+    ),
+    "apple_draft_checking": MessageLookupByLibrary.simpleMessage("正在校验草稿模型…"),
+    "apple_draft_confirm": MessageLookupByLibrary.simpleMessage(
+      "投机解码需要下载 G1d 0.1B 草稿模型（约 181 MB）。下载后可离线使用，普通聊天无需下载。现在下载吗？",
+    ),
+    "apple_draft_missing": MessageLookupByLibrary.simpleMessage(
+      "草稿模型不可用，已切换到 Metal。重新选择投机解码即可下载。",
+    ),
+    "apple_in_development": MessageLookupByLibrary.simpleMessage("开发中"),
+    "apple_speculative_decode": MessageLookupByLibrary.simpleMessage("投机解码"),
     "application_cache_cleared": MessageLookupByLibrary.simpleMessage(
       "缓存已清除，重启应用后完全生效",
     ),

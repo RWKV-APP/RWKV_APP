@@ -1083,5 +1083,14 @@
   "web_search_report_full_response": "完全なレスポンス",
   "web_search_report_response_missing": "この検索の完全な API レスポンスは記録されていません。保存済みの参考資料のみ表示します。",
   "web_search_report_request_details": "リクエストの詳細",
-  "web_search_session_key_notice": "キーはアプリ実行中のメモリにのみ保持され、ディスクやシステムのキーチェーンには保存されません。再起動後は再入力してください。"
+  "web_search_session_key_notice": "キーはアプリ実行中のメモリにのみ保持され、ディスクやシステムのキーチェーンには保存されません。再起動後は再入力してください。",
+  "apple_speculative_decode": "投機的デコード",
+  "apple_in_development": "開発中",
+  "apple_decode_hint": "メインモデルが予測を検証します。会話によっては遅くなることがあります。",
+  "apple_draft_confirm": "投機的デコードには G1d 0.1B ドラフトモデル（約181 MB）が必要です。ダウンロード後はオフラインで使えます。通常のチャットには不要です。今すぐダウンロードしますか？",
+  "apple_draft_checking": "ドラフトモデルを検証中…",
+  "apple_draft_missing": "ドラフトモデルが使えないため Metal に切り替えました。投機的デコードを再度選ぶとダウンロードできます。",
+  "apple_decode_reload": "モード変更時にモデルを再読み込みします。",
+  "apple_decode_single": "高速化は単一回答で利用できます。",
+  "apple_decode_fallback": "Metal を利用できないため MLX に切り替えました。"
 }

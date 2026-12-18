@@ -351,6 +351,12 @@ and text scaling. Names without a G1 generation suffix retain their existing
 appearance. This is a display rule; model metadata, filenames, ordering and
 selection behavior remain unchanged.
 
+## SPEC-RWKV-APPLE-CHAT-DECODE — Apple chat decoding
+
+On iOS and macOS, offer Apple GPU acceleration only in local Chat with a supported native library and catalogued 2.9B MLX W6 bundles with SHA-256. Require native validation of RWKV7 architecture, affine quantization, exact tensor layout, and a single file or complete local shard index before acceleration. Filename, release date, and shard count do not identify a model. Keep the legacy layout limited to single-model iOS Metal. Preserve original weights, sampler, history, cancellation and model selection. Prefer plain Metal across compatible iPhones, iPads and Macs. Use the native runtime's OS, GPU and available memory checks at selection and recheck resource availability before loading. Device names never select the provider. Use MLX when compatibility cannot be established. Keep MLX selectable for the session. If the app exits before a Metal or speculative load finishes, start the next session on MLX. Permit explicit retry, and clear recovery on a successful accelerated load. Speculative decoding always requires an explicit choice. Existing clients and unsupported models use MLX. Loading must retry MLX if Metal initialization fails. Multi-reply loads use MLX. A change to multiple answers with Metal already loaded must isolate every slot and bypass speculation.
+
+Speculative decoding is opt-in for the session. Identify it as in development in the selector and while active in Chat. Verify each proposed continuation against the target sample before adopting its state. Never bundle a draft with either Apple app. Only an explicit selection of speculative decoding may request the G1d 0.1B model. If the verified local cache is missing, disclose the download size and ask before fetching. Show progress and allow cancellation. Reuse the verified cache offline. Cancellation, failed verification or network failure must keep the prior mode and loaded model. Ordinary Metal and MLX must work without the draft. Explain that speed varies and can decrease. Derive active UI state from the loaded provider. Do not switch the provider during generation.
+
 ## SPEC-RWKV-MODEL-PICKER-STYLE — Model Selector Styles
 
 Settings offers Original, Filtered list, Group by model, and Quick search for

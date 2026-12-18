@@ -1083,5 +1083,14 @@
   "web_search_report_full_response": "完整响应",
   "web_search_report_response_missing": "此次搜索未保存完整 API 响应；以下仅展示已保存的参考资料。",
   "web_search_report_request_details": "请求详情",
-  "web_search_session_key_notice": "密钥仅在本次运行的内存中使用，不写入磁盘或系统钥匙串。重启 App 后需重新输入。"
+  "web_search_session_key_notice": "密钥仅在本次运行的内存中使用，不写入磁盘或系统钥匙串。重启 App 后需重新输入。",
+  "apple_speculative_decode": "投机解码",
+  "apple_in_development": "开发中",
+  "apple_decode_hint": "主模型会验证草稿的预测。部分对话可能更慢。",
+  "apple_draft_confirm": "投机解码需要下载 G1d 0.1B 草稿模型（约 181 MB）。下载后可离线使用，普通聊天无需下载。现在下载吗？",
+  "apple_draft_checking": "正在校验草稿模型…",
+  "apple_draft_missing": "草稿模型不可用，已切换到 Metal。重新选择投机解码即可下载。",
+  "apple_decode_reload": "切换模式会重新加载模型。",
+  "apple_decode_single": "切换为单路回答后可使用加速。",
+  "apple_decode_fallback": "Metal 不可用，已回退到 MLX。"
 }

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "version": "4.9.3",
-  "build": 768,
+  "version": "4.9.4",
+  "build": 769,
   "flutterVersion": "3.47.5",
   "adapter": {
     "repository": "RWKV-APP/rwkv_mobile_flutter",
@@ -13,6 +13,61 @@
     "branch": "dev",
     "tag": "4.9.0-native.1",
     "commit": "ae3ca4b97ad8d33710f6e9e4f338458b8f84ff10"
+  },
+  "appleRuntime": {
+    "source": {
+      "baseCommit": "ab7a79ec1f17c89cda8eb2f66e907d2e72014973",
+      "snapshotSha256": "a10e65d3dca7538137ba41a0e3d4ee9432d87cd182eaff2052a334323471d569"
+    },
+    "platforms": {
+      "ios": {
+        "archive": "ios-arm64-local.zip",
+        "sha256": "22f8045ea4f3e96dc72210f0b37d1d63b99820d5b267956481cb43f23edcf476",
+        "files": {
+          "default.metallib": {
+            "size": 2915740,
+            "sha256": "1267fd1745ba64beee766581e3a0e0a9ef9dc78c3dfdc845df4b9ec6e6cbc5bb",
+            "path": "ios/mlx-swift_Cmlx.bundle/default.metallib"
+          },
+          "libMLXModelFFI.a": {
+            "size": 34932888,
+            "sha256": "c890ca52088caa9ccc271ba63269427b14161e2ae10fce378954deeb810ca5c1",
+            "path": "ios/libMLXModelFFI.a"
+          },
+          "libncnn.a": {
+            "size": 4879048,
+            "sha256": "03f71d2cde942c53fc51525b17e72a50303881af719cd258ddfd7f1408090e4f",
+            "path": "ios/libncnn.a"
+          },
+          "librwkv_mobile.a": {
+            "size": 79974736,
+            "sha256": "6c7c2a49be4173837eeac3cad096883d843ae3ba2117735dec49604454bdb46e",
+            "path": "ios/librwkv_mobile.a"
+          }
+        }
+      },
+      "macos": {
+        "archive": "macos-arm64-local.zip",
+        "sha256": "a59e5a5a0ddd4855adf3c65c8a1a31a4f07ad78862ec001ad7a85f8e23b5531e",
+        "files": {
+          "librwkv_mobile.dylib": {
+            "size": 43531152,
+            "sha256": "67852a8d2e74563a5e74d98e36c082fff9a8f4a2b8e3cbcce925baf3be7c35a3",
+            "path": "macos/librwkv_mobile.dylib"
+          },
+          "mlx-swift_Cmlx.bundle/Contents/Info.plist": {
+            "size": 1122,
+            "sha256": "0e18c70d59967dcffa512f61d55a53cf008f52faa2f36e8fc03dc65a347cccb9",
+            "path": "macos/mlx-swift_Cmlx.bundle/Contents/Info.plist"
+          },
+          "mlx-swift_Cmlx.bundle/Contents/Resources/default.metallib": {
+            "size": 2918284,
+            "sha256": "908a2bd64fd8184b97c481af9772d4f16594e713aa2b65d62dadf43ad773731e",
+            "path": "macos/mlx-swift_Cmlx.bundle/Contents/Resources/default.metallib"
+          }
+        }
+      }
+    }
   },
   "channels": {
     "github": true,
@@ -1323,5 +1378,5 @@
       "sha256": "c65dc9a72482921e915a292bccd98faaa50c953ab93b5ee0b584446ddeaa78d8"
     }
   },
-  "tag": "4.9.3+768"
+  "tag": "4.9.4+769"
 }

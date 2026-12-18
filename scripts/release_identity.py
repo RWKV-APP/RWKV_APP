@@ -2,6 +2,7 @@
 """Validate the shared release identity before CI builds or Apple continuation."""
 
 import argparse
+import contextlib
 import hashlib
 import importlib.util
 import json
@@ -12,6 +13,9 @@ import re
 import shutil
 import subprocess
 import sys
+import stat
+import tempfile
+import zipfile
 from urllib.parse import urljoin, urlparse
 from urllib.request import url2pathname
 
@@ -126,6 +130,8 @@ def peeled_tag(refs, tag):
 
 def check_apple_source(root, release):
     apple = release['apple']
+    if 'appleRuntime' in release and (root / 'pubspec_overrides.yaml').exists():
+        raise RuntimeError('Apple release cannot use pubspec_overrides.yaml')
     if apple['baseTag'] != release.get('tag', release['version']) or not re.fullmatch(r'[0-9a-f]{40}', apple['baseCommit']):
         raise RuntimeError('Apple base tag/commit does not identify the frozen release')
     for branch in (apple['sourceBranch'], apple['integrationBranch'], release['adapter']['branch'], release['native']['branch']):
@@ -152,7 +158,8 @@ def check_apple_source(root, release):
             raise RuntimeError(f'The current remote {label} is not contained in Apple source HEAD')
     adapter = root.parent / 'rwkv_mobile_flutter'
     verify_origin(adapter, release['adapter']['repository'])
-    require_clean(adapter)
+    check_adapter(adapter, release)
+    check_published_apple_runtime(adapter, release)
     for key in ('adapter', 'native'):
         dependency = release[key]
         wanted = [f"refs/heads/{dependency['branch']}"]
@@ -186,16 +193,116 @@ def check_apple_environment(release):
             raise RuntimeError(f'Apple publication prerequisite is missing from this Python interpreter: {module}')
 
 
-def apple_native_files(adapter, release):
+APPLE_TARGETS = ('ios', 'macos')
+
+
+def check_adapter(adapter, release):
+    require_clean(adapter)
+    override = adapter / 'native-libraries.local.json'
+    if 'appleRuntime' in release and (override.exists() or override.is_symlink()):
+        raise RuntimeError('Remove the local native override from the release workspace')
+
+
+def apple_assets(adapter, release):
     if command('git', 'rev-parse', 'HEAD', cwd=adapter) != release['adapter']['commit']:
         raise RuntimeError('The actual adapter checkout differs from the frozen commit')
-    require_clean(adapter)
+    check_adapter(adapter, release)
     native = json.loads((adapter / 'native-libraries.json').read_text(encoding='utf-8'))
     if any(native[key] != release['native'][key] for key in ('repository', 'tag', 'commit')):
         raise RuntimeError('Adapter native libraries differ from the frozen release')
+    if 'appleRuntime' not in release:
+        return native['platforms']
+    runtime = release['appleRuntime']
+    if 'draft' in runtime:
+        raise RuntimeError('Apple apps must not embed a draft model')
+    source = runtime['source']
+    if not re.fullmatch('[0-9a-f]{40}', source['baseCommit']) or not re.fullmatch('[0-9a-f]{64}', source['snapshotSha256']):
+        raise RuntimeError('Incomplete Apple source identity')
+    # Keep installation destinations bound to the adapter Git manifest.
+    for target in APPLE_TARGETS:
+        pinned = runtime['platforms'][target]['files']
+        expected = native['platforms'][target]['files']
+        if {k: v['path'] for k, v in pinned.items()} != {k: v['path'] for k, v in expected.items()}:
+            raise RuntimeError(f'Apple archive paths differ from adapter: {target}')
+    return runtime['platforms']
+
+
+def check_published_apple_runtime(adapter, release):
+    if 'appleRuntime' not in release:
+        return
+    assets = apple_assets(adapter, release)
+    published = json.loads((adapter / 'native-libraries.json').read_text(encoding='utf-8'))['platforms']
+    for target in APPLE_TARGETS:
+        if any(assets[target][field] != published[target][field] for field in ('sha256', 'files')):
+            raise RuntimeError(f'Apple candidate differs from the pinned native release: {target}')
+
+
+def stage_apple_runtime(adapter, release, directory, verify_only=False):
+    if 'appleRuntime' not in release or not directory:
+        raise RuntimeError('Pinned Apple runtime and RWKV_APPLE_RUNTIME_DIR required')
+    assets = apple_assets(adapter, release)
+    sources = Path(directory) / 'sources.json'
+    if sources.is_symlink() or not sources.is_file() or file_sha256(sources) != release['appleRuntime']['source']['snapshotSha256']:
+        raise RuntimeError('Apple source manifest SHA mismatch or missing')
+    archives = [(assets[t], {k: [v['path']] for k, v in assets[t]['files'].items()}) for t in APPLE_TARGETS]
+    with contextlib.ExitStack() as stack:
+        work = None if verify_only else Path(stack.enter_context(tempfile.TemporaryDirectory(dir=adapter.parent)))
+        pending = []
+        for asset, destinations in archives:
+            if not re.fullmatch(r'[A-Za-z0-9_-]+\.zip', asset['archive']):
+                raise RuntimeError('Invalid archive name')
+            archive = Path(directory) / asset['archive']
+            if archive.is_symlink() or not archive.is_file() or file_sha256(archive) != asset['sha256']:
+                raise RuntimeError(f'Apple archive SHA mismatch or missing: {archive.name}')
+            with zipfile.ZipFile(archive) as z:
+                if sorted(z.namelist()) != sorted(destinations):
+                    raise RuntimeError('Unexpected or duplicate Apple archive members')
+                for member in z.infolist():
+                    info = asset['files'][member.filename]
+                    kind = stat.S_IFMT(member.external_attr >> 16)
+                    if kind not in (0, stat.S_IFREG) or member.file_size != info['size'] or member.file_size <= 0:
+                        raise RuntimeError('Invalid Apple archive member')
+                    data = None if verify_only else work / str(len(pending))
+                    digest = hashlib.sha256()
+                    with z.open(member) as src, (contextlib.nullcontext() if verify_only else data.open('xb')) as out:
+                        for chunk in iter(lambda: src.read(1024 * 1024), b''):
+                            digest.update(chunk)
+                            if out is not None:
+                                out.write(chunk)
+                    if digest.hexdigest() != info['sha256']:
+                        raise RuntimeError('Apple archive member SHA mismatch')
+                    if verify_only:
+                        continue
+                    for relative in destinations[member.filename]:
+                        dest = adapter / relative
+                        if (Path(relative).is_absolute() or '..' in Path(relative).parts or
+                                dest.resolve() != adapter.resolve() / relative or dest.is_symlink()):
+                            raise RuntimeError('Unsafe Apple runtime destination')
+                        if dest.exists() and (not dest.is_file() or file_sha256(dest) != info['sha256']):
+                            raise RuntimeError(f'Use a clean adapter. Different bytes already exist at {relative}')
+                        pending.append((data, dest))
+        if verify_only:
+            return {a['archive']: a['sha256'] for a, _ in archives}
+        created = []
+        try:
+            for data, dest in pending:
+                if not dest.exists():
+                    dest.parent.mkdir(parents=True, exist_ok=True)
+                    with dest.open('xb') as out, data.open('rb') as src:
+                        created.append(dest)
+                        shutil.copyfileobj(src, out, length=1024 * 1024)
+            return apple_native_files(adapter, release)
+        except Exception:
+            for dest in reversed(created):
+                dest.unlink()
+            raise
+
+
+def apple_native_files(adapter, release):
+    assets = apple_assets(adapter, release)
     rows = []
     for target in ('ios', 'macos'):
-        asset = native['platforms'][target]
+        asset = assets[target]
         if not re.fullmatch(r'[0-9a-f]{64}', asset['sha256']) or not asset['files']:
             raise RuntimeError(f'Incomplete pinned native archive: {target}')
         for info in asset['files'].values():
@@ -226,7 +333,8 @@ def apple_identity(root, release):
     adapter = root.parent / 'rwkv_mobile_flutter'
     return dict(sourceCommit=command('git', 'rev-parse', 'HEAD', cwd=root),
                 releaseManifestSha256=file_sha256(root / 'release.json'), adapterCommit=release['adapter']['commit'],
-                nativeCommit=release['native']['commit'], nativeTag=release['native']['tag'],
+                **(dict(appleSource=release['appleRuntime']['source']) if 'appleRuntime' in release else
+                   dict(nativeCommit=release['native']['commit'], nativeTag=release['native']['tag'])),
                 nativeFiles=apple_native_files(adapter, release), version=release['version'], build=release['build'])
 
 
@@ -241,11 +349,15 @@ def prepare_apple(root, release):
     if command('git', 'rev-parse', 'HEAD', cwd=adapter) != sha:
         subprocess.run(['git', 'fetch', 'origin', sha], cwd=adapter, check=True)
         subprocess.run(['git', 'checkout', '--detach', sha], cwd=adapter, check=True)
-    require_clean(adapter)
+    check_adapter(adapter, release)
     native = json.loads((adapter / 'native-libraries.json').read_text(encoding='utf-8'))
     if any(native[key] != release['native'][key] for key in ('repository', 'tag', 'commit')):
         raise RuntimeError('Adapter native libraries differ from the frozen release')
-    subprocess.run([sys.executable, str(adapter / 'tools/fetch_native_libraries.py'), '--platform', 'ios', '--platform', 'macos'], check=True)
+    if 'appleRuntime' in release:
+        check_published_apple_runtime(adapter, release)
+        stage_apple_runtime(adapter, release, os.environ.get('RWKV_APPLE_RUNTIME_DIR'))
+    else:
+        subprocess.run([sys.executable, str(adapter / 'tools/fetch_native_libraries.py'), '--platform', 'ios', '--platform', 'macos'], check=True)
     require_clean(root)
     if command('git', 'rev-parse', 'HEAD', cwd=root) != source_head or command('git', 'branch', '--show-current', cwd=root) != release['apple']['sourceBranch']:
         raise RuntimeError('Apple source changed while preparing native libraries; restart from the source preflight')
@@ -285,6 +397,7 @@ def verify_apple_build_inputs(root, release, target, require_pods=False):
     if command('git', 'branch', '--show-current', cwd=root) != release['apple']['sourceBranch']:
         raise RuntimeError('The Apple source branch changed after preparation')
     require_clean(root, allow_artwork=True)
+    check_published_apple_runtime(root.parent / 'rwkv_mobile_flutter', release)
     expected = json.loads((root / APPLE_IDENTITY).read_text(encoding='utf-8'))
     if apple_identity(root, release) != expected:
         raise RuntimeError('Apple source/release manifest/adapter/native bytes differ from the prepared identity')
@@ -295,6 +408,8 @@ def verify_apple_build_inputs(root, release, target, require_pods=False):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--github-output')
+    parser.add_argument('--stage-apple-runtime', type=Path)
+    parser.add_argument('--verify-apple-archives', type=Path)
     parser.add_argument('--prepare-apple', action='store_true')
     parser.add_argument('--check-apple-source', action='store_true')
     parser.add_argument('--check-apple-environment', action='store_true')
@@ -308,8 +423,24 @@ def main():
     requested_tag = os.environ.get('RWKV_RELEASE_TAG') or (os.environ.get('GITHUB_REF_NAME') if os.environ.get('GITHUB_REF_TYPE') == 'tag' else '')
     if requested_tag and requested_tag != release.get('tag', release['version']):
         raise ValueError('Requested tag differs from the frozen release tag')
+    other_action = any((args.github_output, args.upload_github, args.prepare_apple, args.check_apple_source,
+                        args.check_apple_environment, args.verify_apple_build_inputs, args.platform, args.require_pods))
+    if args.verify_apple_archives:
+        if args.stage_apple_runtime or other_action:
+            parser.error('Verify archives separately')
+        result = stage_apple_runtime(root.parent / 'rwkv_mobile_flutter', release, args.verify_apple_archives, verify_only=True)
+        print(json.dumps(result, sort_keys=True))
+        return
+    if args.stage_apple_runtime:
+        if other_action or (root / 'pubspec_overrides.yaml').exists():
+            parser.error('Stage separately in a workspace without pubspec_overrides.yaml')
+        rows = stage_apple_runtime(root.parent / 'rwkv_mobile_flutter', release, args.stage_apple_runtime)
+        print(json.dumps(rows, sort_keys=True))
+        return
     if args.verify_apple_build_inputs and not args.platform:
         parser.error('--verify-apple-build-inputs requires --platform ios or macos')
+    if (args.check_apple_source or args.prepare_apple or args.verify_apple_build_inputs) and not release.get('apple'):
+        parser.error('Apple continuation requires a published base. Use --stage-apple-runtime for local candidates.')
     if args.check_apple_source:
         check_apple_source(root, release)
     if args.check_apple_environment:
@@ -334,9 +465,10 @@ def main():
                 output.write(f"upload_{key}={str(release['channels'][key]).lower()}\n")
     if args.check_apple_source or args.check_apple_environment or args.prepare_apple or args.verify_apple_build_inputs:
         print(json.dumps(dict(status='passed', version=release['version'], build=release['build'],
-                              sourceBranch=release['apple']['sourceBranch'],
+                              sourceBranch=release.get('apple', {}).get('sourceBranch'),
                               sourceCommit=command('git', 'rev-parse', 'HEAD', cwd=root),
-                              nativeTag=release['native']['tag'])))
+                              **(dict(appleSource=release['appleRuntime']['source']) if 'appleRuntime' in release else
+                                 dict(nativeTag=release['native']['tag'])))))
     else:
         print(json.dumps(release))
 

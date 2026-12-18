@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 // Project imports:
+import 'package:zone/func/apple_decode.dart';
 import 'package:zone/gen/l10n.dart';
 import 'package:zone/model/demo_type.dart';
 import 'package:zone/store/p.dart';
@@ -55,6 +56,13 @@ class ModelSelectButton extends ConsumerWidget {
         currentGroupInfo?.displayName ??
         currentModel?.name ??
         (albatrossCanUse ? "Albatross" : s.click_to_select_model);
+    final apple = currentModel != null && preferredDemoType == .chat && !batchEnabled && activeLoadingFile == null
+        ? ref.watch(P.rwkvModel.currentAppleMode)
+        : AppleDecode.mlx;
+    final inDevelopment = s.apple_in_development;
+    final activeLabel = apple == .speculative
+        ? (s.apple_speculative_decode.length <= 6 ? '${s.apple_speculative_decode} · $inDevelopment' : '⚡ $inDevelopment')
+        : 'Metal';
     final isLoadingModel = activeLoadingFile != null;
     final hasSelectedModel = isLoadingModel || currentGroupInfo != null || currentModel != null || albatrossCanUse;
 
@@ -101,11 +109,22 @@ class ModelSelectButton extends ConsumerWidget {
                             modelDisplay: modelDisplay,
                             textColor: qb,
                           )
-                        : Text(
-                            modelDisplay,
-                            maxLines: 1,
-                            overflow: .ellipsis,
-                            style: labelStyle,
+                        : Row(
+                            mainAxisSize: .min,
+                            children: [
+                              Flexible(
+                                child: Text(modelDisplay, maxLines: 1, overflow: .ellipsis, style: labelStyle),
+                              ),
+                              if (apple != .mlx)
+                                Padding(
+                                  padding: const .only(left: 5),
+                                  child: Text(
+                                    activeLabel,
+                                    semanticsLabel: apple == .speculative ? '${s.apple_speculative_decode}, $inDevelopment' : activeLabel,
+                                    style: labelStyle?.copyWith(color: theme.colorScheme.primary, fontWeight: .w600),
+                                  ),
+                                ),
+                            ],
                           ),
                   ),
                 ),

@@ -1,5 +1,33 @@
 # App Binary Distribution Contract
 
+## Apple candidate 4.9.4
+
+Build 769 targets iOS and macOS. Its bundled and build-specific catalogs
+carry forward the build 768 model selection with the new build identifier.
+Local Chat prefers plain Metal for compatible 2.9B W6 weights on arm64
+iPhone, iPad and Mac with iOS or iPadOS 18+ or macOS 15+, Apple GPU family 7
+or newer, and sufficient available memory (3 GiB for plain Metal, 4 GiB
+with the optional draft). Keep MLX selectable and use it when
+the runtime cannot qualify the device or model, or a previous accelerated
+load was interrupted. A successful manual retry restores automatic selection.
+Speculative decoding is opt-in and marked as in development.
+
+The release manifest pins the Apple runtime separately from the public
+native tag used on other platforms. It identifies the engine source
+snapshot and both native archives by SHA-256. Both Apple bundles must
+exclude draft weights and archives. Use the on-demand G1d cache only after
+the user chooses speculative decoding. Older bundled-only providers must
+not offer this option. Keep
+`sources.json` with both archives. Verify the directory offline with
+`python3 scripts/release_identity.py --verify-apple-archives DIR`. Stage them
+with `python3 scripts/release_identity.py --stage-apple-runtime DIR` in a
+clean build workspace with the pinned sibling adapter. Use the same DIR
+as `RWKV_APPLE_RUNTIME_DIR` during Apple preparation. A local candidate
+can be staged before publication. The public Apple continuation still
+requires matching native hashes in the pinned adapter release and a
+published base. Local overrides are forbidden. Missing or changed files stop the build. This does
+not enable a store submission, a weight rollout or an update prompt.
+
 ## Release 4.9.3
 
 Version 4.9.3 uses build 768 across Android, iOS, macOS, Windows x64/ARM64

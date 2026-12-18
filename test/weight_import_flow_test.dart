@@ -70,8 +70,9 @@ void main() {
       for (final kind in ['chat', 'tts', 'world', 'sudoku', 'othello', 'roleplay']) kind: {'model_config': <dynamic>[]},
     };
     config['chat']['model_config'].add({
-      'name': 'Known',
-      'url': 'https://example.com/known.bin',
+      'name': 'RWKV7-G1m 2.9B',
+      'modelSize': 2.9,
+      'url': 'https://example.com/rwkv7-g1m-2.9b-known.bin',
       'fileSize': 2,
       'platforms': [Platform.operatingSystem],
     });
@@ -98,11 +99,11 @@ void main() {
       expect(call.method, 'custom');
       expect(call.arguments['allowMultipleSelection'], isTrue);
       return [
-        for (final name in ['skip.gguf', 'known.bin', 'bad.gguf', 'replace.gguf', 'new.gguf'])
+        for (final name in ['skip.gguf', 'rwkv7-g1m-2.9b-known.bin', 'bad.gguf', 'replace.gguf', 'new.gguf'])
           {
             'name': name,
             'size': name.endsWith('.bin') ? 2 : _rwkvHeader().length,
-            'bytes': name == 'known.bin'
+            'bytes': name == 'rwkv7-g1m-2.9b-known.bin'
                 ? Uint8List.fromList([1, 2])
                 : name == 'bad.gguf'
                 ? Uint8List(4)
@@ -149,7 +150,7 @@ void main() {
     await tester.runAsync(() async {
       expect(await File(p.join(models.path, 'replace.gguf')).readAsBytes(), [8, 9]);
       expect(await File(p.join(models.path, 'skip.gguf')).exists(), isFalse);
-      expect(await File(p.join(models.path, 'known.bin')).readAsBytes(), [1, 2]);
+      expect(await File(p.join(models.path, 'rwkv7-g1m-2.9b-known.bin')).readAsBytes(), [1, 2]);
       P.remote.localGgufWeights.q = {};
       await P.remote.refreshLocalGgufFiles();
       final imported = P.remote.localGgufWeights.q.single;

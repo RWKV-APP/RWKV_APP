@@ -522,6 +522,27 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "appearance": MessageLookupByLibrary.simpleMessage("외관"),
     "appearance_mode": MessageLookupByLibrary.simpleMessage("외관 모드"),
+    "apple_decode_fallback": MessageLookupByLibrary.simpleMessage(
+      "Metal을 사용할 수 없어 MLX로 전환했습니다.",
+    ),
+    "apple_decode_hint": MessageLookupByLibrary.simpleMessage(
+      "주 모델이 예측을 검증합니다. 일부 대화에서는 더 느릴 수 있습니다.",
+    ),
+    "apple_decode_reload": MessageLookupByLibrary.simpleMessage(
+      "모드를 바꾸면 모델을 다시 로드합니다.",
+    ),
+    "apple_decode_single": MessageLookupByLibrary.simpleMessage(
+      "단일 응답 모드에서 가속을 사용할 수 있습니다.",
+    ),
+    "apple_draft_checking": MessageLookupByLibrary.simpleMessage("초안 모델 확인 중…"),
+    "apple_draft_confirm": MessageLookupByLibrary.simpleMessage(
+      "추측 디코딩에는 G1d 0.1B 초안 모델(약 181 MB)이 필요합니다. 다운로드한 후에는 오프라인에서도 사용할 수 있습니다. 일반 채팅에는 필요하지 않습니다. 지금 다운로드할까요?",
+    ),
+    "apple_draft_missing": MessageLookupByLibrary.simpleMessage(
+      "초안 모델을 사용할 수 없어 Metal로 전환했습니다. 추측 디코딩을 다시 선택하여 다운로드하세요.",
+    ),
+    "apple_in_development": MessageLookupByLibrary.simpleMessage("개발 중"),
+    "apple_speculative_decode": MessageLookupByLibrary.simpleMessage("추측 디코딩"),
     "application_cache_cleared": MessageLookupByLibrary.simpleMessage(
       "캐시를 지웠습니다. 완전히 적용하려면 앱을 다시 시작하세요.",
     ),
@@ -698,9 +719,10 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "clear": MessageLookupByLibrary.simpleMessage("지우기"),
     "clear_application_cache": MessageLookupByLibrary.simpleMessage("캐시 지우기"),
-    "clear_application_cache_confirmation": MessageLookupByLibrary.simpleMessage(
-      "앱 설정과 로컬 구성 캐시를 지우시겠습니까? 채팅 기록, 내보낸 파일, 가중치 파일은 삭제되지 않습니다. 사용자 지정 모델 폴더 연결은 유지됩니다.",
-    ),
+    "clear_application_cache_confirmation":
+        MessageLookupByLibrary.simpleMessage(
+          "앱 설정과 로컬 구성 캐시를 지우시겠습니까? 채팅 기록, 내보낸 파일, 가중치 파일은 삭제되지 않습니다. 사용자 지정 모델 폴더 연결은 유지됩니다.",
+        ),
     "clear_memory_cache": MessageLookupByLibrary.simpleMessage("메모리 캐시 지우기"),
     "clear_text": MessageLookupByLibrary.simpleMessage("텍스트 지우기"),
     "click_here_to_select_a_new_model": MessageLookupByLibrary.simpleMessage(

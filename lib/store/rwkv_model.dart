@@ -2,6 +2,23 @@ part of 'p.dart';
 
 class _RWKVModel {
   Timer? _ttsPerformanceTimer;
+  late final appleMode = qs(AppleDecode.initialMode);
+  late final changingAppleMode = qs(false);
+  late final draftProgress = qs<({FileInfo file, double fraction})?>(null);
+  DraftDownload? _draftDownload;
+  late final appleModeBusy = qp<bool>(
+    (ref) =>
+        ref.watch(changingAppleMode) ||
+        ref.watch(_chatLoadsInProgress) != 0 ||
+        ref.watch(loading) ||
+        ref.watch(modelReleasingCompleters).isNotEmpty ||
+        ref.watch(P.rwkvGeneration.generating),
+  );
+  late final currentAppleMode = qp<AppleDecode>((ref) {
+    if (!AppleDecode.supports(ref.watch(latest))) return .mlx;
+    final id = ref.watch(latestId);
+    return id == null ? .mlx : AppleDecode.current(id);
+  });
   late final _chatLoadsInProgress = qs(0);
 
   /// 已经加载到内存中的模型，key 为 FuncType，value 为模型 ID
@@ -81,6 +98,67 @@ class _RWKVModel {
 }
 
 extension $RWKVModel on _RWKVModel {
+  void cancelDraftDownload() => _draftDownload?.cancel();
+
+  Future<bool> _prepareDraft(BuildContext context, FileInfo file) async {
+    final root = AppleDecode.draftRoot;
+    if (root == null) return false;
+    final download = DraftDownload(root);
+    _draftDownload = download;
+    final s = S.current;
+    try {
+      final source = P.remote.downloadSource.q;
+      return await download.ensure(
+        source: Uri.parse(source.resolveUrl(g1d.raw)),
+        consent: () async {
+          if (!context.mounted) return false;
+          final result = await showOkCancelAlertDialog(
+            context: context,
+            title: s.apple_speculative_decode,
+            message: s.apple_draft_confirm,
+            okLabel: s.download_model,
+            cancelLabel: s.cancel,
+          );
+          return context.mounted && result == OkCancelResult.ok;
+        },
+        progress: (value) => draftProgress.q = (file: file, fraction: value),
+      );
+    } on Exception {
+      Alert.error(s.download_failed);
+      return false;
+    } finally {
+      draftProgress.q = null;
+      _draftDownload = null;
+    }
+  }
+
+  Future<void> selectAppleMode(BuildContext context, FileInfo file, AppleDecode mode) async {
+    if (appleModeBusy.q || !AppleDecode.supports(file)) return;
+    if (P.chat.effectiveBatchEnabled.q && mode != .mlx) return;
+    final active = allLoaded.q.containsKey(file);
+    if (appleMode.q == mode && (!active || currentAppleMode.q == mode) && mode != .speculative) return;
+    if (mode == .speculative && active && currentAppleMode.q == mode) return;
+    changingAppleMode.q = true;
+    try {
+      if (mode == .speculative && !await _prepareDraft(context, file)) return;
+      if (!context.mounted || P.app.pageKey.q != .chat || P.rwkvGeneration.generating.q) return;
+      if (_chatLoadsInProgress.q != 0 || loading.q || modelReleasingCompleters.q.isNotEmpty) return;
+      if (active != allLoaded.q.containsKey(file) || (active && latest.q != file)) return;
+      if (mode != .mlx && P.chat.effectiveBatchEnabled.q) return;
+      appleMode.q = mode;
+      if (!active) return;
+      if (P.remote.modelSelectorShown.q) await pop();
+      if (latest.q != file || P.rwkvGeneration.generating.q) return;
+      await _releaseLoadedModelByFileInfoIfNeeded(file);
+      if (allLoaded.q.containsKey(file)) return;
+      await P.rwkvAutoLoad.loadSelectedChatModel(fileInfo: file);
+    } catch (e) {
+      Alert.error(e.toString());
+    } finally {
+      changingAppleMode.q = false;
+    }
+  }
+
   void _stopTtsPerformanceTimer() {
     final timer = _ttsPerformanceTimer;
     if (timer == null) return;
@@ -162,8 +240,20 @@ extension $RWKVModel on _RWKVModel {
       await _releaseModelByWeightTypeIfNeeded(weightType: .roleplay);
     }
 
+    final appleChat =
+        backend == Backend.mlx && P.app.pageKey.q == .chat && !fileInfo.fromLocalModelFile && AppleDecode.supports(fileInfo);
+    final multiple = appleChat && (P.chat.batchEnabled.q || P.chat.responseStyle.q.activeCount > 1);
+    // A cache eviction between selection and a later reload must never trigger a download.
+    if (appleChat && !multiple && appleMode.q == .speculative) {
+      final root = AppleDecode.draftRoot;
+      if (root == null || !await g1d.ready(root)) {
+        appleMode.q = .metal;
+        Alert.warning(S.current.apple_draft_missing);
+      }
+    }
+    final loadPath = appleMode.q.path(modelPath, supported: appleChat, multiple: multiple);
     final modelID = await _loadModel(
-      modelPath: modelPath,
+      modelPath: loadPath,
       tokenizerPath: tokenizerPath,
       backend: backend,
       fileInfo: fileInfo,
@@ -176,6 +266,9 @@ extension $RWKVModel on _RWKVModel {
     if (shouldKeepLoadedModel != null && !shouldKeepLoadedModel()) {
       await _releaseLoadedModelByFileInfoIfNeeded(fileInfo);
       return (P.rwkvBridge.sendPort, null);
+    }
+    if (loadPath != modelPath && AppleDecode.current(modelID) != appleMode.q) {
+      Alert.warning(S.current.apple_decode_fallback);
     }
     P.app.demoType.q = .chat;
     allLoaded.q = {

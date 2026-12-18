@@ -251,9 +251,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "agent_eval_mode_assisted": MessageLookupByLibrary.simpleMessage(
       "С поддержкой",
     ),
-    "agent_eval_mode_assisted_description": MessageLookupByLibrary.simpleMessage(
-      "Разрешает регистрируемые исправления среды для диагностики и показывает строгий и вспомогательный результаты.",
-    ),
+    "agent_eval_mode_assisted_description":
+        MessageLookupByLibrary.simpleMessage(
+          "Разрешает регистрируемые исправления среды для диагностики и показывает строгий и вспомогательный результаты.",
+        ),
     "agent_eval_mode_strict": MessageLookupByLibrary.simpleMessage("Строгий"),
     "agent_eval_mode_strict_description": MessageLookupByLibrary.simpleMessage(
       "Оценивает исходное поведение модели. Исправления, преобразования типов, усечение или принудительный вызов инструмента приводят к провалу строгой оценки.",
@@ -605,6 +606,33 @@ class MessageLookup extends MessageLookupByLibrary {
     "appearance_mode": MessageLookupByLibrary.simpleMessage(
       "Режим внешнего вида",
     ),
+    "apple_decode_fallback": MessageLookupByLibrary.simpleMessage(
+      "Metal недоступен. Выбран MLX.",
+    ),
+    "apple_decode_hint": MessageLookupByLibrary.simpleMessage(
+      "Основная модель проверяет прогнозы. Иногда ответы могут занять больше времени.",
+    ),
+    "apple_decode_reload": MessageLookupByLibrary.simpleMessage(
+      "При смене режима модель загрузится заново.",
+    ),
+    "apple_decode_single": MessageLookupByLibrary.simpleMessage(
+      "Ускорение доступно в режиме одного ответа.",
+    ),
+    "apple_draft_checking": MessageLookupByLibrary.simpleMessage(
+      "Проверка черновой модели…",
+    ),
+    "apple_draft_confirm": MessageLookupByLibrary.simpleMessage(
+      "Для спекулятивного декодирования нужна черновая модель G1d 0.1B (около 181 МБ). После загрузки она работает без интернета. Для обычного чата она не нужна. Загрузить сейчас?",
+    ),
+    "apple_draft_missing": MessageLookupByLibrary.simpleMessage(
+      "Черновая модель недоступна. Включён Metal. Для загрузки снова выберите спекулятивное декодирование.",
+    ),
+    "apple_in_development": MessageLookupByLibrary.simpleMessage(
+      "В разработке",
+    ),
+    "apple_speculative_decode": MessageLookupByLibrary.simpleMessage(
+      "Спекулятивное декодирование",
+    ),
     "application_cache_cleared": MessageLookupByLibrary.simpleMessage(
       "Кэш очищен. Перезапустите приложение, чтобы сброс полностью вступил в силу.",
     ),
@@ -841,9 +869,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "clear_application_cache": MessageLookupByLibrary.simpleMessage(
       "Очистить кэш",
     ),
-    "clear_application_cache_confirmation": MessageLookupByLibrary.simpleMessage(
-      "Очистить кэш настроек приложения и локальной конфигурации? История чатов, экспортированные файлы и файлы весов не будут удалены. Пользовательские папки моделей останутся подключенными.",
-    ),
+    "clear_application_cache_confirmation":
+        MessageLookupByLibrary.simpleMessage(
+          "Очистить кэш настроек приложения и локальной конфигурации? История чатов, экспортированные файлы и файлы весов не будут удалены. Пользовательские папки моделей останутся подключенными.",
+        ),
     "clear_memory_cache": MessageLookupByLibrary.simpleMessage(
       "Очистить кэш в памяти",
     ),
@@ -941,9 +970,10 @@ class MessageLookup extends MessageLookupByLibrary {
       "В этой папке нет локальных моделей для Chat",
     ),
     "current_model": m26,
-    "current_model_from_latest_json_not_pth": MessageLookupByLibrary.simpleMessage(
-      "Текущая модель загружена из конфигурации latest.json, локальный файл модели не загружен",
-    ),
+    "current_model_from_latest_json_not_pth":
+        MessageLookupByLibrary.simpleMessage(
+          "Текущая модель загружена из конфигурации latest.json, локальный файл модели не загружен",
+        ),
     "current_progress": m27,
     "current_task_tab_id": MessageLookupByLibrary.simpleMessage(
       "ID вкладки текущей задачи",
@@ -1017,9 +1047,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "decode_params_for_each_message": MessageLookupByLibrary.simpleMessage(
       "Параметры декодирования для каждого сообщения",
     ),
-    "decode_params_for_each_message_detail": MessageLookupByLibrary.simpleMessage(
-      "Параметры декодирования для каждого сообщения в пакете. Нажмите, чтобы изменить параметры для каждого сообщения при пакетном выводе.",
-    ),
+    "decode_params_for_each_message_detail":
+        MessageLookupByLibrary.simpleMessage(
+          "Параметры декодирования для каждого сообщения в пакете. Нажмите, чтобы изменить параметры для каждого сообщения при пакетном выводе.",
+        ),
     "decode_speed_tokens_per_second": MessageLookupByLibrary.simpleMessage(
       "Скорость декодирования (токенов в секунду)",
     ),

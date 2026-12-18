@@ -3,9 +3,11 @@ import hashlib
 from pathlib import Path
 import tempfile
 import unittest
+import zipfile
 from unittest.mock import patch
 
-from release_identity import (APPLE_IDENTITY, IOS_INFO, apple_identity, apple_native_files,
+from release_identity import (APPLE_IDENTITY, IOS_INFO, stage_apple_runtime,
+                              check_published_apple_runtime, apple_identity, apple_native_files,
                               check_apple_environment, check_apple_source, load_release,
                               prepare_apple, upload_github, verify_apple_build_inputs,
                               verify_package_bindings)
@@ -231,6 +233,94 @@ class AppleReleaseGuardTest(unittest.TestCase):
                 del self.refs[repo][ref]
             else:
                 self.refs[repo][ref] = prior
+
+    def runtime_fixture(self):
+        platforms = json.loads((self.adapter / 'native-libraries.json').read_text())['platforms']
+        runtime = dict(source=dict(baseCommit='1' * 40, snapshotSha256='2' * 64),
+                       platforms=platforms)
+        (self.root / 'sources.json').write_bytes(b'{}')
+        runtime['source']['snapshotSha256'] = hashlib.sha256(b'{}').hexdigest()
+        self.release['appleRuntime'] = runtime
+        for asset in platforms.values():
+            path = self.root / asset['archive']
+            with zipfile.ZipFile(path, 'w') as archive:
+                for name, info in asset['files'].items():
+                    archive.writestr(name, info['path'].encode())
+                    (self.adapter / info['path']).unlink()
+            asset['sha256'] = hashlib.sha256(path.read_bytes()).hexdigest()
+        return runtime
+
+    def stage(self):
+        return stage_apple_runtime(self.adapter, self.release, self.root)
+
+    def test_local_candidate_cannot_substitute_for_a_published_release(self):
+        runtime = self.runtime_fixture()
+        self.stage()
+        with self.assertRaisesRegex(RuntimeError, 'pinned native release'):
+            check_published_apple_runtime(self.adapter, self.release)
+        path = self.adapter / 'native-libraries.json'
+        manifest = json.loads(path.read_text())
+        manifest['platforms'] = runtime['platforms']
+        path.write_text(json.dumps(manifest))
+        check_published_apple_runtime(self.adapter, self.release)
+
+    def test_offline_verification_never_installs_and_checks_source(self):
+        self.runtime_fixture()
+        pins = stage_apple_runtime(self.adapter, self.release, self.root, verify_only=True)
+        self.assertEqual(set(pins), {'ios.zip', 'macos.zip'})
+        self.assertFalse((self.adapter / 'ios/librwkv_mobile.a').exists())
+        (self.root / 'sources.json').write_text('changed')
+        with self.assertRaisesRegex(RuntimeError, 'source manifest'):
+            self.stage()
+
+    def test_runtime_is_reproducible_and_rejects_stale_bundled_weights(self):
+        runtime = self.runtime_fixture()
+        rows = self.stage()
+        self.assertEqual(len(rows), 8)
+        self.assertEqual(rows, self.stage())
+        self.assertFalse(list(self.adapter.rglob('*.safetensors')))
+        for bundle in ('ios/mlx-swift_Cmlx.bundle', 'macos/mlx-swift_Cmlx.bundle/Contents/Resources'):
+            stale = self.adapter / bundle / 'model.safetensors'
+            stale.write_bytes(b'old')
+            with self.assertRaisesRegex(RuntimeError, 'Unexpected native files'):
+                self.stage()
+            stale.unlink()
+        runtime['draft'] = {}
+        with self.assertRaisesRegex(RuntimeError, 'must not embed'):
+            self.stage()
+
+    def test_runtime_rejects_local_override_and_failed_hash_before_install(self):
+        runtime = self.runtime_fixture()
+        override = self.adapter / 'native-libraries.local.json'
+        override.write_text('{}')
+        with self.assertRaisesRegex(RuntimeError, 'local native override'):
+            self.stage()
+        override.unlink()
+        runtime['platforms']['macos']['sha256'] = 'a' * 64
+        with self.assertRaisesRegex(RuntimeError, 'archive SHA'):
+            self.stage()
+        self.assertFalse((self.adapter / 'ios/librwkv_mobile.a').exists())
+
+    def test_runtime_rejects_unexpected_archive_member(self):
+        ios = self.runtime_fixture()['platforms']['ios']
+        path = self.root / ios['archive']
+        with zipfile.ZipFile(path, 'a') as archive:
+            archive.writestr('../escape', 'x')
+        ios['sha256'] = hashlib.sha256(path.read_bytes()).hexdigest()
+        with self.assertRaisesRegex(RuntimeError, 'members'):
+            self.stage()
+
+    def test_runtime_rejects_linked_parent_and_foreign_archive_layout(self):
+        runtime = self.runtime_fixture()
+        parent = self.adapter / 'macos/mlx-swift_Cmlx.bundle/Contents/Resources'
+        parent.rmdir()
+        parent.symlink_to(self.root, target_is_directory=True)
+        with self.assertRaisesRegex(RuntimeError, 'Unsafe'):
+            self.stage()
+        self.assertFalse((self.root / 'default.metallib').exists())
+        runtime['platforms']['ios']['files']['libncnn.a']['path'] = 'ios/unrelated'
+        with self.assertRaisesRegex(RuntimeError, 'archive paths'):
+            self.stage()
 
     def test_native_hashes_tracked_plist_and_extra_packaged_library_are_checked(self):
         rows = apple_native_files(self.adapter, self.release)

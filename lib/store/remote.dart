@@ -525,8 +525,10 @@ extension $Remote on _Remote {
       return;
     }
 
-    if (_chosenDownloadSource.q == null) await prepareDownloadSources();
-    final url = downloadSource.q.resolveUrl(fileInfo.raw);
+    // Freeze the source the user sees at tap time, even if the lookup finishes mid-download.
+    final source = downloadSource.q;
+    if (_chosenDownloadSource.q == null) unawaited(prepareDownloadSources());
+    final url = source.resolveUrl(fileInfo.raw);
     qqq('start download file: \n>>url:$url\n>>path:$path');
 
     final state = locals(fileInfo);

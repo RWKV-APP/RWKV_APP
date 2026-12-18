@@ -501,6 +501,25 @@ class MessageLookup extends MessageLookupByLibrary {
     "app_is_already_up_to_date": MessageLookupByLibrary.simpleMessage("已是最新版本"),
     "appearance": MessageLookupByLibrary.simpleMessage("外觀"),
     "appearance_mode": MessageLookupByLibrary.simpleMessage("外觀模式"),
+    "apple_decode_fallback": MessageLookupByLibrary.simpleMessage(
+      "Metal 無法使用，已切換至 MLX。",
+    ),
+    "apple_decode_hint": MessageLookupByLibrary.simpleMessage(
+      "主模型會驗證草稿的預測。部分對話可能更慢。",
+    ),
+    "apple_decode_reload": MessageLookupByLibrary.simpleMessage("切換模式會重新載入模型。"),
+    "apple_decode_single": MessageLookupByLibrary.simpleMessage(
+      "切換為單一回答後可使用加速。",
+    ),
+    "apple_draft_checking": MessageLookupByLibrary.simpleMessage("正在驗證草稿模型…"),
+    "apple_draft_confirm": MessageLookupByLibrary.simpleMessage(
+      "投機解碼需要下載 G1d 0.1B 草稿模型（約 181 MB）。下載後可離線使用，一般聊天無須下載。現在下載嗎？",
+    ),
+    "apple_draft_missing": MessageLookupByLibrary.simpleMessage(
+      "草稿模型無法使用，已切換至 Metal。重新選擇投機解碼即可下載。",
+    ),
+    "apple_in_development": MessageLookupByLibrary.simpleMessage("開發中"),
+    "apple_speculative_decode": MessageLookupByLibrary.simpleMessage("投機解碼"),
     "application_cache_cleared": MessageLookupByLibrary.simpleMessage(
       "快取已清除，重新啟動應用後完整生效",
     ),

@@ -1,6 +1,7 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+
 import 'intl/messages_all.dart';
 
 // **************************************************************************
@@ -2366,8 +2367,7 @@ class S {
   get in_context_search_will_be_activated_when_both_breadth_and_depth_are_greater_than_2 {
     return Intl.message(
       '当搜索深度和宽度都大于 2 时，将激活上下文搜索',
-      name:
-          'in_context_search_will_be_activated_when_both_breadth_and_depth_are_greater_than_2',
+      name: 'in_context_search_will_be_activated_when_both_breadth_and_depth_are_greater_than_2',
       desc: '',
       args: [],
     );
@@ -5179,8 +5179,7 @@ class S {
   ) {
     return Intl.message(
       '请选择要为第 $index 条消息设置的采样和惩罚参数',
-      name:
-          'please_select_the_sampler_and_penalty_parameters_to_set_all_to_for_index',
+      name: 'please_select_the_sampler_and_penalty_parameters_to_set_all_to_for_index',
       desc: '',
       args: [index],
     );
@@ -5191,8 +5190,7 @@ class S {
   get please_select_the_sampler_and_penalty_parameters_to_set_for_all_messages {
     return Intl.message(
       '请选择要为所有消息设置的采样和惩罚参数',
-      name:
-          'please_select_the_sampler_and_penalty_parameters_to_set_for_all_messages',
+      name: 'please_select_the_sampler_and_penalty_parameters_to_set_for_all_messages',
       desc: '',
       args: [],
     );
@@ -9047,6 +9045,96 @@ class S {
     return Intl.message(
       '密钥仅在本次运行的内存中使用，不写入磁盘或系统钥匙串。重启 App 后需重新输入。',
       name: 'web_search_session_key_notice',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `投机解码`
+  String get apple_speculative_decode {
+    return Intl.message(
+      '投机解码',
+      name: 'apple_speculative_decode',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `开发中`
+  String get apple_in_development {
+    return Intl.message(
+      '开发中',
+      name: 'apple_in_development',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `主模型会验证草稿的预测。部分对话可能更慢。`
+  String get apple_decode_hint {
+    return Intl.message(
+      '主模型会验证草稿的预测。部分对话可能更慢。',
+      name: 'apple_decode_hint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `投机解码需要下载 G1d 0.1B 草稿模型（约 181 MB）。下载后可离线使用，普通聊天无需下载。现在下载吗？`
+  String get apple_draft_confirm {
+    return Intl.message(
+      '投机解码需要下载 G1d 0.1B 草稿模型（约 181 MB）。下载后可离线使用，普通聊天无需下载。现在下载吗？',
+      name: 'apple_draft_confirm',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `正在校验草稿模型…`
+  String get apple_draft_checking {
+    return Intl.message(
+      '正在校验草稿模型…',
+      name: 'apple_draft_checking',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `草稿模型不可用，已切换到 Metal。重新选择投机解码即可下载。`
+  String get apple_draft_missing {
+    return Intl.message(
+      '草稿模型不可用，已切换到 Metal。重新选择投机解码即可下载。',
+      name: 'apple_draft_missing',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `切换模式会重新加载模型。`
+  String get apple_decode_reload {
+    return Intl.message(
+      '切换模式会重新加载模型。',
+      name: 'apple_decode_reload',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `切换为单路回答后可使用加速。`
+  String get apple_decode_single {
+    return Intl.message(
+      '切换为单路回答后可使用加速。',
+      name: 'apple_decode_single',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Metal 不可用，已回退到 MLX。`
+  String get apple_decode_fallback {
+    return Intl.message(
+      'Metal 不可用，已回退到 MLX。',
+      name: 'apple_decode_fallback',
       desc: '',
       args: [],
     );
