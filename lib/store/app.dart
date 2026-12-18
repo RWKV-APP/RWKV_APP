@@ -40,7 +40,8 @@ class _App extends RawApp {
   }
 
   String get _configForAllDemosKey => "configForAllDemosKey_${buildNumber.q}";
-  bool acceptsConfig(Map<String, dynamic> config) => config['configBuild'] is int && config['configBuild'] == int.tryParse(buildNumber.q);
+  bool acceptsConfig(Map<String, dynamic> config) =>
+      config['configBuild'] is int && config['configBuild'] == int.tryParse(buildNumber.q) && acceptsChatCatalog(config);
   static const String officialDownloadPageUrl = "https://rwkv.halowang.cloud/";
 
   @override

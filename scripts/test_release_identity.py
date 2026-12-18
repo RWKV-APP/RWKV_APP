@@ -3,15 +3,51 @@ import hashlib
 from pathlib import Path
 import tempfile
 import unittest
+import zipfile
 from unittest.mock import patch
 
+from check_release_resources import verify_catalog, verify_package
 from release_identity import (APPLE_IDENTITY, IOS_INFO, apple_identity, apple_native_files,
                               check_apple_environment, check_apple_source, load_release,
                               prepare_apple, upload_github, verify_apple_build_inputs,
-                              verify_package_bindings)
+                              verify_chat_weights, verify_package_bindings)
 
 
 class ReleaseIdentityTest(unittest.TestCase):
+    def test_packaged_catalog_must_be_present_once_and_match_validated_bytes(self):
+        data = b'fixture'
+        expected = dict(size=len(data), sha256=hashlib.sha256(data).hexdigest())
+        with tempfile.TemporaryDirectory() as directory:
+            package = Path(directory) / 'test.apk'
+            for contents in [[], [b'old'], [data, data], [data]]:
+                with zipfile.ZipFile(package, 'w') as archive:
+                    archive.writestr('assets/flutter_assets/assets/filter.txt', data)
+                    archive.writestr('assets/flutter_assets/.env', 'x-api-key=fixture')
+                    for prefix, value in zip(['assets', 'extra'], contents):
+                        archive.writestr(f'{prefix}/flutter_assets/remote/latest.json', value)
+                if contents == [data]:
+                    self.assertEqual(verify_package(package, expected, data)['catalogSha256'], expected['sha256'])
+                else:
+                    with self.assertRaisesRegex(ValueError, 'Chat catalog'):
+                        verify_package(package, expected, data)
+
+    def test_chat_release_rejects_stale_bundle_mixed_generation_and_changed_digest(self):
+        root = Path(__file__).resolve().parents[1]
+        source = (root / 'remote/latest.json').read_bytes()
+        weights = load_release(root)['weights']
+        self.assertEqual(verify_catalog(source, source)['catalogSha256'], hashlib.sha256(source).hexdigest())
+        with self.assertRaisesRegex(ValueError, 'Bundled Chat'):
+            verify_catalog(b'{}', source)
+        for size, key, value in [(0.1, 'name', 'RWKV7-G1n 0.1B'),
+                                 (0.4, 'name', 'RWKV7-G1n 0.4B'), (2.9, 'fileName', 'G1m-2.9B.gguf'),
+                                 (1.5, 'sha256', '0' * 64), (7.2, 'url', 'G1k-7.2B.gguf')]:
+            with self.subTest(size=size, field=key):
+                catalog = json.loads(source)
+                row = next(x for x in catalog['chat']['model_config'] if x['modelSize'] == size)
+                row[key] = value
+                with self.assertRaisesRegex(ValueError, 'Chat'):
+                    verify_chat_weights(catalog, weights)
+
     def test_entire_upload_batch_rejects_metadata_before_any_remote_request(self):
         with tempfile.TemporaryDirectory() as directory:
             package = Path(directory) / 'rwkv_chat_4.8.0_755_windows-x64.zip'
@@ -56,9 +92,13 @@ class ReleaseIdentityTest(unittest.TestCase):
                            adapter=dict(repository='RWKV-APP/rwkv_mobile_flutter', commit='a' * 40),
                            native=dict(repository='RWKV-APP/rwkv-mobile', commit='b' * 40, tag='v4.8.0-native.1'),
                            channels=dict(github=True, modelscope=True, huggingface=False))
+            project = Path(__file__).resolve().parents[1]
+            release['weights'] = json.loads((project / 'release.json').read_bytes())['weights']
+            catalog = json.loads((project / 'remote/latest.json').read_bytes())
+            catalog['configBuild'] = 755
             root.joinpath('remote').mkdir()
             for name in ('latest.json', '755.json'):
-                root.joinpath('remote', name).write_text(json.dumps(dict(configBuild=755)))
+                root.joinpath('remote', name).write_text(json.dumps(catalog))
             def write():
                 root.joinpath('release.json').write_text(json.dumps(release))
             write()
@@ -76,7 +116,7 @@ class ReleaseIdentityTest(unittest.TestCase):
             write()
             with self.assertRaisesRegex(ValueError, 'catalogs'):
                 load_release(root)
-            root.joinpath('remote/latest.json').write_text(json.dumps(dict(configBuild=755)))
+            root.joinpath('remote/latest.json').write_text(json.dumps(catalog))
             release['build'] = 756
             write()
             with self.assertRaisesRegex(ValueError, 'differ'):

@@ -12,7 +12,7 @@ import re
 import shutil
 import subprocess
 import sys
-from urllib.parse import urljoin, urlparse
+from urllib.parse import unquote, urljoin, urlparse
 from urllib.request import url2pathname
 
 
@@ -22,6 +22,46 @@ IOS_INFO = 'ios/mlx-swift_Cmlx.bundle/Info.plist'
 
 def command(*args, cwd=None):
     return subprocess.check_output(args, cwd=cwd, text=True, encoding='utf-8').strip()
+
+
+def verify_chat_weights(catalog, weights):
+    if weights.get('generation') != 'g1n':
+        raise ValueError('Current Chat release must use G1n')
+    files = {item['distribution']['path']: item for item in weights['artifacts']}
+    rows = catalog['chat']['model_config']
+    g1d_sizes = {0.1, 0.4}
+    covered = set()
+    sizes = set()
+    for row in rows:
+        size = row['modelSize']
+        sizes.add(size)
+        generation = 'g1d' if size in g1d_sizes else weights['generation']
+        path = unquote(urlparse(row['url']).path)
+        names = [row['name'], path.rsplit('/', 1)[-1]]
+        if row.get('fileName'):
+            names.append(row['fileName'])
+        for name in names:
+            revisions = re.findall(r'(?<![a-z0-9])g\d+[a-z0-9]*(?![a-z0-9])', name.lower())
+            declared = re.findall(r'(?<![a-z0-9.])(\d+(?:\.\d+)?)b(?![a-z0-9])', name.lower())
+            if set(revisions) != {generation} or set(map(float, declared)) != {size}:
+                raise ValueError(f'Invalid Chat generation or size: {name}')
+        if size in g1d_sizes:
+            continue
+        key = path.removeprefix('HaloWang/rwkv-weights/resolve/main/')
+        item = files.get(key)
+        if (key == path or not item or item['filename'] != names[1] or item['modelSize'] != size
+                or item['fileSize'] != row['fileSize'] or item['sha256'] != row['sha256']
+                or not re.fullmatch('[0-9a-f]{64}', item['sha256'])
+                or row['name'] not in item['catalogNames'] or item['quantization'] != row['quantization']
+                or not set(row['platforms']).issubset(item['platforms'])
+                or item['mirrors']['huggingface']['path'] != key):
+            raise ValueError(f'Chat download differs from release metadata: {key}')
+        covered.add(key)
+    if (sizes != g1d_sizes | {1.5, 2.9, 7.2, 13.3} or covered != set(files)
+            or len(files) != len(weights['artifacts']) or weights['pendingArtifacts']
+            or any(len(files) != weights[k] for k in ('artifactCount', 'catalogArtifactCount', 'requiredArtifactCount'))
+            or sum(row['modelSize'] not in g1d_sizes for row in rows) != weights['catalogRowCount']):
+        raise ValueError('Incomplete Chat release matrix')
 
 
 def load_release(root):
@@ -42,6 +82,7 @@ def load_release(root):
     snapshot = json.loads((root / f'remote/{build}.json').read_text(encoding='utf-8'))
     if type(catalog.get('configBuild')) is not int or catalog['configBuild'] != build or snapshot != catalog:
         raise ValueError('Bundled and build-specific catalogs must match the release build')
+    verify_chat_weights(catalog, release['weights'])
     for key in ('adapter', 'native'):
         if not re.fullmatch(r'[0-9a-f]{40}', release[key]['commit']):
             raise ValueError(f'{key} must use a full commit SHA')
