@@ -5,14 +5,14 @@
   "flutterVersion": "3.47.5",
   "adapter": {
     "repository": "RWKV-APP/rwkv_mobile_flutter",
-    "branch": "dev",
-    "commit": "22dd913d014a7b5fbdfbfaf273ca91b81a80e3fa"
+    "branch": "codex/release-4.9.4-769",
+    "commit": "65885db3e43b5076b9c493f827372d0bcc457892"
   },
   "native": {
     "repository": "RWKV-APP/rwkv-mobile",
-    "branch": "dev",
-    "tag": "4.9.0-native.1",
-    "commit": "ae3ca4b97ad8d33710f6e9e4f338458b8f84ff10"
+    "branch": "codex/sync-494-20261218",
+    "tag": "4.9.4-native.1",
+    "commit": "6a71bd350cb8705f994ca5d0275722422ef1ced6"
   },
   "appleRuntime": {
     "source": {
