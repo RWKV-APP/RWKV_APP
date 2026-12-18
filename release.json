@@ -6,7 +6,7 @@
   "adapter": {
     "repository": "RWKV-APP/rwkv_mobile_flutter",
     "branch": "codex/release-4.9.4-769",
-    "commit": "65885db3e43b5076b9c493f827372d0bcc457892"
+    "commit": "6588571d164eaed0a71b0265baf51037622c58db"
   },
   "native": {
     "repository": "RWKV-APP/rwkv-mobile",
