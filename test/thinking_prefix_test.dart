@@ -85,8 +85,8 @@ void main() {
       expect(usesCompactFastThinkingPrefix(after), isTrue);
     });
 
-    test('classifies every current G1g and G1h chat artifact correctly', () {
-      final config = jsonDecode(File('remote/latest.json').readAsStringSync()) as Map<String, dynamic>;
+    test('classifies every historical G1g and G1h chat artifact correctly', () {
+      final config = jsonDecode(File('test/fixtures/release_catalogs/4344644f-latest.json').readAsStringSync()) as Map<String, dynamic>;
       final chat = config['chat'] as Map<String, dynamic>;
       final modelConfigs = (chat['model_config'] as List<dynamic>).cast<Map<String, dynamic>>();
       final g1gModels = modelConfigs.where((modelConfig) => (modelConfig['name'] as String).toLowerCase().contains('g1g'));

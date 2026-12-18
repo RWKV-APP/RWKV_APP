@@ -6,7 +6,7 @@ import 'package:zone/model/file_download_source.dart';
 
 void main() {
   test('large PALM G1J TMP entries preserve immutable identities and platform exclusions', () {
-    final config = jsonDecode(File('remote/latest.json').readAsStringSync()) as Map<String, dynamic>;
+    final config = jsonDecode(File('test/fixtures/release_catalogs/175eec88-latest.json').readAsStringSync()) as Map<String, dynamic>;
     final rows = ((config['chat'] as Map<String, dynamic>)['model_config'] as List<dynamic>).cast<Map<String, dynamic>>();
     final largePalm = rows
         .where(

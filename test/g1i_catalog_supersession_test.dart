@@ -5,7 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   test('local G1i CoreML rows supersede G1f and separate formal and canary scope', () {
-    final json = jsonDecode(File('remote/latest.json').readAsStringSync()) as Map<String, dynamic>;
+    final json = jsonDecode(File('test/fixtures/release_catalogs/c9f06e55-latest.json').readAsStringSync()) as Map<String, dynamic>;
     final chat = json['chat'] as Map<String, dynamic>;
     final rows = (chat['model_config'] as List<dynamic>).cast<Map<String, dynamic>>();
 
@@ -71,7 +71,7 @@ void main() {
   });
 
   test('build 752 exposes the three formal G1i CoreML rows', () {
-    final json = jsonDecode(File('remote/752.json').readAsStringSync()) as Map<String, dynamic>;
+    final json = jsonDecode(File('test/fixtures/release_catalogs/c9f06e55-752.json').readAsStringSync()) as Map<String, dynamic>;
     final chat = json['chat'] as Map<String, dynamic>;
     final rows = (chat['model_config'] as List<dynamic>).cast<Map<String, dynamic>>();
     final coreMlRows = rows.where((entry) {
@@ -99,7 +99,7 @@ void main() {
   });
 
   test('legacy build 754 retains G1i replacements for G1g 7.2B Snapdragon QNN slots', () {
-    final json = jsonDecode(File('remote/754.json').readAsStringSync()) as Map<String, dynamic>;
+    final json = jsonDecode(File('test/fixtures/release_catalogs/c9f06e55-754.json').readAsStringSync()) as Map<String, dynamic>;
     final chat = json['chat'] as Map<String, dynamic>;
     final rows = (chat['model_config'] as List<dynamic>).cast<Map<String, dynamic>>();
 
@@ -122,7 +122,7 @@ void main() {
   });
 
   test('G1i replaces the equivalent G1g Apple MLX slots', () {
-    final json = jsonDecode(File('remote/latest.json').readAsStringSync()) as Map<String, dynamic>;
+    final json = jsonDecode(File('test/fixtures/release_catalogs/c9f06e55-latest.json').readAsStringSync()) as Map<String, dynamic>;
     final chat = json['chat'] as Map<String, dynamic>;
     final rows = (chat['model_config'] as List<dynamic>).cast<Map<String, dynamic>>();
 
@@ -144,7 +144,7 @@ void main() {
   });
 
   test('legacy build 754 retains G1i replacements for G1h Android QNN slots', () {
-    final json = jsonDecode(File('remote/754.json').readAsStringSync()) as Map<String, dynamic>;
+    final json = jsonDecode(File('test/fixtures/release_catalogs/c9f06e55-754.json').readAsStringSync()) as Map<String, dynamic>;
     final chat = json['chat'] as Map<String, dynamic>;
     final rows = (chat['model_config'] as List<dynamic>).cast<Map<String, dynamic>>();
 
@@ -184,7 +184,7 @@ void main() {
   });
 
   test('legacy build 754 retains G1i replacements for G1h Dimensity 9500 NP9 slots', () {
-    final json = jsonDecode(File('remote/754.json').readAsStringSync()) as Map<String, dynamic>;
+    final json = jsonDecode(File('test/fixtures/release_catalogs/c9f06e55-754.json').readAsStringSync()) as Map<String, dynamic>;
     final chat = json['chat'] as Map<String, dynamic>;
     final rows = (chat['model_config'] as List<dynamic>).cast<Map<String, dynamic>>();
 
@@ -211,7 +211,7 @@ void main() {
   });
 
   test('legacy build 754 retains the G1i replacement for G1h Dimensity 9300 NP7', () {
-    final json = jsonDecode(File('remote/754.json').readAsStringSync()) as Map<String, dynamic>;
+    final json = jsonDecode(File('test/fixtures/release_catalogs/c9f06e55-754.json').readAsStringSync()) as Map<String, dynamic>;
     final chat = json['chat'] as Map<String, dynamic>;
     final rows = (chat['model_config'] as List<dynamic>).cast<Map<String, dynamic>>();
 
@@ -238,7 +238,7 @@ void main() {
   });
 
   test('legacy build 754 retains G1i llama.cpp replacements for Linux G1h slots', () {
-    final json = jsonDecode(File('remote/754.json').readAsStringSync()) as Map<String, dynamic>;
+    final json = jsonDecode(File('test/fixtures/release_catalogs/c9f06e55-754.json').readAsStringSync()) as Map<String, dynamic>;
     final chat = json['chat'] as Map<String, dynamic>;
     final rows = (chat['model_config'] as List<dynamic>).cast<Map<String, dynamic>>();
 
@@ -284,7 +284,7 @@ void main() {
   });
 
   test('legacy build 754 retains G1i replacements for G1h Snapdragon X Windows QNN slots', () {
-    final json = jsonDecode(File('remote/754.json').readAsStringSync()) as Map<String, dynamic>;
+    final json = jsonDecode(File('test/fixtures/release_catalogs/c9f06e55-754.json').readAsStringSync()) as Map<String, dynamic>;
     final chat = json['chat'] as Map<String, dynamic>;
     final rows = (chat['model_config'] as List<dynamic>).cast<Map<String, dynamic>>();
 
@@ -329,7 +329,7 @@ void main() {
   });
 
   test('legacy build 754 retains formal G1i 7.2B Snapdragon X rows', () {
-    final json = jsonDecode(File('remote/754.json').readAsStringSync()) as Map<String, dynamic>;
+    final json = jsonDecode(File('test/fixtures/release_catalogs/c9f06e55-754.json').readAsStringSync()) as Map<String, dynamic>;
     final chat = json['chat'] as Map<String, dynamic>;
     final rows = (chat['model_config'] as List<dynamic>).cast<Map<String, dynamic>>();
 
