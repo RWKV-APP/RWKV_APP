@@ -57,12 +57,33 @@ void main() {
     }
   });
 
-  test('the only legacy Chat size is 0.4B, verified from the download', () {
+  test('a stale cached Chat catalog cannot replace the G1n fallback', () {
+    final current = {...model('n'), 'url': 'repo/rwkv7-g1n-2.9b.gguf'};
+    final old = {...model('m'), 'url': 'repo/rwkv7-g1m-2.9b.gguf'};
+    final small = {...model('d', size: 0.4), 'url': 'repo/rwkv7-g1d-0.4b.gguf'};
+    Map<String, dynamic> config(List<Object> rows) => {
+      'chat': {'model_config': rows},
+      'roleplay': {'model_config': [old]},
+    };
+    final tiny = {...model('d', size: 0.1), 'url': 'repo/rwkv7-g1d-0.1b.gguf'};
+    expect(acceptsChatCatalog(config([current, small, tiny])), isTrue);
+    expect(acceptsChatCatalog(config([current, small, {...tiny, 'url': 'repo/rwkv7-g1d-0.4b.gguf'}])), isFalse);
+    expect(acceptsChatCatalog(config([old, small])), isFalse);
+    expect(acceptsChatCatalog(config([current, old])), isFalse);
+    expect(acceptsChatCatalog(config([])), isFalse);
+    expect(acceptsChatCatalog(config(['bad'])), isFalse);
+  });
+
+  test('G1d Chat allows exactly 0.1B and 0.4B verified from the download', () {
     final small = {...model('d', size: 0.4), 'url': 'rwkv7-0.4b-g1d.zip'};
     expect(allowsCatalogWeight('chat', small), isTrue);
+    expect(allowsCatalogWeight('chat', {...model('d', size: 0.1), 'url': 'rwkv7-0.1b-g1d.zip'}), isTrue);
+    expect(allowsCatalogWeight('chat', {...model('n', size: 0.1), 'url': 'rwkv7-g1n-0.1b.zip'}), isFalse);
+    expect(allowsCatalogWeight('chat', {...model('d', size: 1.5), 'url': 'rwkv7-g1d-1.5b.zip'}), isFalse);
     expect(allowsCatalogWeight('chat', {...model('k', size: 0.4), 'url': 'rwkv7-g1k-0.4b.zip'}), isFalse);
     expect(allowsCatalogWeight('roleplay', {...small, 'url': 'rwkv7-g1m-0.4b.zip'}), isFalse);
-    expect(allowsCatalogWeight('chat', {...model('m', size: 0.4), 'url': 'rwkv7-g1m-0.4b.zip'}), isTrue);
+    expect(allowsCatalogWeight('chat', {...model('m', size: 0.4), 'url': 'rwkv7-g1m-0.4b.zip'}), isFalse);
+    expect(allowsCatalogWeight('chat', {...model('n', size: 0.4), 'url': 'rwkv7-g1n-0.4b.zip'}), isFalse);
     expect(allowsCatalogWeight('chat', {...small, 'url': 'rwkv7-g1d-0.1b.zip'}), isFalse);
     expect(allowsCatalogWeight('chat', {...model('m'), 'url': 'rwkv7-g1k-2.9b.gguf'}), isFalse);
     expect(allowsCatalogWeight('chat', {...model('h'), 'url': 'rwkv7-g1h-2.9b.gguf'}), isFalse);
@@ -242,6 +263,7 @@ void main() {
     'all sections normalize independently and repeated normalization is stable',
     () {
       final current = {...model('m'), 'url': 'repo/rwkv7-g1m-2.9b.gguf'};
+      final newChat = {...model('n'), 'url': 'repo/rwkv7-g1n-2.9b.gguf'};
       final config = <String, dynamic>{
         'configBuild': 763,
         for (final section in [
@@ -253,7 +275,7 @@ void main() {
           'sudoku',
         ])
           section: {
-            'model_config': [model('i'), current],
+            'model_config': [model('i'), section == 'chat' ? newChat : current],
             'other': [null, 'kept'],
           },
       };
@@ -266,7 +288,7 @@ void main() {
         'othello',
         'sudoku',
       ]) {
-        expect(normalized[section]['model_config'], [current]);
+        expect(normalized[section]['model_config'], [section == 'chat' ? newChat : current]);
         expect(normalized[section]['other'], [null, 'kept']);
       }
       expect(

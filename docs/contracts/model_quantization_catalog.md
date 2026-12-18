@@ -55,13 +55,19 @@ backend, output format, or working node. The file is the core application model
 catalog and the initial worklist for quantized artifacts, not incidental release
 metadata.
 
-### G1k Release And Equivalent Consumer Replacement
+### Chat release and equivalent consumer replacement
 
-The active G-series release is G1m. All served build catalogs, the default
-catalog and bundled fallbacks use one primary generation for all G-series
-models. Only G1d at exactly 0.4B may accompany another primary generation,
-including after a future generation change. Check each display name, declared size and download filename,
-including specialized G-series rows. The roleplay and TTS catalogs also admit
+All published Chat catalogs and bundled fallbacks use G1n for the primary
+models and only G1d for 0.1B and 0.4B. Keep RWKV7 and RWKV7a variants
+within their original platform and chip limits. Validate the displayed identity, declared size,
+download basename and explicit filename independently. Reject stale cached
+Chat lists before use and load the bundled fallback. Changes to the Chat
+generation must preserve every independent model list. The release manifest
+must identify the Chat artifacts and their digests on both mirrors. Check
+the build snapshot against the default catalog and compare the packaged
+catalog bytes with that validated source before distribution.
+
+The roleplay and TTS catalogs also admit
 only their enumerated MiSS-Roleplay G1c and ReSpark speech-core artifacts,
 respectively. Match the provider path, name, model size, byte length and any
 supplied filename or digest. These packages are never eligible for Chat. An unavailable compatible package

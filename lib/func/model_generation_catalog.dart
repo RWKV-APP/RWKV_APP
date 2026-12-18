@@ -203,8 +203,17 @@ bool allowsCatalogWeight(String section, Map<String, dynamic> row) {
     if (sizes.isEmpty || sizes.any((value) => value != size)) return false;
   }
   final revision = revisions.first.firstOrNull;
-  final permitted = revision == '1m' || (revision == '1d' && size == 0.4);
+  final chatRevision = size == 0.1 || size == 0.4 ? '1d' : '1n';
+  final permitted = section == 'chat' ? revision == chatRevision : revision == '1m' || (revision == '1d' && size == 0.4);
   return permitted && revisions.every((r) => r.isNotEmpty && r.every((v) => v == revision));
+}
+
+bool acceptsChatCatalog(Map<String, dynamic> config) {
+  final chat = config['chat'];
+  if (chat is! Map) return false;
+  final rows = chat['model_config'];
+  if (rows is! List || rows.isEmpty) return false;
+  return rows.every((row) => row is Map<String, dynamic> && allowsCatalogWeight('chat', row));
 }
 
 Map<String, dynamic> eligibleModelCatalog(Map<String, dynamic> config) => {
