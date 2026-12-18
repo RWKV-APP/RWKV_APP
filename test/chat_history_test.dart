@@ -9,6 +9,81 @@ String _storedUserContent(String content) {
 }
 
 void main() {
+  group('shouldDeferReplyPrefill', () {
+    Message reply(String text, {bool paused = false, bool changing = false}) {
+      return Message(id: 2, content: text, isMine: false, paused: paused, changing: changing);
+    }
+
+    final longAnswer = 'a' * 201;
+
+    test('defers only a completed Fast answer rewritten by history normalization', () {
+      expect(shouldDeferReplyPrefill(reply('<think></think>' + 'a' * 200)), isFalse);
+      expect(shouldDeferReplyPrefill(reply('<think></think>$longAnswer')), isTrue);
+      expect(shouldDeferReplyPrefill(reply('<think></think>\n$longAnswer')), isTrue);
+      expect(shouldDeferReplyPrefill(reply('<think></think>$longAnswer', paused: true)), isFalse);
+      expect(shouldDeferReplyPrefill(reply('<think></think>$longAnswer', changing: true)), isFalse);
+      expect(shouldDeferReplyPrefill(reply('<think>reasoning</think>$longAnswer')), isFalse);
+      expect(shouldDeferReplyPrefill(reply('<think>\n</think>$longAnswer')), isFalse);
+      expect(shouldDeferReplyPrefill(reply('<think>$longAnswer')), isFalse);
+      expect(shouldDeferReplyPrefill(reply(longAnswer)), isFalse);
+    });
+
+    test('keeps the complete normalized answer for a real follow-up and reload', () {
+      final answer = '# ' + 'word ' * 2816 + '\n';
+      final raw = '<think></think>$answer';
+      final bot = reply(raw);
+      expect(shouldDeferReplyPrefill(bot), isTrue);
+      expect(bot.content, raw);
+      final messages = [
+        Message(id: 1, content: _storedUserContent('question'), isMine: true, paused: false),
+        bot,
+        Message(id: 3, content: _storedUserContent('continue'), isMine: true, paused: false),
+        const Message(id: 4, content: '', isMine: false, paused: false),
+      ];
+      expect(
+        buildChatHistory(messages: messages, newChatTemplate: '', excludedMessageId: 4),
+        ['question', answer, 'continue'],
+      );
+      expect(shouldDeferReplyPrefill(reply(raw)), isTrue);
+    });
+  });
+
+  group('assistantTextForPrefill', () {
+    const compact = '<think></think>';
+    const answer = Message(id: 2, content: '$compact\n你好。', isMine: false, paused: false);
+
+    test('matches the cached end of the turn without changing stored or next-turn history', () {
+      expect(assistantTextForPrefill(answer, useFastTurnCache: true), '${answer.content}\n\n');
+      expect(assistantTextForPrefill(answer, useFastTurnCache: false), answer.content);
+      expect(answer.getHistoryContent(), '$compact\n你好。');
+      expect(
+        buildChatHistory(
+          messages: [
+            Message(id: 1, content: _storedUserContent('hello'), isMine: true, paused: false),
+            answer,
+          ],
+          newChatTemplate: '',
+        ),
+        ['hello', answer.content],
+      );
+    });
+
+    test('leaves normalized, unfinished, and non-Fast answers alone', () {
+      final longText = '好' * 201;
+      final long = Message(id: 2, content: '$compact\n$longText', isMine: false, paused: false);
+      expect(assistantTextForPrefill(long, useFastTurnCache: true), longText);
+      for (final message in const [
+        Message(id: 2, content: '$compact\nok', isMine: false, paused: true),
+        Message(id: 2, content: '$compact\nok', isMine: false, paused: false, changing: true),
+        Message(id: 2, content: compact, isMine: false, paused: false),
+        Message(id: 2, content: '<think>reason</think>ok', isMine: false, paused: false),
+        Message(id: 2, content: 'ok', isMine: false, paused: false),
+      ]) {
+        expect(assistantTextForPrefill(message, useFastTurnCache: true), message.content);
+      }
+    });
+  });
+
   group('buildChatHistory', () {
     test('excludes the current empty bot placeholder before inference', () {
       final history = buildChatHistory(

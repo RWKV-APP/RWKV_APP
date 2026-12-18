@@ -133,18 +133,36 @@ extension $ChatGenerationCompletion on _Chat {
     if (messages.isEmpty) return;
     if (messages.length % 2 != 0) return;
 
-    final history = <String>[];
-    for (int i = 0; i < messages.length; i += 2) {
-      final userMsg = messages[i];
-      final botMsg = i + 1 < messages.length ? messages[i + 1] : null;
-
-      history.add(userMsg.getContentForHistoryWithRef(botMsg?.reference));
-
-      if (botMsg != null) {
-        history.add(botMsg.getHistoryContent());
-      }
+    final request = P.rwkvGeneration._latestGenerationRequest;
+    if (request is to_rwkv.ChatAsync &&
+        request.addGenerationPrompt &&
+        request.modelID == P.rwkvModel.latestId.q &&
+        P.rwkvModel.latest.q?.backend == .qnn &&
+        P.rwkvBackend.socName.q == '8 Gen 3' &&
+        messages.last.id == receiveId.q &&
+        shouldDeferReplyPrefill(messages.last)) {
+      // Ignore late buffer events. The next real send rebuilds canonical history.
+      receiveId.q = null;
+      return;
     }
 
+    final model = P.rwkvModel.latest.q;
+    final useFastTurnCache =
+        P.app.demoType.q == .chat &&
+        request is to_rwkv.ChatAsync &&
+        request.modelID == P.rwkvModel.latestId.q &&
+        request.requestId != P.rwkvGeneration._failedGenerationRequestId &&
+        request.addGenerationPrompt &&
+        P.rwkvParams.thinkingMode.q == .fast &&
+        model != null &&
+        model.weightType == .chat &&
+        !model.usesFlowerTemplate &&
+        ((Platform.isAndroid && (model.backend == Backend.qnn || model.backend == Backend.mtkNeuropilot9)) ||
+            ((Platform.isWindows || Platform.isLinux) && (model.backend == Backend.llamacpp || model.backend == Backend.palm)));
+    final history = buildChatHistory(messages: messages, newChatTemplate: '');
+    if (useFastTurnCache) {
+      history.last = assistantTextForPrefill(messages.last, useFastTurnCache: true);
+    }
     receiveId.q = Config.chatPrefillId;
     P.rwkvGeneration.sendMessages(history, maxLength: 0);
   }
