@@ -1526,7 +1526,7 @@
         "quantization": "W8",
         "platforms": [
           "ios",
-          "macos_debug"
+          "macos"
         ],
         "backends": [
           "coreml"
