@@ -2268,5 +2268,11 @@
       "sha256": "c65dc9a72482921e915a292bccd98faaa50c953ab93b5ee0b584446ddeaa78d8"
     }
   },
-  "tag": "4.9.4+769"
+  "tag": "4.9.4+769",
+  "apple": {
+    "baseTag": "4.9.4+769",
+    "baseCommit": "3eb879626da1097948219f679ac4d920dd3866f7",
+    "sourceBranch": "codex/release-4.9.4-769-apple",
+    "integrationBranch": "codex/release-4.9.4-769"
+  }
 }
